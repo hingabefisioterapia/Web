@@ -1,5 +1,5 @@
 /* Aviso de cookies: Aceptar / Rechazar / Configurar al mismo nivel. Estadísticas: pon aquí el ID de Google Analytics cuando lo tengas */
-(function(){var GA_ID='';var K='hg-consent';
+(function(){var GA_ID='G-8MNS6BZWEE';var K='hg-consent';
 function get(){try{return JSON.parse(localStorage.getItem(K)||'null');}catch(e){return null;}}
 function save(c){c.t=new Date().toISOString();try{localStorage.setItem(K,JSON.stringify(c));}catch(e){}apply(c);hide();}
 function apply(c){if(c&&c.stats&&GA_ID&&!window.__hgGA){window.__hgGA=1;var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config',GA_ID,{anonymize_ip:true});}}
