@@ -21,7 +21,7 @@
 @font-face{font-family:"League Gothic";font-weight:400;font-display:swap;src:url(/app/fonts/league-gothic-latin-400-normal.woff2) format("woff2")}
 :root{
   --tinta:#0D3338;--petroleo:#1C4B4F;--salvia:#547273;--crema:#FFFEF7;--arena:#C9A96E;
-  --texto-suave:#D9E2DF;
+  --texto-suave:#D9E2DF;--oro:#E4C27A;
   --f-body:"DM Sans","Helvetica Neue",Arial,sans-serif;
   --f-display:"League Gothic","Arial Narrow",Impact,sans-serif;
 }
@@ -70,13 +70,17 @@ ol.pasos b{color:var(--crema)}
 .ico *{stroke:var(--crema)}
 .nota{font-size:1.0625rem}
 [hidden]{display:none!important}
-.contador{background:var(--petroleo);border:1.5px solid rgba(255,254,247,.5);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.contador{position:relative;background:linear-gradient(160deg,#1F5357 0%,var(--petroleo) 60%);border:1.5px solid var(--oro);box-shadow:0 0 0 4px rgba(228,194,122,.12);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
 .cont-cab{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .cont-cab h2{font-size:1.125rem;font-weight:600}
 .cont-cab span{font-weight:600}
 .puntos{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
-.puntos i{display:block;aspect-ratio:1;border-radius:50%;border:1.5px solid var(--arena);max-width:24px;justify-self:center;width:100%}
-.puntos i.on{background:var(--arena)}
+.puntos i{display:block;aspect-ratio:1;max-width:28px;justify-self:center;width:100%}
+.puntos svg{width:100%;height:100%;display:block}
+.puntos path{fill:none;stroke:var(--oro);stroke-width:1.6;stroke-linejoin:round}
+.puntos i.on path{fill:var(--oro)}
+.puntos i.on{animation:brillo .5s ease-out}
+@keyframes brillo{0%{transform:scale(.6)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
 .c-msg{color:var(--texto-suave)}
 .c-btn{width:100%;min-height:52px;font-family:inherit;cursor:pointer;background:var(--tinta)}
 .c-hoy{color:var(--texto-suave)}
@@ -88,7 +92,9 @@ ol.pasos b{color:var(--crema)}
 .c-cond p{color:var(--texto-suave)}
 .contador.premio{background:var(--arena);border-color:var(--arena);color:var(--tinta)}
 .contador.premio .c-msg,.contador.premio .c-cond summary,.contador.premio .c-cond p{color:var(--tinta)}
-.contador.premio .puntos i{border-color:var(--tinta);background:var(--tinta)}
+.contador.premio .puntos path{stroke:var(--tinta);fill:var(--tinta)}
+.contador.premio .regalo{animation:baile 1.6s ease-in-out infinite}
+@keyframes baile{0%,100%{transform:rotate(14deg)}50%{transform:rotate(-6deg) scale(1.1)}}
 .contador.premio .c-btn{background:var(--tinta);color:var(--crema);border-color:var(--tinta)}
 .contador.premio .c-link{color:var(--tinta)}
 .contador.premio .c-msg{font-size:1.25rem;font-weight:600}
@@ -118,7 +124,22 @@ dialog::backdrop{background:rgba(13,51,56,.75)}
 .dlg-qr img{width:min(100%,280px);height:auto;border-radius:12px;background:var(--crema);padding:8px}
 footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1px solid rgba(84,114,115,.6);display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px}
 .enlace{color:var(--texto-suave);text-decoration:underline;text-underline-offset:3px;min-height:48px;display:inline-flex;align-items:center}
-@media (prefers-reduced-motion:reduce){.boton:active{transform:none}}
+.regalo{position:absolute;top:-16px;right:-8px;font-size:2.4rem;line-height:1;transform:rotate(14deg);filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.chispa{color:var(--oro);margin-right:4px}
+.cont-cab{padding-right:30px}
+.oferta-tira{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:10px 14px;border-radius:14px;border:1.5px dashed var(--oro);background:rgba(228,194,122,.10);color:var(--crema);font:inherit;text-align:left;cursor:pointer}
+.oferta-tira b{color:var(--oro)}
+.oferta-tira .emo{font-size:1.4rem}
+#dlg-oferta{border:2px solid var(--oro);overflow:visible}
+.dlg-oferta{position:relative;text-align:center;align-items:center;padding-top:28px}
+.dlg-oferta .x{position:absolute;top:6px;right:6px;width:48px;height:48px;border:0;background:none;color:var(--crema);font-size:1.75rem;line-height:1;cursor:pointer;border-radius:50%}
+.dlg-oferta .x:focus-visible{outline:3px solid var(--crema)}
+.of-sello{font-family:var(--f-display);font-size:4.5rem;line-height:.9;color:var(--oro);letter-spacing:.02em}
+.of-titulo{font-size:1.375rem;font-weight:600;outline:none}
+.of-det{color:var(--texto-suave)}
+.dlg-oferta .boton{width:100%}
+.dlg-oferta .cita{min-height:60px}
+@media (prefers-reduced-motion:reduce){.boton:active{transform:none}.puntos i.on,.contador.premio .regalo{animation:none}}
 </style>
 </head>
 <body>
@@ -129,8 +150,19 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
     <hr class="linea">
   </header>
 
+
+  <div class="aviso" role="status">Ahora no tienes conexión. Puedes llamarnos al <a href="tel:+34669992941">669 992 941</a>.</div>
+
+  <button type="button" class="oferta-tira" id="oferta-tira" hidden><span class="emo" aria-hidden="true">🎉</span><span><b id="of-tira-t"></b> <span id="of-tira-d"></span></span></button>
+
+  <a class="boton cita" href="https://app.fisioos.io/book/hingabe-fisioterapia" target="_blank" rel="noopener">
+    Pedir cita
+    <small>Elige día y hora</small>
+  </a>
+
   <section class="contador" id="contador" aria-labelledby="t-cont">
-    <div class="cont-cab"><h2 id="t-cont">Tus sesiones</h2><span id="c-num">0 de 10</span></div>
+    <span class="regalo" aria-hidden="true">🎁</span>
+    <div class="cont-cab"><h2 id="t-cont"><span class="chispa" aria-hidden="true">✦</span>Tu sesión de regalo</h2><span id="c-num">0 de 10</span></div>
     <div class="puntos" id="c-puntos" aria-hidden="true"></div>
     <p class="c-msg" id="c-msg" aria-live="polite"></p>
     <div id="c-normal">
@@ -146,13 +178,6 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
       <p>Una sesión de presoterapia por cada 10 sesiones de fisioterapia, comprobadas en tu historial de Hingabe Fisioterapia. El contador es solo orientativo y se guarda únicamente en tu móvil. Promoción válida hasta nuevo aviso.</p>
     </details>
   </section>
-
-  <div class="aviso" role="status">Ahora no tienes conexión. Puedes llamarnos al <a href="tel:+34669992941">669 992 941</a>.</div>
-
-  <a class="boton cita" href="https://app.fisioos.io/book/hingabe-fisioterapia" target="_blank" rel="noopener">
-    Pedir cita
-    <small>Elige día y hora</small>
-  </a>
 
   <a class="boton" href="https://wa.me/34669992941?text=Hola%2C%20soy%20paciente%20de%20Hingabe%20Fisioterapia%20y%20quer%C3%ADa%20" target="_blank" rel="noopener">
     <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5z"/></svg>
@@ -215,6 +240,17 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
         <button type="button" class="boton" id="v-ics">Añadir al calendario del iPhone</button>
       </div>
       <button type="submit" class="cerrar" value="cerrar" formnovalidate>Cerrar</button>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-oferta" aria-labelledby="of-titulo">
+    <form method="dialog" class="dlg dlg-oferta" novalidate>
+      <button type="submit" class="x" value="cerrar" aria-label="Cerrar" formnovalidate>×</button>
+      <div class="of-sello" id="of-sello"></div>
+      <h2 class="of-titulo" id="of-titulo" tabindex="-1" autofocus></h2>
+      <p class="of-det" id="of-det"></p>
+      <a class="boton cita" href="https://app.fisioos.io/book/hingabe-fisioterapia" target="_blank" rel="noopener">Pedir cita</a>
+      <a class="boton" id="of-wa" href="#" target="_blank" rel="noopener">Preguntar por WhatsApp</a>
     </form>
   </dialog>
 
@@ -312,7 +348,7 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
   function hoyStr(){ var d = new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
   function leer(){ try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s.n === 'number') return s; } catch(e){} return { n: 0, ultimo: '' }; }
   function guardar(s){ try { localStorage.setItem(KEY, JSON.stringify(s)); } catch(e){} }
-  var puntos = $('c-puntos'); for (var i = 0; i < 10; i++) puntos.appendChild(document.createElement('i'));
+  var puntos = $('c-puntos'); for (var i = 0; i < 10; i++) { var e = document.createElement('i'); e.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 2.8l2.75 5.6 6.15.9-4.45 4.35 1.05 6.15L12 16.9l-5.5 2.9 1.05-6.15L3.1 9.3l6.15-.9z"/></svg>'; puntos.appendChild(e); }
   function pintar(){
     var s = leer(), n = Math.max(0, Math.min(10, s.n));
     $('c-num').textContent = n + ' de 10';
@@ -337,6 +373,25 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
     guardar({ n: Math.min(10, s.n + k), ultimo: s.ultimo }); pintar(); $('dlg-anteriores').close();
   });
   pintar();
+
+  // Oferta activa: para quitarla, pon activa: false
+  var OFERTA = {
+    activa: true,
+    sello: '2x1',
+    titulo: 'Oferta 2x1',
+    detalle: 'Solo para los 30 primeros pacientes, hasta el X de X.',
+    whatsapp: 'Hola Marcos, quiero información sobre la oferta 2x1.'
+  };
+  if (OFERTA.activa) {
+    $('of-sello').textContent = OFERTA.sello; $('of-titulo').textContent = OFERTA.titulo; $('of-det').textContent = OFERTA.detalle;
+    $('of-wa').href = 'https://wa.me/34669992941?text=' + encodeURIComponent(OFERTA.whatsapp);
+    $('of-tira-t').textContent = OFERTA.titulo + '.'; $('of-tira-d').textContent = OFERTA.detalle;
+    $('oferta-tira').hidden = false;
+    var abrirOferta = function(){ var d = $('dlg-oferta'); if (d.showModal) d.showModal(); else d.setAttribute('open',''); };
+    $('oferta-tira').addEventListener('click', abrirOferta);
+    var visto = false; try { visto = sessionStorage.getItem('hingabe-oferta') === OFERTA.titulo; } catch(e){}
+    if (!visto) { abrirOferta(); try { sessionStorage.setItem('hingabe-oferta', OFERTA.titulo); } catch(e){} }
+  }
 
   // Diálogos
   document.querySelectorAll('[data-abrir]').forEach(function(b){
