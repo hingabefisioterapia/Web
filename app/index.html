@@ -131,10 +131,11 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
 .oferta-tira b{color:var(--oro)}
 .oferta-tira .emo{font-size:1.4rem}
 #dlg-oferta{border:2px solid var(--oro);overflow:visible}
-.dlg-oferta{position:relative;text-align:center;align-items:center;padding-top:28px}
+.dlg-oferta{position:relative;text-align:center;align-items:center;padding-top:52px}
 .dlg-oferta .x{position:absolute;top:6px;right:6px;width:48px;height:48px;border:0;background:none;color:var(--crema);font-size:1.75rem;line-height:1;cursor:pointer;border-radius:50%}
 .dlg-oferta .x:focus-visible{outline:3px solid var(--crema)}
 .of-sello{font-family:var(--f-display);font-size:4.5rem;line-height:.9;color:var(--oro);letter-spacing:.02em}
+.of-antes{font-size:1.0625rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--crema)}
 .of-titulo{font-size:1.375rem;font-weight:600;outline:none}
 .of-det{color:var(--texto-suave)}
 .dlg-oferta .boton{width:100%}
@@ -246,6 +247,7 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
   <dialog id="dlg-oferta" aria-labelledby="of-titulo">
     <form method="dialog" class="dlg dlg-oferta" novalidate>
       <button type="submit" class="x" value="cerrar" aria-label="Cerrar" formnovalidate>×</button>
+      <p class="of-antes" id="of-antes"></p>
       <div class="of-sello" id="of-sello"></div>
       <h2 class="of-titulo" id="of-titulo" tabindex="-1" autofocus></h2>
       <p class="of-det" id="of-det"></p>
@@ -377,15 +379,16 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
   // Oferta activa: para quitarla, pon activa: false
   var OFERTA = {
     activa: true,
+    antes: 'Nueva apertura en San Agustín del Guadalix',
     sello: '2x1',
-    titulo: 'Oferta 2x1',
+    titulo: 'Celebramos la apertura de Hingabe Fisioterapia con un 2x1',
     detalle: 'Solo para los 30 primeros pacientes, hasta el X de X.',
     whatsapp: 'Hola Marcos, quiero información sobre la oferta 2x1.'
   };
   if (OFERTA.activa) {
-    $('of-sello').textContent = OFERTA.sello; $('of-titulo').textContent = OFERTA.titulo; $('of-det').textContent = OFERTA.detalle;
+    $('of-antes').textContent = OFERTA.antes; $('of-sello').textContent = OFERTA.sello; $('of-titulo').textContent = OFERTA.titulo; $('of-det').textContent = OFERTA.detalle;
     $('of-wa').href = 'https://wa.me/34669992941?text=' + encodeURIComponent(OFERTA.whatsapp);
-    $('of-tira-t').textContent = OFERTA.titulo + '.'; $('of-tira-d').textContent = OFERTA.detalle;
+    $('of-tira-t').textContent = 'Nueva apertura: 2x1.'; $('of-tira-d').textContent = OFERTA.detalle;
     $('oferta-tira').hidden = false;
     var abrirOferta = function(){ var d = $('dlg-oferta'); if (d.showModal) d.showModal(); else d.setAttribute('open',''); };
     $('oferta-tira').addEventListener('click', abrirOferta);
