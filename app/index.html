@@ -70,6 +70,30 @@ ol.pasos b{color:var(--crema)}
 .ico *{stroke:var(--crema)}
 .nota{font-size:1.0625rem}
 [hidden]{display:none!important}
+.grupo{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.grupo h2,.instalar h2{font-size:1.125rem;font-weight:600}
+.lista{list-style:none;border-radius:14px;overflow:hidden;border:1.5px solid rgba(255,254,247,.5)}
+.lista li+li{border-top:1px solid rgba(255,254,247,.22)}
+.fila-op{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;padding:12px 16px;background:var(--petroleo);color:var(--crema);text-decoration:none;font:inherit;font-weight:600;text-align:left;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fila-op:active{background:#17403F}
+.fila-op:focus-visible{outline:3px solid var(--crema);outline-offset:-3px}
+.fila-op svg{width:24px;height:24px;flex:none}
+.fila-op svg *{stroke:var(--arena)}
+.fila-op span{display:flex;flex-direction:column}
+.fila-op small{font-weight:400;font-size:1.0625rem;color:var(--texto-suave)}
+dialog{margin:auto;border:0;border-radius:18px;background:var(--tinta);color:var(--crema);width:min(92vw,420px);max-height:90dvh;padding:0;border:1.5px solid rgba(255,254,247,.5)}
+dialog::backdrop{background:rgba(13,51,56,.75)}
+.dlg{display:flex;flex-direction:column;gap:12px;padding:20px}
+.dlg h2{font-size:1.25rem;font-weight:600}
+.dlg p{color:var(--texto-suave)}
+.dlg label{display:flex;flex-direction:column;gap:6px;font-weight:600}
+.dlg input{font:inherit;font-size:1.125rem;min-height:52px;padding:10px 12px;border-radius:12px;border:1.5px solid rgba(255,254,247,.5);background:var(--petroleo);color:var(--crema);color-scheme:dark;width:100%}
+.dlg-botones{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.dlg-botones .primero{background:var(--arena);border-color:var(--arena);color:var(--tinta)}
+.error{color:var(--crema)!important;font-weight:600}
+.cerrar{font:inherit;font-weight:600;min-height:48px;background:none;border:0;color:var(--crema);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.dlg-qr{align-items:center;text-align:center}
+.dlg-qr img{width:min(100%,280px);height:auto;border-radius:12px;background:var(--crema);padding:8px}
 footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1px solid rgba(84,114,115,.6);display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px}
 .enlace{color:var(--texto-suave);text-decoration:underline;text-underline-offset:3px;min-height:48px;display:inline-flex;align-items:center}
 @media (prefers-reduced-motion:reduce){.boton:active{transform:none}}
@@ -105,6 +129,62 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
       Llamar
     </a>
   </div>
+
+  <section class="grupo" aria-labelledby="t-cita">
+    <h2 id="t-cita">Tu cita</h2>
+    <ul class="lista">
+      <li><button type="button" class="fila-op" data-abrir="dlg-volver">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v4M10 15h4"/></svg>
+        <span>Recuérdame volver<small>Ponla en tu calendario</small></span></button></li>
+      <li><a class="fila-op" href="https://wa.me/34669992941?text=Hola%20Marcos%2C%20necesito%20cambiar%20o%20anular%20mi%20cita%20del%20d%C3%ADa%20" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5"/></svg>
+        <span>Cambiar o anular mi cita<small>Avísanos con 24 h de antelación</small></span></a></li>
+      <li><a class="fila-op" href="https://wa.me/34669992941?text=Hola%20Marcos%2C%20%C2%BFme%20podr%C3%ADas%20enviar%20la%20factura%20de%20mi%20sesi%C3%B3n%3F" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h6M9 18h3"/></svg>
+        <span>Pedir mi factura</span></a></li>
+      <li><a class="fila-op" href="https://wa.me/34669992941?text=Hola%20Marcos%2C%20tengo%20una%20duda." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17.5h.01"/></svg>
+        <span>¿Tienes alguna duda?</span></a></li>
+    </ul>
+  </section>
+
+  <section class="grupo" aria-labelledby="t-comparte">
+    <h2 id="t-comparte">Compártenos</h2>
+    <ul class="lista">
+      <li><button type="button" class="fila-op" id="btn-compartir">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>
+        <span>Compartir la app<small>Por WhatsApp, Instagram o donde quieras</small></span></button></li>
+      <li><button type="button" class="fila-op" data-abrir="dlg-qr">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><path d="M14 14h2.5v2.5H14zM18 18h2.5v2.5H18zM14 20.5h2M20.5 14v2"/></svg>
+        <span>Enseñar el QR<small>Para pasarla en persona</small></span></button></li>
+      <li><a class="fila-op" href="https://www.google.com/maps?cid=3033593636546229149" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>
+        <span>Déjanos tu opinión en Google</span></a></li>
+    </ul>
+  </section>
+
+  <dialog id="dlg-volver" aria-labelledby="t-volver">
+    <form method="dialog" class="dlg">
+      <h2 id="t-volver">Recuérdame volver</h2>
+      <p>Pon el día y la hora de tu próxima sesión y añádela a tu calendario.</p>
+      <label>Día<input type="date" id="v-dia" required></label>
+      <label>Hora<input type="time" id="v-hora" step="900" required></label>
+      <p class="error" id="v-error" hidden>Elige el día y la hora.</p>
+      <div class="dlg-botones" id="v-botones">
+        <button type="button" class="boton" id="v-google">Añadir a Google Calendar</button>
+        <button type="button" class="boton" id="v-ics">Añadir al calendario del iPhone</button>
+      </div>
+      <button class="cerrar" value="cerrar">Cerrar</button>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-qr" aria-labelledby="t-qr">
+    <form method="dialog" class="dlg dlg-qr">
+      <h2 id="t-qr">Escanéalo para tener Hingabe Fisioterapia en tu móvil</h2>
+      <img src="/app/qr.svg" alt="Código QR de la app de Hingabe Fisioterapia" width="280" height="280">
+      <button class="cerrar" value="cerrar">Cerrar</button>
+    </form>
+  </dialog>
 
   <section class="instalar" id="instalar" hidden aria-labelledby="t-instalar">
     <h2 id="t-instalar">Ten Hingabe Fisioterapia en tu móvil</h2>
@@ -172,6 +252,63 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
       window.addEventListener('appinstalled', function(){ $('instalar').hidden = true; });
     }
   }
+
+  // Diálogos
+  document.querySelectorAll('[data-abrir]').forEach(function(b){
+    b.addEventListener('click', function(){ var d = $(b.getAttribute('data-abrir')); if (d.showModal) d.showModal(); else d.setAttribute('open',''); });
+  });
+
+  // Compartir
+  var URL_APP = 'https://www.hingabefisioterapia.com/app/';
+  var TXT = 'Te paso la app de Hingabe Fisioterapia, en San Agustín del Guadalix. Desde ahí pides cita en un toque:';
+  $('btn-compartir').addEventListener('click', function(){
+    if (navigator.share) { navigator.share({ title: 'Hingabe Fisioterapia', text: TXT, url: URL_APP }).catch(function(){}); }
+    else { window.open('https://wa.me/?text=' + encodeURIComponent(TXT + ' ' + URL_APP), '_blank', 'noopener'); }
+  });
+
+  // Recuérdame volver
+  var LUGAR = 'Hingabe Fisioterapia, Calle de la Soledad, 7, Urb. Los Pórticos, local 7, 28750 San Agustín del Guadalix, Madrid';
+  var TITULO = 'Sesión en Hingabe Fisioterapia';
+  var NOTA = 'Si necesitas cambiar o anular la cita, avísanos por WhatsApp (669 992 941) con 24 h de antelación.';
+  var hoy = new Date(); hoy.setMinutes(hoy.getMinutes() - hoy.getTimezoneOffset());
+  $('v-dia').min = hoy.toISOString().slice(0,10);
+  if (ios) { $('v-ics').classList.add('primero'); $('v-botones').insertBefore($('v-ics'), $('v-google')); }
+  else { $('v-google').classList.add('primero'); }
+  function fecha(){
+    var d = $('v-dia').value, h = $('v-hora').value;
+    $('v-error').hidden = !!(d && h);
+    if (!d || !h) return null;
+    var p = d.split('-').map(Number), q = h.split(':').map(Number);
+    var ini = new Date(p[0], p[1]-1, p[2], q[0], q[1]);
+    var fin = new Date(ini.getTime() + 60*60000);
+    return { ini: ini, fin: fin };
+  }
+  function local(dt){ function z(n){ return (n<10?'0':'')+n; } return dt.getFullYear()+z(dt.getMonth()+1)+z(dt.getDate())+'T'+z(dt.getHours())+z(dt.getMinutes())+'00'; }
+  $('v-google').addEventListener('click', function(){
+    var f = fecha(); if (!f) return;
+    var u = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+      + '&text=' + encodeURIComponent(TITULO)
+      + '&dates=' + local(f.ini) + '/' + local(f.fin)
+      + '&ctz=Europe/Madrid'
+      + '&location=' + encodeURIComponent(LUGAR)
+      + '&details=' + encodeURIComponent(NOTA);
+    window.open(u, '_blank', 'noopener');
+  });
+  $('v-ics').addEventListener('click', function(){
+    var f = fecha(); if (!f) return;
+    function esc(s){ return s.replace(/\\/g,'\\\\').replace(/,/g,'\\,').replace(/;/g,'\\;'); }
+    var ahora = new Date().toISOString().replace(/[-:]/g,'').slice(0,15) + 'Z';
+    var ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Hingabe Fisioterapia//App//ES','CALSCALE:GREGORIAN','BEGIN:VEVENT',
+      'UID:' + Date.now() + '@hingabefisioterapia.com','DTSTAMP:' + ahora,
+      'DTSTART:' + local(f.ini),'DTEND:' + local(f.fin),
+      'SUMMARY:' + esc(TITULO),'LOCATION:' + esc(LUGAR),'DESCRIPTION:' + esc(NOTA),
+      'BEGIN:VALARM','TRIGGER:-PT1H','ACTION:DISPLAY','DESCRIPTION:' + esc(TITULO),'END:VALARM',
+      'END:VEVENT','END:VCALENDAR'].join('\r\n');
+    var a = document.createElement('a');
+    a.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
+    a.download = 'cita-hingabe-fisioterapia.ics';
+    document.body.appendChild(a); a.click(); a.remove();
+  });
 
   // Service worker: solo controla /app/
   if ('serviceWorker' in navigator) {
