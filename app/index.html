@@ -82,6 +82,7 @@ ol.pasos b{color:var(--crema)}
 .c-hoy{color:var(--texto-suave)}
 .c-link{font:inherit;font-weight:600;background:none;border:0;color:var(--crema);text-decoration:underline;text-underline-offset:3px;min-height:48px;cursor:pointer}
 .c-canje{display:block;margin:4px auto 0}
+.c-ant{align-self:flex-start;padding:0}
 .c-cond summary{cursor:pointer;color:var(--texto-suave);text-decoration:underline;text-underline-offset:3px;min-height:44px;display:flex;align-items:center;list-style:none}
 .c-cond summary::-webkit-details-marker{display:none}
 .c-cond p{color:var(--texto-suave)}
@@ -108,7 +109,7 @@ dialog::backdrop{background:rgba(13,51,56,.75)}
 .dlg h2{font-size:1.25rem;font-weight:600}
 .dlg p{color:var(--texto-suave)}
 .dlg label{display:flex;flex-direction:column;gap:6px;font-weight:600}
-.dlg input{font:inherit;font-size:1.125rem;min-height:52px;padding:10px 12px;border-radius:12px;border:1.5px solid rgba(255,254,247,.5);background:var(--petroleo);color:var(--crema);color-scheme:dark;width:100%}
+.dlg select,.dlg input{font:inherit;font-size:1.125rem;min-height:52px;padding:10px 12px;border-radius:12px;border:1.5px solid rgba(255,254,247,.5);background:var(--petroleo);color:var(--crema);color-scheme:dark;width:100%}
 .dlg-botones{display:flex;flex-direction:column;gap:10px;margin-top:4px}
 .dlg-botones .primero{background:var(--arena);border-color:var(--arena);color:var(--tinta)}
 .error{color:var(--crema)!important;font-weight:600}
@@ -133,8 +134,9 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
     <div class="puntos" id="c-puntos" aria-hidden="true"></div>
     <p class="c-msg" id="c-msg" aria-live="polite"></p>
     <div id="c-normal">
-      <button type="button" class="boton c-btn" id="c-sumar">Apunté mi sesión de hoy</button>
+      <button type="button" class="boton c-btn" id="c-sumar">Apuntar mi sesión de hoy</button>
       <p class="c-hoy" id="c-hoy" hidden>Sesión de hoy apuntada. <button type="button" class="c-link" id="c-deshacer">Deshacer</button></p>
+      <button type="button" class="c-link c-ant" data-abrir="dlg-anteriores">Apuntar sesiones anteriores</button>
     </div>
     <div id="c-premio" hidden>
       <a class="boton c-btn" href="https://wa.me/34669992941?text=Hola%20Marcos%2C%20he%20completado%2010%20sesiones%20de%20fisioterapia.%20%C2%BFMe%20lo%20compruebas%20para%20agendar%20mi%20presoterapia%20de%20regalo%3F" target="_blank" rel="noopener">Avisar a Marcos por WhatsApp</a>
@@ -212,6 +214,16 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
         <button type="button" class="boton" id="v-google">Añadir a Google Calendar</button>
         <button type="button" class="boton" id="v-ics">Añadir al calendario del iPhone</button>
       </div>
+      <button type="submit" class="cerrar" value="cerrar" formnovalidate>Cerrar</button>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-anteriores" aria-labelledby="t-ant">
+    <form method="dialog" class="dlg" novalidate>
+      <h2 id="t-ant">Apuntar sesiones anteriores</h2>
+      <p>¿Cuántas sesiones de fisioterapia llevas sin apuntar?</p>
+      <label>Sesiones<select id="a-num"></select></label>
+      <div class="dlg-botones"><button type="button" class="boton primero" id="a-ok">Apuntar</button></div>
       <button type="submit" class="cerrar" value="cerrar" formnovalidate>Cerrar</button>
     </form>
   </dialog>
@@ -315,6 +327,15 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
   $('c-sumar').addEventListener('click', function(){ var s = leer(); if (s.ultimo === hoyStr() || s.n >= 10) return; guardar({ n: s.n + 1, ultimo: hoyStr() }); pintar(); });
   $('c-deshacer').addEventListener('click', function(){ var s = leer(); if (s.ultimo !== hoyStr()) return; guardar({ n: Math.max(0, s.n - 1), ultimo: '' }); pintar(); });
   $('c-canjear').addEventListener('click', function(){ if (confirm('¿Seguro que ya la has canjeado? El contador volverá a 0.')) { guardar({ n: 0, ultimo: hoyStr() }); pintar(); } });
+  function opciones(){
+    var sel = $('a-num'), libres = Math.min(9, 10 - leer().n); sel.innerHTML = '';
+    for (var i = 1; i <= libres; i++) { var o = document.createElement('option'); o.value = i; o.textContent = i + (i === 1 ? ' sesión' : ' sesiones'); sel.appendChild(o); }
+  }
+  document.querySelector('[data-abrir="dlg-anteriores"]').addEventListener('click', opciones);
+  $('a-ok').addEventListener('click', function(){
+    var s = leer(), k = parseInt($('a-num').value, 10) || 0;
+    guardar({ n: Math.min(10, s.n + k), ultimo: s.ultimo }); pintar(); $('dlg-anteriores').close();
+  });
   pintar();
 
   // Diálogos
