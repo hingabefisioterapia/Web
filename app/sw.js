@@ -1,5 +1,5 @@
 // Hingabe app: solo gestiona peticiones de /app/. Todo lo demás pasa sin tocar.
-const CACHE = 'hingabe-app-v9';
+const CACHE = 'hingabe-app-v10';
 const ARCHIVOS = [
   '/app/',
   '/app/manifest.webmanifest',

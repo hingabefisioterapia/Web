@@ -40,6 +40,7 @@ a{color:inherit}
 .cabecera img{width:84px;height:auto}
 h1{font-family:var(--f-display);font-weight:400;font-size:2.25rem;line-height:1.05;letter-spacing:.01em}
 .bienvenida{color:var(--texto-suave);max-width:30ch}
+.quien{color:var(--texto-suave);font-size:1.0625rem}
 .linea{width:48px;height:2px;background:var(--arena);border:0;margin:2px auto 0}
 .boton{
   display:flex;align-items:center;justify-content:center;gap:12px;
@@ -148,6 +149,7 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
   <header class="cabecera">
     <img src="/app/logo.webp" alt="Hingabe Fisioterapia" width="220" height="263">
     <h1 id="frase">Tu fisio, a un toque.</h1>
+    <p class="quien">Marcos González · Fisioterapeuta colegiado n.º 019914</p>
     <hr class="linea">
   </header>
 
@@ -219,7 +221,7 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
     <ul class="lista">
       <li><button type="button" class="fila-op" id="btn-compartir">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>
-        <span>Compartir la app<small>Por WhatsApp, Instagram o donde quieras</small></span></button></li>
+        <span>Recomendar a un amigo o familiar<small>Por WhatsApp, Instagram o donde quieras</small></span></button></li>
       <li><button type="button" class="fila-op" data-abrir="dlg-qr">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><path d="M14 14h2.5v2.5H14zM18 18h2.5v2.5H18zM14 20.5h2M20.5 14v2"/></svg>
         <span>Enseñar el QR<small>Para pasarla en persona</small></span></button></li>
@@ -403,7 +405,7 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
 
   // Compartir
   var URL_APP = 'https://www.hingabefisioterapia.com/app/';
-  var TXT = 'Te paso la app de Hingabe Fisioterapia, en San Agustín del Guadalix. Desde ahí pides cita en un toque:';
+  var TXT = 'Te recomiendo Hingabe Fisioterapia, en San Agustín del Guadalix. Desde aquí pides cita en un toque:';
   $('btn-compartir').addEventListener('click', function(){
     if (navigator.share) { navigator.share({ title: 'Hingabe Fisioterapia', text: TXT, url: URL_APP }).catch(function(){}); }
     else { window.open('https://wa.me/?text=' + encodeURIComponent(TXT + ' ' + URL_APP), '_blank', 'noopener'); }
