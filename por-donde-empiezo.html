@@ -9,24 +9,24 @@
 
 <meta name="description" content="Responde 3 preguntas y te orientamos personalmente por WhatsApp. Fisioterapia en San Agustín del Guadalix.">
 <meta name="robots" content="noindex,follow">
-<style>@font-face{font-family:"League Gothic";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/league-gothic-latin-400-normal.woff2) format("woff2")}
-:root{--petrol:#0D3338;--crema:#FFFEF7;--sand:#F3F1E6;--turq:#C9A96E;--turq-soft:#F1E8D6;--ink:#0B2B2F;--muted:#4d6466;--line:rgba(13,51,56,.16);color-scheme:light}
+<style>
+:root{--petrol:#083B3F;--crema:#EDE8D8;--sand:#EDE8D8;--turq:#C8A77F;--turq-soft:#EDE8D8;--ink:#083B3F;--muted:#1C4B4F;--line:rgba(8,59,63,.16);color-scheme:light}
 *{box-sizing:border-box}
-body{margin:0;background:var(--crema);color:var(--ink);font:17px/1.55 "Hanken Grotesk","Helvetica Neue",Arial,sans-serif}
+body{margin:0;background:var(--crema);color:var(--ink);font:17px/1.55 "DM Sans","Helvetica Neue",Arial,sans-serif}
 .wrap{max-width:720px;margin:0 auto;padding:0 16px}
 header{border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:72px;max-width:1100px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--petrol);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:15px;line-height:1.1}
 .brand img{height:42px;width:auto}
-.brand small{display:block;font-weight:500;letter-spacing:.2em;font-size:10px;color:#547273}
+.brand small{display:block;font-weight:500;letter-spacing:.2em;font-size:10px;color:#1C4B4F}
 .home-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;background:var(--petrol);color:var(--crema);font-weight:700;font-size:16px;text-decoration:none;white-space:nowrap}
 .home-btn span{font-size:20px}
-.home-btn:hover{background:#123f45}
+.home-btn:hover{background:#083B3F}
 @media (max-width:620px){header .wrap{flex-wrap:wrap;padding-block:12px}header .home-btn{width:100%}}
 main{padding:34px 0 40px}
-h1{font-family:"League Gothic",Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(40px,8vw,62px);line-height:.95;color:var(--petrol);margin:0}
+h1{font-family:var(--f-body);font-weight:700;font-size:clamp(27.2px,5.44vw,42.16px);line-height:1.1;color:var(--petrol);margin:0}
 .lead{margin:14px 0 26px;font-size:19px;color:var(--muted)}
-.q{border:0;margin:0 0 22px;padding:20px;background:#FFFEF7;border:1px solid var(--line);border-radius:16px}
+.q{border:0;margin:0 0 22px;padding:20px;background:#EDE8D8;border:1px solid var(--line);border-radius:16px}
 legend{float:left;width:100%;padding:0;margin-bottom:14px;font-weight:700;font-size:19px;color:var(--petrol);display:flex;align-items:center;gap:10px}
 .n{flex-shrink:0;width:32px;height:32px;border-radius:50%;background:var(--turq);color:var(--petrol);display:grid;place-items:center;font-size:16px}
 .opts{clear:both;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
@@ -40,7 +40,7 @@ legend{float:left;width:100%;padding:0;margin-bottom:14px;font-weight:700;font-s
 .name:focus{outline:3px solid var(--turq);outline-offset:2px;border-color:var(--petrol)}
 .err{margin:10px 0 0;color:#a33a1a;font-weight:600;font-size:15px}
 .errsum{margin:0 0 12px;padding:12px 14px;border-radius:12px;background:#fbe9e4;color:#7a2a12;font-weight:600;font-size:15px}
-.send{margin-top:6px;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:62px;border:0;border-radius:999px;background:#25D366;color:#0B2B2F;font:inherit;font-size:19px;font-weight:700;cursor:pointer}
+.send{margin-top:6px;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:62px;border:0;border-radius:999px;background:#25D366;color:#083B3F;font:inherit;font-size:19px;font-weight:700;cursor:pointer}
 .send svg{width:24px;height:24px}
 .send:hover{background:#1fbd5a}
 .preview{margin:0 0 16px;padding:14px 16px;border-radius:12px;background:var(--turq-soft);color:var(--petrol);font-size:15px}
@@ -49,7 +49,7 @@ legend{float:left;width:100%;padding:0;margin-bottom:14px;font-weight:700;font-s
 .small a{color:var(--petrol)}
 .send{text-decoration:none}
 body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
-.fixbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,254,247,.97);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(13,51,56,.08);padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px))}
+.fixbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(237,232,216,.97);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(8,59,63,.08);padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px))}
 .fixbar .wrap{display:flex;justify-content:center}
 .fixbar .home-btn{width:100%;max-width:480px}
 @media (max-width:620px){.q{padding:16px}}
@@ -59,22 +59,22 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 @font-face{font-family:"DM Sans";font-weight:500;font-display:swap;src:url(fonts/dm-sans-latin-500-normal.woff2) format("woff2")}
 @font-face{font-family:"DM Sans";font-weight:600;font-display:swap;src:url(fonts/dm-sans-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"DM Sans";font-weight:700;font-display:swap;src:url(fonts/dm-sans-latin-700-normal.woff2) format("woff2")}
-:root{--f-body:"DM Sans","Helvetica Neue",Arial,sans-serif;--turq:#C9A96E;--turq-ink:#547273;--turq-soft:#F1E8D6;--ink:#0D3338;--sand:#F5EFE3}
+:root{--f-body:"DM Sans","Helvetica Neue",Arial,sans-serif;--turq:#C8A77F;--turq-ink:#1C4B4F;--turq-soft:#EDE8D8;--ink:#083B3F;--sand:#EDE8D8}
 body{font-family:var(--f-body)}
-.eyebrow{color:#547273}
-.dark .eyebrow,.hero-full .eyebrow,.banner .eyebrow{color:#C9A96E}
-.pa .pa-tag{background:#C9A96E;color:#0D3338}
+.eyebrow{color:#1C4B4F}
+.dark .eyebrow,.hero-full .eyebrow,.banner .eyebrow{color:#C8A77F}
+.pa .pa-tag{background:#C8A77F;color:#083B3F}
 /* Reservar: oscuro sobre fondo claro, arena sobre fondo oscuro */
-.btn-res,.s-res-b{background:#0D3338!important;color:#FFFEF7!important}
-.dark .btn-res,.hero-full .btn-res,.banner .btn-res,.row.fav .btn-res,.close .btn-res,.pa .btn-res,#readaptacion .btn-res{background:#C9A96E!important;color:#0D3338!important}
+.btn-res,.s-res-b{background:#083B3F!important;color:#EDE8D8!important}
+.dark .btn-res,.hero-full .btn-res,.banner .btn-res,.row.fav .btn-res,.close .btn-res,.pa .btn-res,#readaptacion .btn-res{background:#C8A77F!important;color:#083B3F!important}
 .btn-sec{border-color:#1C4B4F;color:#1C4B4F}
 @media (min-width:1181px) and (max-width:1600px){.nav>.wrap>ul{gap:4px}.nav>.wrap>ul>li>a,.nav>.wrap>ul>li>button{font-size:13.5px;letter-spacing:-.01em}}
-.dark .btn-sec,.hero-full .btn-sec,.banner .btn-sec{border-color:#FFFEF7;color:#FFFEF7}
+.dark .btn-sec,.hero-full .btn-sec,.banner .btn-sec{border-color:#EDE8D8;color:#EDE8D8}
 @font-face{font-family:"DM Sans Fallback";src:local("Arial");size-adjust:104%;ascent-override:94%;descent-override:29%;line-gap-override:0%}
 :root{--f-body:"DM Sans","DM Sans Fallback",Arial,sans-serif}
 </style></head><body>
 <header><div class="wrap">
-  <a class="brand" href="/"><img src="img/mark.webp" alt="" width="46" height="44"><span>Hingabe<small>Fisioterapia</small></span></a>
+  <a class="brand" href="/"><img src="img/logo-horizontal-verde.svg" alt="Hingabe Fisioterapia" width="127" height="44" style="height:44px;width:auto"></a>
   <a class="home-btn" href="/"><span aria-hidden="true">←</span> Volver a la página principal</a>
 </div></header>
 <main><div class="wrap">
