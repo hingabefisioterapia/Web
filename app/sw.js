@@ -1,15 +1,15 @@
 // Hingabe app: solo gestiona peticiones de /app/. Todo lo demás pasa sin tocar.
-const CACHE = 'hingabe-app-v10';
+const CACHE = 'hingabe-app-v11';
 const ARCHIVOS = [
   '/app/',
   '/app/manifest.webmanifest',
-  '/app/logo.webp',
+  '/app/logo.svg',
   '/app/qr.svg',
   '/app/icons/icon-192.png',
   '/app/icons/apple-touch-icon-180.png',
   '/app/fonts/dm-sans-latin-400-normal.woff2',
   '/app/fonts/dm-sans-latin-600-normal.woff2',
-  '/app/fonts/league-gothic-latin-400-normal.woff2'
+  '/app/fonts/dm-sans-latin-700-normal.woff2'
 ];
 
 self.addEventListener('install', e => {

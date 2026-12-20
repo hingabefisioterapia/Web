@@ -6,7 +6,7 @@
 <title>Hingabe Fisioterapia</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Pide cita en Hingabe Fisioterapia en un toque.">
-<meta name="theme-color" content="#0D3338">
+<meta name="theme-color" content="#083B3F">
 <link rel="manifest" href="/app/manifest.webmanifest">
 <link rel="icon" href="/app/icons/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/app/icons/apple-touch-icon-180.png">
@@ -18,12 +18,12 @@
 <style>
 @font-face{font-family:"DM Sans";font-weight:400;font-display:swap;src:url(/app/fonts/dm-sans-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"DM Sans";font-weight:600;font-display:swap;src:url(/app/fonts/dm-sans-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:"League Gothic";font-weight:400;font-display:swap;src:url(/app/fonts/league-gothic-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:700;font-display:swap;src:url(/app/fonts/dm-sans-latin-700-normal.woff2) format("woff2")}
 :root{
-  --tinta:#0D3338;--petroleo:#1C4B4F;--salvia:#547273;--crema:#FFFEF7;--arena:#C9A96E;
-  --texto-suave:#D9E2DF;--oro:#E4C27A;
+  /* Paleta de marca (rotulista, dic 2026) */
+  --tinta:#083B3F;--petroleo:#1C4B4F;--crema:#EDE8D8;--arena:#C8A77F;
+  --texto-suave:rgba(237,232,216,.82);--linea:rgba(237,232,216,.45);--linea-suave:rgba(237,232,216,.2);
   --f-body:"DM Sans","Helvetica Neue",Arial,sans-serif;
-  --f-display:"League Gothic","Arial Narrow",Impact,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -37,49 +37,49 @@ body{
 main{width:100%;max-width:440px;display:flex;flex-direction:column;gap:14px;flex:1}
 a{color:inherit}
 .cabecera{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;padding:4px 0 6px}
-.cabecera img{width:84px;height:auto}
-h1{font-family:var(--f-display);font-weight:400;font-size:2.25rem;line-height:1.05;letter-spacing:.01em}
+.cabecera img{width:112px;height:auto}
+h1{font-weight:700;font-size:1.875rem;line-height:1.15;letter-spacing:-.01em}
 .bienvenida{color:var(--texto-suave);max-width:30ch}
 .quien{color:var(--texto-suave);font-size:1.0625rem}
-.linea{width:48px;height:2px;background:var(--arena);border:0;margin:2px auto 0}
+.linea{width:48px;height:2px;background:var(--linea);border:0;margin:2px auto 0}
 .boton{
   display:flex;align-items:center;justify-content:center;gap:12px;
   min-height:56px;padding:12px 18px;border-radius:14px;
   text-decoration:none;font-weight:600;font-size:1.125rem;line-height:1.25;text-align:center;
-  border:1.5px solid rgba(255,254,247,.5);background:var(--petroleo);color:var(--crema);
+  border:1.5px solid var(--linea);background:var(--petroleo);color:var(--crema);
   -webkit-tap-highlight-color:transparent;
 }
 .boton:active{transform:scale(.98)}
 .boton:focus-visible,.enlace:focus-visible,button:focus-visible{outline:3px solid var(--crema);outline-offset:3px}
 .boton svg{width:24px;height:24px;flex:none}
-.boton svg *{stroke:var(--arena)}
+.boton svg *{stroke:var(--crema)}
 .cita{min-height:72px;font-size:1.3125rem;background:var(--arena);border-color:var(--arena);color:var(--tinta);flex-direction:column;gap:2px}
 .cita small{font-weight:400;font-size:1.0625rem}
 .fila{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .aviso{display:none;background:var(--crema);color:var(--tinta);border-radius:14px;padding:14px 16px}
 .aviso a{font-weight:600}
 body.sin-red .aviso{display:block}
-.instalar{margin-top:14px;border-top:1px solid rgba(84,114,115,.6);padding-top:18px;display:flex;flex-direction:column;gap:12px}
+.instalar{margin-top:14px;border-top:1px solid var(--linea-suave);padding-top:18px;display:flex;flex-direction:column;gap:12px}
 .instalar h2{font-size:1.125rem;font-weight:600}
 .instalar p,.instalar li{color:var(--texto-suave)}
 button.boton{width:100%;font-family:inherit;cursor:pointer}
 ol.pasos{list-style:none;display:flex;flex-direction:column;gap:10px;counter-reset:p}
 ol.pasos li{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start;background:var(--petroleo);border-radius:12px;padding:12px}
-ol.pasos li::before{counter-increment:p;content:counter(p);width:36px;height:36px;border-radius:50%;border:1.5px solid var(--arena);display:grid;place-items:center;font-weight:600;color:var(--crema)}
+ol.pasos li::before{counter-increment:p;content:counter(p);width:36px;height:36px;border-radius:50%;border:1.5px solid var(--crema);display:grid;place-items:center;font-weight:600;color:var(--crema)}
 ol.pasos b{color:var(--crema)}
 .ico{display:inline-block;vertical-align:-5px;width:22px;height:22px}
 .ico *{stroke:var(--crema)}
 .nota{font-size:1.0625rem}
 [hidden]{display:none!important}
-.contador{position:relative;background:linear-gradient(160deg,#1F5357 0%,var(--petroleo) 60%);border:1.5px solid var(--oro);box-shadow:0 0 0 4px rgba(228,194,122,.12);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.contador{position:relative;background:var(--petroleo);border:1.5px solid var(--linea);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
 .cont-cab{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .cont-cab h2{font-size:1.125rem;font-weight:600}
 .cont-cab span{font-weight:600}
 .puntos{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
 .puntos i{display:block;aspect-ratio:1;max-width:28px;justify-self:center;width:100%}
 .puntos svg{width:100%;height:100%;display:block}
-.puntos path{fill:none;stroke:var(--oro);stroke-width:1.6;stroke-linejoin:round}
-.puntos i.on path{fill:var(--oro)}
+.puntos path{fill:none;stroke:var(--arena);stroke-width:1.6;stroke-linejoin:round}
+.puntos i.on path{fill:var(--arena)}
 .puntos i.on{animation:brillo .5s ease-out}
 @keyframes brillo{0%{transform:scale(.6)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
 .c-msg{color:var(--texto-suave)}
@@ -91,54 +91,54 @@ ol.pasos b{color:var(--crema)}
 .c-cond summary{cursor:pointer;color:var(--texto-suave);text-decoration:underline;text-underline-offset:3px;min-height:44px;display:flex;align-items:center;list-style:none}
 .c-cond summary::-webkit-details-marker{display:none}
 .c-cond p{color:var(--texto-suave)}
-.contador.premio{background:var(--arena);border-color:var(--arena);color:var(--tinta)}
-.contador.premio .c-msg,.contador.premio .c-cond summary,.contador.premio .c-cond p{color:var(--tinta)}
-.contador.premio .puntos path{stroke:var(--tinta);fill:var(--tinta)}
+.contador.premio{border:2px solid var(--arena)}
 .contador.premio .regalo{animation:baile 1.6s ease-in-out infinite}
 @keyframes baile{0%,100%{transform:rotate(14deg)}50%{transform:rotate(-6deg) scale(1.1)}}
-.contador.premio .c-btn{background:var(--tinta);color:var(--crema);border-color:var(--tinta)}
-.contador.premio .c-link{color:var(--tinta)}
 .contador.premio .c-msg{font-size:1.25rem;font-weight:600}
 .grupo{margin-top:12px;display:flex;flex-direction:column;gap:8px}
 .grupo h2,.instalar h2{font-size:1.125rem;font-weight:600}
-.lista{list-style:none;border-radius:14px;overflow:hidden;border:1.5px solid rgba(255,254,247,.5)}
-.lista li+li{border-top:1px solid rgba(255,254,247,.22)}
+.lista{list-style:none;border-radius:14px;overflow:hidden;border:1.5px solid var(--linea)}
+.lista li+li{border-top:1px solid var(--linea-suave)}
 .fila-op{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;padding:12px 16px;background:var(--petroleo);color:var(--crema);text-decoration:none;font:inherit;font-weight:600;text-align:left;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.fila-op:active{background:#17403F}
+.fila-op:active{background:var(--tinta)}
 .fila-op:focus-visible{outline:3px solid var(--crema);outline-offset:-3px}
 .fila-op svg{width:24px;height:24px;flex:none}
-.fila-op svg *{stroke:var(--arena)}
+.fila-op svg *{stroke:var(--crema)}
 .fila-op span{display:flex;flex-direction:column}
 .fila-op small{font-weight:400;font-size:1.0625rem;color:var(--texto-suave)}
-dialog{margin:auto;border:0;border-radius:18px;background:var(--tinta);color:var(--crema);width:min(92vw,420px);max-height:90dvh;padding:0;border:1.5px solid rgba(255,254,247,.5)}
-dialog::backdrop{background:rgba(13,51,56,.75)}
+dialog{margin:auto;border:0;border-radius:18px;background:var(--tinta);color:var(--crema);width:min(92vw,420px);max-height:90dvh;padding:0;border:1.5px solid var(--linea)}
+dialog::backdrop{background:rgba(8,59,63,.8)}
 .dlg{display:flex;flex-direction:column;gap:12px;padding:20px}
 .dlg h2{font-size:1.25rem;font-weight:600}
 .dlg p{color:var(--texto-suave)}
 .dlg label{display:flex;flex-direction:column;gap:6px;font-weight:600}
-.dlg select,.dlg input{font:inherit;font-size:1.125rem;min-height:52px;padding:10px 12px;border-radius:12px;border:1.5px solid rgba(255,254,247,.5);background:var(--petroleo);color:var(--crema);color-scheme:dark;width:100%}
+.dlg select,.dlg input{font:inherit;font-size:1.125rem;min-height:52px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--linea);background:var(--petroleo);color:var(--crema);color-scheme:dark;width:100%}
 .dlg-botones{display:flex;flex-direction:column;gap:10px;margin-top:4px}
 .dlg-botones .primero{background:var(--arena);border-color:var(--arena);color:var(--tinta)}
 .error{color:var(--crema)!important;font-weight:600}
 .cerrar{font:inherit;font-weight:600;min-height:48px;background:none;border:0;color:var(--crema);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .dlg-qr{align-items:center;text-align:center}
 .dlg-qr img{width:min(100%,280px);height:auto;border-radius:12px;background:var(--crema);padding:8px}
-footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1px solid rgba(84,114,115,.6);display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px}
+.firma{text-align:center;font-weight:700;font-size:1.375rem;margin-top:22px}
+.firma span{color:var(--arena)}
+.registro{width:100%;text-align:center;font-size:.875rem;color:var(--texto-suave)}
+footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1px solid var(--linea-suave);display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px}
 .enlace{color:var(--texto-suave);text-decoration:underline;text-underline-offset:3px;min-height:48px;display:inline-flex;align-items:center}
 .regalo{position:absolute;top:-16px;right:-8px;font-size:2.4rem;line-height:1;transform:rotate(14deg);filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
-.chispa{color:var(--oro);margin-right:4px}
+.chispa{color:var(--crema);margin-right:4px}
 .cont-cab{padding-right:30px}
-.oferta-tira{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:10px 14px;border-radius:14px;border:1.5px dashed var(--oro);background:rgba(228,194,122,.10);color:var(--crema);font:inherit;text-align:left;cursor:pointer}
-.oferta-tira b{color:var(--oro)}
+.oferta-tira{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--linea);background:var(--petroleo);color:var(--crema);font:inherit;text-align:left;cursor:pointer}
+.oferta-tira b{color:var(--crema);font-weight:700}
 .oferta-tira .emo{font-size:1.4rem}
-#dlg-oferta{border:2px solid var(--oro);overflow:visible}
+#dlg-oferta{border:1.5px solid var(--linea);overflow:visible}
 .dlg-oferta{position:relative;text-align:center;align-items:center;padding-top:52px}
 .dlg-oferta .x{position:absolute;top:6px;right:6px;width:48px;height:48px;border:0;background:none;color:var(--crema);font-size:1.75rem;line-height:1;cursor:pointer;border-radius:50%}
 .dlg-oferta .x:focus-visible{outline:3px solid var(--crema)}
-.of-sello{font-family:var(--f-display);font-size:4.5rem;line-height:.9;color:var(--oro);letter-spacing:.02em}
+.of-sello{font-weight:700;font-size:4rem;line-height:1;color:var(--arena);letter-spacing:-.02em}
 .of-antes{font-size:1.0625rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--crema)}
 .of-titulo{font-size:1.375rem;font-weight:600;outline:none}
 .of-det{color:var(--texto-suave)}
+.of-reg{font-size:.875rem;color:var(--texto-suave)}
 .dlg-oferta .boton{width:100%}
 .dlg-oferta .cita{min-height:60px}
 @media (prefers-reduced-motion:reduce){.boton:active{transform:none}.puntos i.on,.contador.premio .regalo{animation:none}}
@@ -147,14 +147,14 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
 <body>
 <main>
   <header class="cabecera">
-    <img src="/app/logo.webp" alt="Hingabe Fisioterapia" width="220" height="263">
+    <img src="/app/logo.svg" alt="Hingabe Fisioterapia" width="112" height="100">
     <h1 id="frase">Tu fisio, a un toque.</h1>
-    <p class="quien">Marcos González · Fisioterapeuta colegiado n.º 019914</p>
+    <p class="quien">Marcos González · Fisioterapeuta colegiado n.º&nbsp;019914</p>
     <hr class="linea">
   </header>
 
 
-  <div class="aviso" role="status">Ahora no tienes conexión. Puedes llamarnos al <a href="tel:+34669992941">669 992 941</a>.</div>
+  <div class="aviso" role="status">Ahora no tienes conexión. Puedes llamarnos al <a href="tel:+34669992941">669 99 29 41</a>.</div>
 
   <button type="button" class="oferta-tira" id="oferta-tira" hidden><span class="emo" aria-hidden="true">🎉</span><span><b id="of-tira-t"></b> <span id="of-tira-d"></span></span></button>
 
@@ -174,7 +174,7 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
       <button type="button" class="c-link c-ant" data-abrir="dlg-anteriores">Apuntar sesiones anteriores</button>
     </div>
     <div id="c-premio" hidden>
-      <a class="boton c-btn" href="https://wa.me/34669992941?text=Hola%20Marcos%2C%20he%20completado%2010%20sesiones%20de%20fisioterapia.%20%C2%BFMe%20lo%20compruebas%20para%20agendar%20mi%20presoterapia%20de%20regalo%3F" target="_blank" rel="noopener">Avisar a Marcos por WhatsApp</a>
+      <a class="boton c-btn" href="https://wa.me/34669992941?text=Hola%20Marcos%2C%20he%20completado%2010%20sesiones%20de%20fisioterapia.%20%C2%BFMe%20lo%20compruebas%20para%20agendar%20mi%20presoterapia%20de%20regalo%3F" target="_blank" rel="noopener">Avisarnos por WhatsApp</a>
       <button type="button" class="c-link c-canje" id="c-canjear">Ya la he canjeado</button>
     </div>
     <details class="c-cond"><summary>Condiciones</summary>
@@ -253,6 +253,7 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
       <div class="of-sello" id="of-sello"></div>
       <h2 class="of-titulo" id="of-titulo" tabindex="-1" autofocus></h2>
       <p class="of-det" id="of-det"></p>
+      <p class="of-reg">Nº Registro Sanitario CS14561</p>
       <a class="boton cita" href="https://app.fisioos.io/book/hingabe-fisioterapia" target="_blank" rel="noopener">Pedir cita</a>
       <a class="boton" id="of-wa" href="#" target="_blank" rel="noopener">Preguntar por WhatsApp</a>
     </form>
@@ -303,6 +304,7 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
       <p class="nota">Te quedará el icono de Hingabe Fisioterapia junto a tus apps.</p>
     </div>
   </section>
+  <p class="firma">Cuídate<span>.</span></p>
 </main>
 
 <footer>
@@ -310,6 +312,7 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
   <a class="enlace" href="https://www.hingabefisioterapia.com/" target="_blank" rel="noopener">Web</a>
   <a class="enlace" href="/aviso-legal.html" target="_blank" rel="noopener">Aviso legal</a>
   <a class="enlace" href="/privacidad.html" target="_blank" rel="noopener">Privacidad</a>
+  <p class="registro">Nº Registro Sanitario CS14561</p>
 </footer>
 
 <script>
@@ -360,7 +363,7 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
     var premio = n >= 10;
     $('contador').classList.toggle('premio', premio);
     $('c-normal').hidden = premio; $('c-premio').hidden = !premio;
-    $('c-msg').textContent = premio ? '¡10 sesiones completadas! Escríbeme para comprobarlo y agendar tu presoterapia de regalo.' : MSG[n];
+    $('c-msg').textContent = premio ? '¡10 sesiones completadas! Escríbenos para comprobarlo y agendar tu presoterapia de regalo.' : MSG[n];
     var hecha = s.ultimo === hoyStr();
     $('c-sumar').hidden = hecha; $('c-hoy').hidden = !hecha;
   }
@@ -414,7 +417,7 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
   // Recuérdame volver
   var LUGAR = 'Hingabe Fisioterapia, Calle de la Soledad, 7, Urb. Los Pórticos, local 7, 28750 San Agustín del Guadalix, Madrid';
   var TITULO = 'Sesión en Hingabe Fisioterapia';
-  var NOTA = 'Si necesitas cambiar o anular la cita, avísanos por WhatsApp (669 992 941) con 24 h de antelación.';
+  var NOTA = 'Si necesitas cambiar o anular la cita, avísanos por WhatsApp (669 99 29 41) con 24 h de antelación.';
   var hoy = new Date(); hoy.setMinutes(hoy.getMinutes() - hoy.getTimezoneOffset());
   $('v-dia').min = hoy.toISOString().slice(0,10);
   if (ios) { $('v-ics').classList.add('primero'); $('v-botones').insertBefore($('v-ics'), $('v-google')); }
