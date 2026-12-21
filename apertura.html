@@ -37,15 +37,18 @@ a{color:inherit}
 .btn:hover{transform:translateY(-2px)}
 .btn svg{width:20px;height:20px;flex:0 0 auto}
 .btn-main{background:var(--crema);color:var(--verde);box-shadow:0 12px 28px rgba(0,0,0,.22)}
-.btn-wa{background:var(--wa);color:#083B3F}
+.btn-wa{background:var(--wa);color:#05361a;box-shadow:0 12px 26px rgba(0,0,0,.18)}
+.btn-res{background:var(--dorado);color:var(--verde);box-shadow:0 12px 28px rgba(0,0,0,.22)}
 .btn-dark{background:var(--verde);color:var(--crema);box-shadow:0 12px 26px rgba(8,59,63,.25)}
 .btn-line{border-color:rgba(237,232,216,.45);color:var(--crema)}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 
 /* Cabecera */
-.top{position:absolute;inset:0 0 auto 0;z-index:5}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:76px}
-.top img{height:40px;width:auto}
+.top{position:fixed;inset:0 0 auto 0;z-index:30;transition:background .3s,box-shadow .3s,backdrop-filter .3s}
+.top.sc{background:rgba(8,59,63,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.top.sc .wrap{min-height:68px}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:84px;transition:min-height .3s}
+.top img{height:50px;width:auto}
 .top .btn{min-height:44px;padding:0 20px;font-size:14.5px}
 
 /* Portada */
@@ -56,8 +59,10 @@ a{color:inherit}
 .hero .grid{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(28px,5vw,64px);align-items:center}
 .eyebrow{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(237,232,216,.75)}
 .hero h1{margin-top:14px;font-size:clamp(34px,5.4vw,64px);line-height:1.03;font-weight:700;letter-spacing:-.02em;max-width:15ch}
-.hero h1 .x{display:inline-block;color:var(--dorado)}
-.hero .sub{margin-top:20px;max-width:46ch;font-size:clamp(17px,1.7vw,19px);color:rgba(237,232,216,.9)}
+.hero h1 .x{display:block;color:var(--dorado);font-size:clamp(88px,13vw,168px);line-height:.9;letter-spacing:-.04em}
+.hero h1 .h1b{display:block;margin-top:6px;font-size:clamp(34px,4.6vw,56px);line-height:1.05}
+.hero .claim{margin-top:18px;font-size:clamp(20px,2.2vw,26px);font-weight:500;color:var(--crema)}
+.hero .sub{margin-top:12px;max-width:46ch;font-size:clamp(17px,1.7vw,19px);color:rgba(237,232,216,.9)}
 .hero .btns{margin-top:30px}
 
 /* Tarjeta del 2x1 */
@@ -90,8 +95,55 @@ a{color:inherit}
 
 /* Franja de confianza */
 .trust{background:var(--petroleo);color:var(--crema)}
-.trust .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 34px;padding-block:18px;font-size:15px}
-.trust span{display:inline-flex;align-items:center;gap:8px}
+.trust .tw{overflow:hidden;padding-block:26px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.trust .tt{display:flex;width:max-content;animation:tmove 48s linear infinite}
+.trust .tg{display:flex;flex-shrink:0}
+.trust .ti{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;font-size:clamp(18px,1.8vw,22px);font-weight:500;padding-right:clamp(120px,16vw,240px);position:relative}
+.trust .ti::after{content:"";position:absolute;right:calc(clamp(120px,16vw,240px)/2 - 3px);top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:rgba(237,232,216,.35)}
+@keyframes tmove{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media (prefers-reduced-motion:reduce){.trust .tt{animation:none}}
+.xmas{--rojo:#C8102E;position:relative;overflow:hidden;margin-top:34px;border-radius:var(--r);background:radial-gradient(90% 120% at 50% 110%,#1C4B4F,#083B3F 65%);color:var(--crema);padding:150px clamp(22px,5vw,60px) 70px;text-align:center;box-shadow:0 24px 50px rgba(8,59,63,.28);border:3px solid var(--rojo);outline:2px dashed rgba(237,232,216,.55);outline-offset:-10px}
+.xmas .xt{position:relative;z-index:3;max-width:46ch;margin:0 auto}
+.xmas .kicker{color:#fff;background:var(--rojo);display:inline-block;padding:6px 14px;border-radius:99px;letter-spacing:.14em}
+.xmas h3{margin-top:14px;font-size:clamp(40px,6vw,72px);line-height:1;font-weight:700;letter-spacing:-.03em;color:var(--crema)}
+.xmas h3 span{color:var(--dorado);position:relative}
+.xmas .xt>p:not(.kicker){margin-top:16px;color:rgba(237,232,216,.9);font-size:18px}
+.btn-xr{margin-top:26px;background:var(--rojo);color:#fff;box-shadow:0 12px 28px rgba(200,16,46,.4);animation:pulse 2.4s ease-in-out infinite}
+.btn-xr:hover{background:#a50d26}
+@keyframes pulse{0%,100%{box-shadow:0 12px 28px rgba(200,16,46,.35),0 0 0 0 rgba(200,16,46,.45)}50%{box-shadow:0 12px 28px rgba(200,16,46,.35),0 0 0 12px rgba(200,16,46,0)}}
+.garland{position:absolute;left:0;right:0;top:0;height:90px;z-index:2;pointer-events:none}
+.garland svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ts{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.ts1{stroke:#8f0b21;stroke-width:22px}
+.ts2{stroke:var(--rojo);stroke-width:20px;stroke-dasharray:1.5 3}
+.ts3{stroke:#f4dcb0;stroke-width:10px;stroke-dasharray:1 9;opacity:.6}
+.bow{position:absolute;top:-6px;width:40px;height:34px;margin-left:-20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 34'%3E%3Cpath d='M20 12 L6 2 Q0 0 1 8 L3 18 Q4 22 9 20 Z' fill='%23C8102E'/%3E%3Cpath d='M20 12 L34 2 Q40 0 39 8 L37 18 Q36 22 31 20 Z' fill='%23C8102E'/%3E%3Cpath d='M18 14 L12 32 L17 29 L19 33 Z M22 14 L28 32 L23 29 L21 33 Z' fill='%23a50d26'/%3E%3Ccircle cx='20' cy='12' r='5' fill='%23C8A77F'/%3E%3C/svg%3E") no-repeat center/contain;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+.lt{position:absolute;width:11px;height:15px;margin-left:-5px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;animation:blink 1.4s ease-in-out infinite}
+.lt::before{content:"";position:absolute;left:3px;top:-5px;width:5px;height:6px;background:#2b3b3c;border-radius:1px}
+.lt.r{background:#ff3b4e;box-shadow:0 0 12px 3px rgba(255,59,78,.75)}
+.lt.g{background:#ffd88a;box-shadow:0 0 12px 3px rgba(255,216,138,.75)}
+.lt.w{background:#fffaf0;box-shadow:0 0 12px 3px rgba(255,250,240,.8)}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35;box-shadow:none}}
+.hang{position:absolute;top:20px;bottom:0;width:30%;z-index:2}
+.hl{left:0}.hr{right:0}
+.bb{position:absolute;top:0;width:calc(var(--r)*2);margin-left:calc(var(--r)*-1);padding:0;border:0;background:none;cursor:pointer;transform-origin:50% 0;animation:sw 3.4s ease-in-out infinite}
+.bb .str{display:block;width:2px;height:var(--len);margin:0 auto;background:linear-gradient(#e8c99a,#C8A77F)}
+.bb .ball{position:relative;display:block;width:calc(var(--r)*2);height:calc(var(--r)*2);border-radius:50%;background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.85) 0 10%,transparent 32%),var(--c);box-shadow:inset -6px -8px 14px rgba(0,0,0,.25),0 8px 18px rgba(0,0,0,.3)}
+.bb .ball::before{content:"";position:absolute;left:50%;top:-6px;width:12px;height:8px;margin-left:-6px;border-radius:2px;background:#C8A77F}
+.b2,.b5{animation-duration:4.1s;animation-delay:-1s}.b3,.b6{animation-duration:3s;animation-delay:-2s}
+.bb.hit{animation:jingle .9s ease-out}
+@keyframes sw{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes jingle{0%{transform:rotate(0)}20%{transform:rotate(28deg)}40%{transform:rotate(-22deg)}60%{transform:rotate(14deg)}80%{transform:rotate(-7deg)}100%{transform:rotate(0)}}
+.gifts{position:absolute;left:clamp(10px,3vw,40px);bottom:0;width:clamp(150px,20vw,230px);z-index:2;filter:drop-shadow(0 10px 18px rgba(0,0,0,.3))}
+.gifts g{transform-box:fill-box;transform-origin:50% 100%}
+.xmas:hover .g1{animation:hop .6s ease-out}.xmas:hover .g2{animation:hop .6s .12s ease-out}.xmas:hover .g3{animation:hop .6s .24s ease-out}
+@keyframes hop{40%{transform:translateY(-10px)}70%{transform:translateY(2px)}}
+.xmas::after{content:"";position:absolute;right:clamp(14px,3vw,44px);bottom:18px;width:clamp(70px,8vw,100px);aspect-ratio:1;z-index:2;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M18 74 C22 40 46 14 78 20 C84 22 86 30 80 34 C66 30 50 46 46 74 Z' fill='%23C8102E'/%3E%3Crect x='10' y='68' width='46' height='16' rx='8' fill='%23F7F3EA'/%3E%3Ccircle cx='82' cy='30' r='9' fill='%23F7F3EA'/%3E%3C/svg%3E") no-repeat center/contain;transform:rotate(12deg);filter:drop-shadow(0 8px 14px rgba(0,0,0,.3))}
+.snow{position:absolute;inset:0;z-index:1;pointer-events:none}
+.snow i{position:absolute;top:-10px;aspect-ratio:1;border-radius:50%;background:#fff;animation:fall linear infinite}
+@keyframes fall{from{transform:translate3d(0,-10px,0)}to{transform:translate3d(24px,640px,0)}}
+@media (max-width:760px){.xmas{padding:190px 20px 150px}.garland .lt:nth-of-type(2n){display:none}.bow{transform:scale(.7)}.bb .str{height:calc(var(--len)*.8)}.hang{width:24%}.hl .b3,.hr .b4{display:none}.gifts{width:140px}.xmas::after{width:70px}}
+@media (prefers-reduced-motion:reduce){.snow,.lt{animation:none}.snow{display:none}.bb,.btn-xr{animation:none}}
 .trust .st{color:var(--dorado);letter-spacing:2px}
 
 /* Secciones */
@@ -110,13 +162,35 @@ h2{font-size:clamp(28px,3.6vw,42px);line-height:1.1;font-weight:700;letter-spaci
 
 /* Pasos */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:38px;counter-reset:s}
-.step{position:relative;background:rgba(255,255,255,.28);border:1px solid rgba(8,59,63,.1);border-radius:var(--r);padding:30px 26px;box-shadow:0 16px 34px rgba(8,59,63,.07)}
-.step .n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--verde);color:var(--crema);font-weight:700}
-.step h3{margin-top:18px;font-size:21px;line-height:1.2}
-.step p{margin-top:8px;color:var(--petroleo);font-size:16px}
+.step{position:relative;background:linear-gradient(160deg,var(--petroleo),var(--verde));color:var(--crema);border-radius:var(--r);padding:30px 26px;box-shadow:0 20px 40px rgba(8,59,63,.22)}
+.step .n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--dorado);color:var(--verde);font-weight:700}
+.step h3{margin-top:18px;font-size:21px;line-height:1.2;color:var(--crema)}
+.step p{margin-top:8px;color:rgba(237,232,216,.85);font-size:16px}
 
 /* Primera sesión */
+.small-print{margin:22px auto 0;max-width:60ch;font-size:14px;line-height:1.5;color:rgba(237,232,216,.7)}
 .first{background:var(--verde);color:var(--crema)}
+.first{position:relative;overflow:hidden}
+.first::before{content:"";position:absolute;width:620px;height:620px;right:-180px;top:-160px;border-radius:50%;background:radial-gradient(closest-side,rgba(200,167,127,.16),transparent);pointer-events:none}
+.first .wrap{position:relative}
+.f-head{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end}
+.first h2{font-size:clamp(36px,5vw,60px);line-height:1.04;letter-spacing:-.02em;max-width:16ch}
+.first h2 em{font-style:normal;color:var(--dorado)}
+.first .lead{font-size:clamp(18px,1.8vw,21px);max-width:44ch}
+.f-min{display:flex;align-items:center;gap:14px;border:1px solid rgba(200,167,127,.5);border-radius:24px;padding:20px 26px;background:rgba(28,75,79,.55)}
+.f-min b{font-size:clamp(64px,8vw,96px);line-height:.85;font-weight:700;color:var(--dorado);letter-spacing:-.04em}
+.f-min span{font-size:16px;line-height:1.3;color:rgba(237,232,216,.85)}
+.f-steps{list-style:none;padding:0;margin:48px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:f}
+.f-steps li{position:relative;background:linear-gradient(170deg,rgba(28,75,79,.9),rgba(28,75,79,.35));border:1px solid rgba(237,232,216,.14);border-radius:var(--r);padding:26px 24px 28px;transition:transform .25s,border-color .25s}
+.f-steps li:hover{transform:translateY(-4px);border-color:rgba(200,167,127,.55)}
+.f-steps .fn{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--dorado);color:var(--verde);font-size:22px;font-weight:700;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.f-steps b{display:block;margin-top:18px;font-size:22px;line-height:1.2;color:var(--crema)}
+.f-steps p{margin-top:8px;font-size:16px;color:rgba(237,232,216,.78)}
+.f-steps li:not(:last-child)::after{content:"";position:absolute;top:52px;right:-14px;width:10px;height:10px;border-top:2px solid rgba(200,167,127,.7);border-right:2px solid rgba(200,167,127,.7);transform:rotate(45deg);z-index:1}
+.f-btns{margin-top:40px}
+@media (max-width:900px){.f-head{grid-template-columns:1fr;gap:24px}.f-min{justify-self:start}.f-steps{grid-template-columns:1fr 1fr}.f-steps li::after{display:none}}
+@media (max-width:560px){.f-steps{grid-template-columns:1fr}}
+
 .first .kicker{color:rgba(237,232,216,.75)}
 .first .lead{color:rgba(237,232,216,.88)}
 .first .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:38px}
@@ -126,6 +200,7 @@ h2{font-size:clamp(28px,3.6vw,42px);line-height:1.1;font-weight:700;letter-spaci
 
 /* Quién te atiende */
 .who .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,64px);align-items:center}
+.pro-card{background:#083B3F;color:#EDE8D8;border-radius:var(--r,18px);padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;gap:14px;outline:1px solid rgba(237,232,216,.22);outline-offset:-10px}.pro-card ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}.pro-card li{font-size:15px;line-height:1.4;color:rgba(237,232,216,.88)}.pro-card li b{display:block;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:#C8A77F;margin-bottom:2px}.pc-head{display:flex;align-items:center;gap:20px;border-bottom:2px solid #C8A77F;padding-bottom:16px}.pc-head img{width:96px;height:auto;flex-shrink:0}.pc-n{font-size:40px;line-height:.95;font-weight:700;margin:0}.pc-n span{display:block}
 .who .ph{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/5;background:var(--petroleo)}
 .who .ph img{width:100%;height:100%;object-fit:cover;object-position:70% center}
 .who .ph.brand{display:grid;place-items:center;background:linear-gradient(150deg,#083B3F,#1C4B4F)}
@@ -172,10 +247,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 footer a{color:rgba(237,232,216,.85)}
 
 /* Botón fijo en móvil */
+.fab{position:fixed;right:22px;bottom:22px;z-index:40;width:62px;height:62px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.28);transition:transform .2s}
+.fab:hover{transform:scale(1.07)}
+.fab svg{width:32px;height:32px;color:#05361a}
+.fab::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--wa);animation:ring 2.6s ease-out infinite}
+@keyframes ring{from{transform:scale(1);opacity:.7}to{transform:scale(1.5);opacity:0}}
 .sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;display:none;gap:8px;transform:translateY(140%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .sticky.on{transform:none}
 .sticky .btn{flex:1;min-height:54px;font-size:15px;padding:0 14px}
-.sticky .btn-dark{box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.sticky .btn-res{box-shadow:0 10px 30px rgba(0,0,0,.3);border:2px solid rgba(8,59,63,.18)}
 .sticky .btn-wa{flex:0 0 54px;padding:0}
 
 /* Aparición */
@@ -206,11 +286,12 @@ footer a{color:rgba(237,232,216,.85)}
   .hero::before{background-image:url(/img/hero-portada-m.webp);background-position:center top;opacity:.25}
   .hero::after{background:linear-gradient(180deg,rgba(8,59,63,.75) 0%,#083B3F 60%)}
   .hero .btns .btn{width:100%}
+  .top{position:absolute}.top img{height:42px}
   .top .btn{display:none}
   .steps,.conds ul{grid-template-columns:1fr}
   .first .grid{grid-template-columns:1fr}
-  .trust .wrap{justify-content:flex-start;font-size:14px;gap:8px 20px}
   .sticky{display:flex}
+  .fab{display:none}
   .close .btns .btn{width:100%}
 }
 </style>
@@ -225,7 +306,7 @@ footer a{color:rgba(237,232,216,.85)}
 <header class="top">
   <div class="wrap">
     <img src="/img/logo-horizontal-crema.svg" alt="Hingabe Fisioterapia" width="116" height="40">
-    <a class="btn btn-main" href="#reserva">Pide tu cita</a>
+    <a class="btn btn-res" href="https://app.fisioos.io/book/hingabe-fisioterapia" target="_blank" rel="noopener">Pide tu cita</a>
   </div>
 </header>
 
@@ -234,11 +315,12 @@ footer a{color:rgba(237,232,216,.85)}
     <div class="wrap grid">
       <div>
         <p class="eyebrow in-1">Apertura · San Agustín del Guadalix</p>
-        <h1 class="in-2"><span class="x">2x1</span> en fisioterapia: pagas una sesión y te llevas dos</h1>
+        <h1 class="in-2"><span class="x">2x1</span><span class="h1b">en fisioterapia</span></h1>
+        <p class="claim in-3">Pagas una sesión y te llevas dos.</p>
         <p class="sub in-3">Abrimos Hingabe Fisioterapia el <b>[FECHA APERTURA]</b>. Para empezar, una oferta para la gente que nos conoce y para quien venga de su parte.</p>
         <div class="btns in-4" id="reserva">
-          <a class="btn btn-main" href="https://app.fisioos.io/book/hingabe-fisioterapia" target="_blank" rel="noopener"><svg><use href="#cal"/></svg>Pide tu cita online</a>
-          <a class="btn btn-line" href="https://wa.me/34669992941?text=Hola%2C%20Marcos.%20Vengo%20de%20la%20p%C3%A1gina%20del%202x1%20de%20apertura%20y%20quiero%20pedir%20cita." target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Pide tu cita por WhatsApp</a>
+          <a class="btn btn-res" href="https://app.fisioos.io/book/hingabe-fisioterapia" target="_blank" rel="noopener"><svg><use href="#cal"/></svg>Pide tu cita online</a>
+          <a class="btn btn-wa" href="https://wa.me/34669992941?text=Hola%2C%20Marcos.%20Vengo%20de%20la%20p%C3%A1gina%20del%202x1%20de%20apertura%20y%20quiero%20pedir%20cita." target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Pide tu cita por WhatsApp</a>
         </div>
       </div>
       <div class="deal in-4" id="deal">
@@ -248,7 +330,7 @@ footer a{color:rgba(237,232,216,.85)}
           <span class="plus" aria-hidden="true">+</span>
           <div class="ses gift"><div><svg class="si" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="19" width="34" height="8" rx="2"/><path d="M10 27v14h28V27M24 19v22"/><path d="M24 19c-3-6-11-8-11-3 0 3 6 3 11 3ZM24 19c3-6 11-8 11-3 0 3-6 3-11 3Z"/></svg><b>Sesión 2</b><span>Te la regalamos</span></div></div>
         </div>
-        <p class="price"><s>110 €</s><strong>55 €</strong><small>2 sesiones de 45 min</small></p>
+        <p class="price"><s>110 €</s><strong>55 €</strong><small>2 sesiones</small></p>
         <div class="seats" data-seats>
           <div class="row"><span>Plazas ocupadas</span><b><span data-taken>0</span> de 30</b></div>
           <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="30" aria-label="Plazas ocupadas"><i></i></div>
@@ -258,12 +340,8 @@ footer a{color:rgba(237,232,216,.85)}
     </div>
   </section>
 
-  <div class="trust">
-    <div class="wrap">
-      <span><span class="st" aria-hidden="true">★★★★★</span> 4,9 en Google</span>
-      <span>Experiencia en el Atlético de Madrid y en hospitales como La Paz</span>
-      <span>Fisioterapeuta colegiado n.º 019914</span>
-    </div>
+  <div class="trust" aria-label="4,9 en Google. Experiencia en el Atlético de Madrid y en hospitales como La Paz. Fisioterapeuta colegiado n.º 019914">
+    <div class="tw"><div class="tt" aria-hidden="true"><div class="tg"><span class="ti"><span class="st" aria-hidden="true">★★★★★</span> 4,9 en Google</span><span class="ti">Experiencia en el Atlético de Madrid y en hospitales como La Paz</span><span class="ti">Fisioterapeuta colegiado n.º 019914</span></div><div class="tg"><span class="ti"><span class="st" aria-hidden="true">★★★★★</span> 4,9 en Google</span><span class="ti">Experiencia en el Atlético de Madrid y en hospitales como La Paz</span><span class="ti">Fisioterapeuta colegiado n.º 019914</span></div><div class="tg"><span class="ti"><span class="st" aria-hidden="true">★★★★★</span> 4,9 en Google</span><span class="ti">Experiencia en el Atlético de Madrid y en hospitales como La Paz</span><span class="ti">Fisioterapeuta colegiado n.º 019914</span></div><div class="tg"><span class="ti"><span class="st" aria-hidden="true">★★★★★</span> 4,9 en Google</span><span class="ti">Experiencia en el Atlético de Madrid y en hospitales como La Paz</span><span class="ti">Fisioterapeuta colegiado n.º 019914</span></div></div></div>
   </div>
 
   <div class="fade f-pc" aria-hidden="true"></div>
@@ -285,24 +363,49 @@ footer a{color:rgba(237,232,216,.85)}
         <div class="step rv d2"><span class="n">2</span><h3>Pagas 55 € y tienes dos sesiones</h3><p>La segunda la usas cuando te venga bien, sin fecha límite.</p></div>
         <div class="step rv d3"><span class="n">3</span><h3>¿Venís dos? Presoterapia de regalo</h3><p>Si reserváis dos personas juntas, cada una se lleva una sesión de presoterapia, para usarla cuando quiera.</p></div>
       </div>
+      <div class="xmas rv d2" data-xmas>
+        <div class="snow" aria-hidden="true"><i style="left:42%;animation-delay:-9.5s;animation-duration:9.8s;width:3px;opacity:0.44"></i><i style="left:69%;animation-delay:-0.9s;animation-duration:11.1s;width:7px;opacity:0.51"></i><i style="left:12%;animation-delay:-4.3s;animation-duration:7.5s;width:3px;opacity:0.68"></i><i style="left:8%;animation-delay:-8.3s;animation-duration:7.9s;width:4px;opacity:0.72"></i><i style="left:75%;animation-delay:-9.5s;animation-duration:11.0s;width:6px;opacity:0.42"></i><i style="left:29%;animation-delay:-0.5s;animation-duration:13.0s;width:5px;opacity:0.61"></i><i style="left:70%;animation-delay:-1.2s;animation-duration:9.2s;width:4px;opacity:0.45"></i><i style="left:74%;animation-delay:-6.4s;animation-duration:9.6s;width:7px;opacity:0.76"></i><i style="left:73%;animation-delay:-0.6s;animation-duration:8.4s;width:7px;opacity:0.61"></i><i style="left:41%;animation-delay:-4.7s;animation-duration:13.5s;width:5px;opacity:0.55"></i><i style="left:24%;animation-delay:-7.0s;animation-duration:8.7s;width:7px;opacity:0.55"></i><i style="left:64%;animation-delay:-8.8s;animation-duration:12.1s;width:5px;opacity:0.70"></i><i style="left:10%;animation-delay:-1.2s;animation-duration:9.9s;width:5px;opacity:0.48"></i><i style="left:63%;animation-delay:-4.2s;animation-duration:13.7s;width:3px;opacity:0.78"></i><i style="left:74%;animation-delay:-7.9s;animation-duration:12.7s;width:5px;opacity:0.75"></i><i style="left:77%;animation-delay:-5.0s;animation-duration:12.6s;width:3px;opacity:0.82"></i><i style="left:35%;animation-delay:-4.7s;animation-duration:11.6s;width:3px;opacity:0.77"></i><i style="left:40%;animation-delay:-6.5s;animation-duration:14.0s;width:6px;opacity:0.54"></i><i style="left:50%;animation-delay:-8.9s;animation-duration:9.4s;width:6px;opacity:0.58"></i><i style="left:79%;animation-delay:-1.2s;animation-duration:7.4s;width:5px;opacity:0.46"></i><i style="left:32%;animation-delay:-4.0s;animation-duration:13.4s;width:6px;opacity:0.44"></i><i style="left:58%;animation-delay:-4.0s;animation-duration:8.9s;width:4px;opacity:0.81"></i><i style="left:71%;animation-delay:-2.8s;animation-duration:9.9s;width:5px;opacity:0.74"></i><i style="left:49%;animation-delay:-9.6s;animation-duration:8.1s;width:4px;opacity:0.48"></i><i style="left:85%;animation-delay:-2.3s;animation-duration:10.4s;width:7px;opacity:0.49"></i><i style="left:37%;animation-delay:-0.0s;animation-duration:9.9s;width:5px;opacity:0.70"></i><i style="left:41%;animation-delay:-9.5s;animation-duration:11.8s;width:7px;opacity:0.88"></i><i style="left:84%;animation-delay:-6.8s;animation-duration:7.4s;width:7px;opacity:0.60"></i><i style="left:52%;animation-delay:-3.9s;animation-duration:10.4s;width:6px;opacity:0.43"></i><i style="left:9%;animation-delay:-9.8s;animation-duration:10.1s;width:3px;opacity:0.57"></i><i style="left:7%;animation-delay:-1.0s;animation-duration:11.0s;width:7px;opacity:0.45"></i><i style="left:47%;animation-delay:-6.1s;animation-duration:7.5s;width:4px;opacity:0.71"></i><i style="left:20%;animation-delay:-6.3s;animation-duration:13.7s;width:7px;opacity:0.58"></i><i style="left:16%;animation-delay:-1.2s;animation-duration:10.4s;width:6px;opacity:0.64"></i><i style="left:40%;animation-delay:-0.9s;animation-duration:7.7s;width:5px;opacity:0.77"></i><i style="left:62%;animation-delay:-8.3s;animation-duration:8.1s;width:3px;opacity:0.50"></i><i style="left:68%;animation-delay:-3.6s;animation-duration:11.8s;width:3px;opacity:0.78"></i><i style="left:39%;animation-delay:-9.8s;animation-duration:13.0s;width:5px;opacity:0.66"></i><i style="left:22%;animation-delay:-3.6s;animation-duration:8.6s;width:7px;opacity:0.79"></i><i style="left:43%;animation-delay:-6.4s;animation-duration:11.3s;width:4px;opacity:0.80"></i><i style="left:52%;animation-delay:-7.4s;animation-duration:8.6s;width:7px;opacity:0.65"></i><i style="left:94%;animation-delay:-0.3s;animation-duration:7.2s;width:5px;opacity:0.64"></i><i style="left:25%;animation-delay:-6.9s;animation-duration:13.7s;width:6px;opacity:0.80"></i><i style="left:93%;animation-delay:-9.9s;animation-duration:13.7s;width:5px;opacity:0.44"></i><i style="left:14%;animation-delay:-2.3s;animation-duration:8.4s;width:4px;opacity:0.64"></i><i style="left:79%;animation-delay:-8.4s;animation-duration:10.4s;width:5px;opacity:0.80"></i></div>
+        <div class="garland" aria-hidden="true">
+          <svg viewBox="0 0 1200 90" preserveAspectRatio="none"><path d="M0,10.0 L6,14.5 L12,19.0 L18,23.4 L24,27.7 L30,31.8 L36,35.7 L42,39.4 L48,42.9 L54,46.0 L60,48.8 L66,51.3 L72,53.4 L78,55.2 L84,56.5 L90,57.4 L96,57.9 L102,58.0 L108,57.6 L114,56.8 L120,55.7 L126,54.1 L132,52.1 L138,49.7 L144,47.0 L150,43.9 L156,40.6 L162,37.0 L168,33.1 L174,29.1 L180,24.8 L186,20.5 L192,16.0 L198,11.5 L204,13.0 L210,17.5 L216,21.9 L222,26.3 L228,30.4 L234,34.4 L240,38.2 L246,41.7 L252,45.0 L258,47.9 L264,50.5 L270,52.8 L276,54.6 L282,56.1 L288,57.1 L294,57.8 L300,58.0 L306,57.8 L312,57.1 L318,56.1 L324,54.6 L330,52.8 L336,50.5 L342,47.9 L348,45.0 L354,41.7 L360,38.2 L366,34.4 L372,30.4 L378,26.3 L384,21.9 L390,17.5 L396,13.0 L402,11.5 L408,16.0 L414,20.5 L420,24.8 L426,29.1 L432,33.1 L438,37.0 L444,40.6 L450,43.9 L456,47.0 L462,49.7 L468,52.1 L474,54.1 L480,55.7 L486,56.8 L492,57.6 L498,58.0 L504,57.9 L510,57.4 L516,56.5 L522,55.2 L528,53.4 L534,51.3 L540,48.8 L546,46.0 L552,42.9 L558,39.4 L564,35.7 L570,31.8 L576,27.7 L582,23.4 L588,19.0 L594,14.5 L600,10.0 L606,14.5 L612,19.0 L618,23.4 L624,27.7 L630,31.8 L636,35.7 L642,39.4 L648,42.9 L654,46.0 L660,48.8 L666,51.3 L672,53.4 L678,55.2 L684,56.5 L690,57.4 L696,57.9 L702,58.0 L708,57.6 L714,56.8 L720,55.7 L726,54.1 L732,52.1 L738,49.7 L744,47.0 L750,43.9 L756,40.6 L762,37.0 L768,33.1 L774,29.1 L780,24.8 L786,20.5 L792,16.0 L798,11.5 L804,13.0 L810,17.5 L816,21.9 L822,26.3 L828,30.4 L834,34.4 L840,38.2 L846,41.7 L852,45.0 L858,47.9 L864,50.5 L870,52.8 L876,54.6 L882,56.1 L888,57.1 L894,57.8 L900,58.0 L906,57.8 L912,57.1 L918,56.1 L924,54.6 L930,52.8 L936,50.5 L942,47.9 L948,45.0 L954,41.7 L960,38.2 L966,34.4 L972,30.4 L978,26.3 L984,21.9 L990,17.5 L996,13.0 L1002,11.5 L1008,16.0 L1014,20.5 L1020,24.8 L1026,29.1 L1032,33.1 L1038,37.0 L1044,40.6 L1050,43.9 L1056,47.0 L1062,49.7 L1068,52.1 L1074,54.1 L1080,55.7 L1086,56.8 L1092,57.6 L1098,58.0 L1104,57.9 L1110,57.4 L1116,56.5 L1122,55.2 L1128,53.4 L1134,51.3 L1140,48.8 L1146,46.0 L1152,42.9 L1158,39.4 L1164,35.7 L1170,31.8 L1176,27.7 L1182,23.4 L1188,19.0 L1194,14.5 L1200,10.0" class="ts ts1"/><path d="M0,10.0 L6,14.5 L12,19.0 L18,23.4 L24,27.7 L30,31.8 L36,35.7 L42,39.4 L48,42.9 L54,46.0 L60,48.8 L66,51.3 L72,53.4 L78,55.2 L84,56.5 L90,57.4 L96,57.9 L102,58.0 L108,57.6 L114,56.8 L120,55.7 L126,54.1 L132,52.1 L138,49.7 L144,47.0 L150,43.9 L156,40.6 L162,37.0 L168,33.1 L174,29.1 L180,24.8 L186,20.5 L192,16.0 L198,11.5 L204,13.0 L210,17.5 L216,21.9 L222,26.3 L228,30.4 L234,34.4 L240,38.2 L246,41.7 L252,45.0 L258,47.9 L264,50.5 L270,52.8 L276,54.6 L282,56.1 L288,57.1 L294,57.8 L300,58.0 L306,57.8 L312,57.1 L318,56.1 L324,54.6 L330,52.8 L336,50.5 L342,47.9 L348,45.0 L354,41.7 L360,38.2 L366,34.4 L372,30.4 L378,26.3 L384,21.9 L390,17.5 L396,13.0 L402,11.5 L408,16.0 L414,20.5 L420,24.8 L426,29.1 L432,33.1 L438,37.0 L444,40.6 L450,43.9 L456,47.0 L462,49.7 L468,52.1 L474,54.1 L480,55.7 L486,56.8 L492,57.6 L498,58.0 L504,57.9 L510,57.4 L516,56.5 L522,55.2 L528,53.4 L534,51.3 L540,48.8 L546,46.0 L552,42.9 L558,39.4 L564,35.7 L570,31.8 L576,27.7 L582,23.4 L588,19.0 L594,14.5 L600,10.0 L606,14.5 L612,19.0 L618,23.4 L624,27.7 L630,31.8 L636,35.7 L642,39.4 L648,42.9 L654,46.0 L660,48.8 L666,51.3 L672,53.4 L678,55.2 L684,56.5 L690,57.4 L696,57.9 L702,58.0 L708,57.6 L714,56.8 L720,55.7 L726,54.1 L732,52.1 L738,49.7 L744,47.0 L750,43.9 L756,40.6 L762,37.0 L768,33.1 L774,29.1 L780,24.8 L786,20.5 L792,16.0 L798,11.5 L804,13.0 L810,17.5 L816,21.9 L822,26.3 L828,30.4 L834,34.4 L840,38.2 L846,41.7 L852,45.0 L858,47.9 L864,50.5 L870,52.8 L876,54.6 L882,56.1 L888,57.1 L894,57.8 L900,58.0 L906,57.8 L912,57.1 L918,56.1 L924,54.6 L930,52.8 L936,50.5 L942,47.9 L948,45.0 L954,41.7 L960,38.2 L966,34.4 L972,30.4 L978,26.3 L984,21.9 L990,17.5 L996,13.0 L1002,11.5 L1008,16.0 L1014,20.5 L1020,24.8 L1026,29.1 L1032,33.1 L1038,37.0 L1044,40.6 L1050,43.9 L1056,47.0 L1062,49.7 L1068,52.1 L1074,54.1 L1080,55.7 L1086,56.8 L1092,57.6 L1098,58.0 L1104,57.9 L1110,57.4 L1116,56.5 L1122,55.2 L1128,53.4 L1134,51.3 L1140,48.8 L1146,46.0 L1152,42.9 L1158,39.4 L1164,35.7 L1170,31.8 L1176,27.7 L1182,23.4 L1188,19.0 L1194,14.5 L1200,10.0" class="ts ts2"/><path d="M0,10.0 L6,14.5 L12,19.0 L18,23.4 L24,27.7 L30,31.8 L36,35.7 L42,39.4 L48,42.9 L54,46.0 L60,48.8 L66,51.3 L72,53.4 L78,55.2 L84,56.5 L90,57.4 L96,57.9 L102,58.0 L108,57.6 L114,56.8 L120,55.7 L126,54.1 L132,52.1 L138,49.7 L144,47.0 L150,43.9 L156,40.6 L162,37.0 L168,33.1 L174,29.1 L180,24.8 L186,20.5 L192,16.0 L198,11.5 L204,13.0 L210,17.5 L216,21.9 L222,26.3 L228,30.4 L234,34.4 L240,38.2 L246,41.7 L252,45.0 L258,47.9 L264,50.5 L270,52.8 L276,54.6 L282,56.1 L288,57.1 L294,57.8 L300,58.0 L306,57.8 L312,57.1 L318,56.1 L324,54.6 L330,52.8 L336,50.5 L342,47.9 L348,45.0 L354,41.7 L360,38.2 L366,34.4 L372,30.4 L378,26.3 L384,21.9 L390,17.5 L396,13.0 L402,11.5 L408,16.0 L414,20.5 L420,24.8 L426,29.1 L432,33.1 L438,37.0 L444,40.6 L450,43.9 L456,47.0 L462,49.7 L468,52.1 L474,54.1 L480,55.7 L486,56.8 L492,57.6 L498,58.0 L504,57.9 L510,57.4 L516,56.5 L522,55.2 L528,53.4 L534,51.3 L540,48.8 L546,46.0 L552,42.9 L558,39.4 L564,35.7 L570,31.8 L576,27.7 L582,23.4 L588,19.0 L594,14.5 L600,10.0 L606,14.5 L612,19.0 L618,23.4 L624,27.7 L630,31.8 L636,35.7 L642,39.4 L648,42.9 L654,46.0 L660,48.8 L666,51.3 L672,53.4 L678,55.2 L684,56.5 L690,57.4 L696,57.9 L702,58.0 L708,57.6 L714,56.8 L720,55.7 L726,54.1 L732,52.1 L738,49.7 L744,47.0 L750,43.9 L756,40.6 L762,37.0 L768,33.1 L774,29.1 L780,24.8 L786,20.5 L792,16.0 L798,11.5 L804,13.0 L810,17.5 L816,21.9 L822,26.3 L828,30.4 L834,34.4 L840,38.2 L846,41.7 L852,45.0 L858,47.9 L864,50.5 L870,52.8 L876,54.6 L882,56.1 L888,57.1 L894,57.8 L900,58.0 L906,57.8 L912,57.1 L918,56.1 L924,54.6 L930,52.8 L936,50.5 L942,47.9 L948,45.0 L954,41.7 L960,38.2 L966,34.4 L972,30.4 L978,26.3 L984,21.9 L990,17.5 L996,13.0 L1002,11.5 L1008,16.0 L1014,20.5 L1020,24.8 L1026,29.1 L1032,33.1 L1038,37.0 L1044,40.6 L1050,43.9 L1056,47.0 L1062,49.7 L1068,52.1 L1074,54.1 L1080,55.7 L1086,56.8 L1092,57.6 L1098,58.0 L1104,57.9 L1110,57.4 L1116,56.5 L1122,55.2 L1128,53.4 L1134,51.3 L1140,48.8 L1146,46.0 L1152,42.9 L1158,39.4 L1164,35.7 L1170,31.8 L1176,27.7 L1182,23.4 L1188,19.0 L1194,14.5 L1200,10.0" class="ts ts3"/></svg>
+          <i class="bow" style="left:16.67%"></i><i class="bow" style="left:33.33%"></i><i class="bow" style="left:50.00%"></i><i class="bow" style="left:66.67%"></i><i class="bow" style="left:83.33%"></i><i class="lt r" style="left:3.00%;top:40px;animation-delay:0.00s"></i><i class="lt g" style="left:6.33%;top:59px;animation-delay:0.35s"></i><i class="lt w" style="left:10.33%;top:59px;animation-delay:0.70s"></i><i class="lt r" style="left:13.67%;top:40px;animation-delay:1.05s"></i><i class="lt w" style="left:19.67%;top:40px;animation-delay:0.00s"></i><i class="lt g" style="left:23.00%;top:59px;animation-delay:0.35s"></i><i class="lt r" style="left:27.00%;top:59px;animation-delay:0.70s"></i><i class="lt g" style="left:30.33%;top:40px;animation-delay:1.05s"></i><i class="lt w" style="left:36.33%;top:40px;animation-delay:0.00s"></i><i class="lt r" style="left:39.67%;top:59px;animation-delay:0.35s"></i><i class="lt w" style="left:43.67%;top:59px;animation-delay:0.70s"></i><i class="lt g" style="left:47.00%;top:40px;animation-delay:1.05s"></i><i class="lt r" style="left:53.00%;top:40px;animation-delay:0.00s"></i><i class="lt g" style="left:56.33%;top:59px;animation-delay:0.35s"></i><i class="lt w" style="left:60.33%;top:59px;animation-delay:0.70s"></i><i class="lt r" style="left:63.67%;top:40px;animation-delay:1.05s"></i><i class="lt w" style="left:69.67%;top:40px;animation-delay:0.00s"></i><i class="lt g" style="left:73.00%;top:59px;animation-delay:0.35s"></i><i class="lt r" style="left:77.00%;top:59px;animation-delay:0.70s"></i><i class="lt g" style="left:80.33%;top:40px;animation-delay:1.05s"></i><i class="lt w" style="left:86.33%;top:40px;animation-delay:0.00s"></i><i class="lt r" style="left:89.67%;top:59px;animation-delay:0.35s"></i><i class="lt w" style="left:93.67%;top:59px;animation-delay:0.70s"></i><i class="lt g" style="left:97.00%;top:40px;animation-delay:1.05s"></i>
+        </div>
+        <div class="hang hl"><button class="bb b1" type="button" aria-label="Bola de Navidad" style="--len:70px;--r:26px;left:20%"><span class="str"></span><span class="ball" style="--c:#C8102E"></span></button><button class="bb b2" type="button" aria-label="Bola de Navidad" style="--len:120px;--r:20px;left:50%"><span class="str"></span><span class="ball" style="--c:#EDE8D8"></span></button><button class="bb b3" type="button" aria-label="Bola de Navidad" style="--len:46px;--r:16px;left:80%"><span class="str"></span><span class="ball" style="--c:#C8A77F"></span></button></div>
+        <div class="hang hr"><button class="bb b4" type="button" aria-label="Bola de Navidad" style="--len:52px;--r:18px;left:20%"><span class="str"></span><span class="ball" style="--c:#EDE8D8"></span></button><button class="bb b5" type="button" aria-label="Bola de Navidad" style="--len:110px;--r:26px;left:50%"><span class="str"></span><span class="ball" style="--c:#C8102E"></span></button><button class="bb b6" type="button" aria-label="Bola de Navidad" style="--len:64px;--r:20px;left:80%"><span class="str"></span><span class="ball" style="--c:#C8A77F"></span></button></div>
+        <svg class="gifts" viewBox="0 0 220 150" aria-hidden="true">
+ <g class="g1"><rect x="10" y="62" width="92" height="84" rx="6" fill="#C8102E"/><rect x="48" y="62" width="16" height="84" fill="#EDE8D8"/><rect x="10" y="94" width="92" height="14" fill="#EDE8D8"/><path d="M56 62c-18-26-40-14-26-2 6 5 26 2 26 2zm0 0c18-26 40-14 26-2-6 5-26 2-26 2z" fill="#EDE8D8"/></g>
+ <g class="g2"><rect x="110" y="88" width="64" height="58" rx="5" fill="#EDE8D8"/><rect x="136" y="88" width="12" height="58" fill="#C8102E"/><path d="M142 88c-12-18-28-10-18-1 4 4 18 1 18 1zm0 0c12-18 28-10 18-1-4 4-18 1-18 1z" fill="#C8102E"/></g>
+ <g class="g3"><rect x="178" y="112" width="38" height="34" rx="4" fill="#C8A77F"/><rect x="193" y="112" width="8" height="34" fill="#083B3F"/></g>
+</svg>
+        <div class="xt">
+          <p class="kicker">Esta Navidad</p>
+          <h3>Regala <span>salud</span></h3>
+          <p>El 2x1 es un buen regalo para esa persona que siempre va con alguna molestia y nunca encuentra el momento. Dos sesiones, a su nombre, para que se cuide.</p>
+          <a class="btn btn-xr" href="https://wa.me/34669992941?text=Hola%2C%20Marcos.%20Quiero%20regalar%20el%202x1%20de%20apertura%20a%20otra%20persona.%20%C2%BFC%C3%B3mo%20lo%20hago%3F" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Quiero regalarlo</a>
+        </div>
+      </div>
     </div>
   </section>
 
   <div class="fade f-cv" aria-hidden="true"></div>
   <section class="blk first">
     <div class="wrap">
-      <p class="kicker rv">Tu primera sesión</p>
-      <h2 class="rv d1">Sales sabiendo qué te pasa y qué vamos a hacer</h2>
-      <p class="lead rv d2">45 minutos contigo, uno a uno, en una sala para ti. Sin prisas.</p>
-      <div class="grid">
-        <div class="it rv d1"><b>Te escuchamos</b><p>Qué te pasa, desde cuándo y a qué quieres volver.</p></div>
-        <div class="it rv d2"><b>Medimos</b><p>Fuerza, movilidad y, si hace falta, ecografía. Medimos, no suponemos.</p></div>
-        <div class="it rv d3"><b>Te lo explicamos</b><p>Sin tecnicismos, para que entiendas tu caso.</p></div>
-        <div class="it rv d4"><b>Empezamos</b><p>Tratamiento ese mismo día y un plan claro para seguir.</p></div>
+      <div class="f-head">
+        <div>
+          <p class="kicker rv">Tu primera sesión</p>
+          <h2 class="rv d1">Sales sabiendo <em>qué te pasa</em> y <em>qué vamos a hacer</em></h2>
+          <p class="lead rv d2">Uno a uno, en una sala para ti y sin prisas. Nada de cinco pacientes a la vez ni de máquinas mientras esperas.</p>
+        </div>
+        <div class="f-min rv d2" aria-label="45 minutos"><b>45</b><span>minutos<br>solo para ti</span></div>
       </div>
-      <div class="btns rv" style="margin-top:36px">
-        <a class="btn btn-main" href="https://app.fisioos.io/book/hingabe-fisioterapia" target="_blank" rel="noopener"><svg><use href="#cal"/></svg>Pide tu cita online</a>
-        <a class="btn btn-line" href="https://wa.me/34669992941?text=Hola%2C%20Marcos.%20Vengo%20de%20la%20p%C3%A1gina%20del%202x1%20de%20apertura%20y%20quiero%20pedir%20cita." target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Pide tu cita por WhatsApp</a>
+      <ol class="f-steps">
+        <li class="rv d1"><span class="fn">1</span><b>Te escuchamos</b><p>Qué te pasa, desde cuándo y a qué quieres volver.</p></li>
+        <li class="rv d2"><span class="fn">2</span><b>Medimos</b><p>Fuerza, movilidad y, si hace falta, ecografía. Medimos, no suponemos.</p></li>
+        <li class="rv d3"><span class="fn">3</span><b>Te lo explicamos</b><p>Sin tecnicismos, para que entiendas tu caso.</p></li>
+        <li class="rv d4"><span class="fn">4</span><b>Empezamos</b><p>Tratamiento ese mismo día y un plan claro para seguir.</p></li>
+      </ol>
+      <div class="btns f-btns rv">
+        <a class="btn btn-res" href="https://app.fisioos.io/book/hingabe-fisioterapia" target="_blank" rel="noopener"><svg><use href="#cal"/></svg>Pide tu cita online</a>
+        <a class="btn btn-wa" href="https://wa.me/34669992941?text=Hola%2C%20Marcos.%20Vengo%20de%20la%20p%C3%A1gina%20del%202x1%20de%20apertura%20y%20quiero%20pedir%20cita." target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Pide tu cita por WhatsApp</a>
       </div>
     </div>
   </section>
@@ -310,7 +413,7 @@ footer a{color:rgba(237,232,216,.85)}
   <div class="fade f-vc" aria-hidden="true"></div>
   <section class="blk who">
     <div class="wrap grid">
-      <div class="ph brand rv"><img src="/img/logo-vertical-aro-crema.svg" alt="Hingabe Fisioterapia" loading="lazy" width="260" height="260"></div>
+      <div class="pro-card rv"><div class="pc-head"><img src="/img/logo-vertical-aro-crema.svg" alt="Hingabe Fisioterapia" width="160" height="143" loading="lazy"><p class="pc-n">Marcos<span>González</span></p></div><ul><li><b>Colegiado n.º</b> 019914</li><li><b>Graduado en Fisioterapia</b> Universidad Pontificia Comillas</li><li><b>Formación avanzada</b> Pie y tobillo · Rodilla · Cadera · Hombro</li><li><b>Coautor</b> Libro en Springer (2025)</li></ul></div>
       <div>
         <p class="kicker rv">Quién te va a atender</p>
         <h2 class="rv d1">Marcos González, fisioterapeuta</h2>
@@ -330,20 +433,6 @@ footer a{color:rgba(237,232,216,.85)}
     </div>
   </section>
 
-  <section class="blk conds" style="padding-top:clamp(48px,6vw,72px)">
-    <div class="wrap">
-      <p class="kicker rv">Lo que tienes que saber</p>
-      <h2 class="rv d1">Condiciones, claras</h2>
-      <ul>
-        <li class="rv">2 sesiones de fisioterapia individual de 45 minutos por 55 €.</li>
-        <li class="rv d1">La primera sesión, antes del [FECHA FIN]. La segunda, sin fecha límite.</li>
-        <li class="rv d2">Solo 30 plazas. Cuando se ocupan, la oferta se cierra.</li>
-        <li class="rv d3">El 2x1 es personal: las dos sesiones son para la misma persona.</li>
-        <li class="rv">Si después quieres seguir con un bono de 5 o de 10 sesiones, no te preocupes: sigues aprovechando esta oferta.</li>
-        <li class="rv d1">Usamos en la sesión lo que tu caso necesite, sin suplementos. Te damos factura.</li>
-      </ul>
-    </div>
-  </section>
 
   <div class="fade f-cv" aria-hidden="true"></div>
   <section class="blk close">
@@ -351,7 +440,7 @@ footer a{color:rgba(237,232,216,.85)}
       <h2 class="rv">Tu plan para volver a tu día a día empieza aquí</h2>
       <p class="lead rv d1">Reserva ahora tu primera sesión y asegúrate una de las 30 plazas.</p>
       <div class="btns rv d2">
-        <a class="btn btn-main" href="https://app.fisioos.io/book/hingabe-fisioterapia" target="_blank" rel="noopener"><svg><use href="#cal"/></svg>Pide tu cita online</a>
+        <a class="btn btn-res" href="https://app.fisioos.io/book/hingabe-fisioterapia" target="_blank" rel="noopener"><svg><use href="#cal"/></svg>Pide tu cita online</a>
         <a class="btn btn-wa" href="https://wa.me/34669992941?text=Hola%2C%20Marcos.%20Vengo%20de%20la%20p%C3%A1gina%20del%202x1%20de%20apertura%20y%20quiero%20pedir%20cita." target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Pide tu cita por WhatsApp</a>
       </div>
       <div class="seats rv d3" data-seats>
@@ -359,6 +448,7 @@ footer a{color:rgba(237,232,216,.85)}
         <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="30" aria-label="Plazas ocupadas"><i></i></div>
         <p class="note">Quedan <b data-left>30</b> plazas.</p>
       </div>
+      <p class="small-print rv">El 2x1 es personal: las dos sesiones son para la misma persona. Si después sigues con un bono de 5 o de 10 sesiones, mantienes la oferta y el bono sí lo puedes compartir.</p>
       <p class="addr rv">Urb. Los Pórticos, C. de la Soledad, 7, local 7 · 28750 San Agustín del Guadalix · <a href="https://www.google.com/maps/search/?api=1&amp;query=40.6793036%2C-3.616294" target="_blank" rel="noopener">Cómo llegar</a><br>Teléfono y WhatsApp: <a href="tel:+34669992941">669 99 29 41</a></p>
       <p class="firma rv">Cuídate<span>.</span></p>
     </div>
@@ -372,15 +462,16 @@ footer a{color:rgba(237,232,216,.85)}
   </div>
 </footer>
 
+<a class="fab" href="https://wa.me/34669992941?text=Hola%2C%20Marcos.%20Vengo%20de%20la%20p%C3%A1gina%20del%202x1%20de%20apertura%20y%20quiero%20pedir%20cita." target="_blank" rel="noopener" aria-label="Pide tu cita por WhatsApp"><svg><use href="#wa"/></svg></a>
 <div class="sticky" id="sticky">
-  <a class="btn btn-dark" href="https://app.fisioos.io/book/hingabe-fisioterapia" target="_blank" rel="noopener">Pide tu cita</a>
+  <a class="btn btn-res" href="https://app.fisioos.io/book/hingabe-fisioterapia" target="_blank" rel="noopener"><svg><use href="#cal"/></svg>Pide tu cita online</a>
   <a class="btn btn-wa" href="https://wa.me/34669992941?text=Hola%2C%20Marcos.%20Vengo%20de%20la%20p%C3%A1gina%20del%202x1%20de%20apertura%20y%20quiero%20pedir%20cita." target="_blank" rel="noopener" aria-label="Pide tu cita por WhatsApp"><svg><use href="#wa"/></svg></a>
 </div>
 
 <script>
 /* ===== PLAZAS: cambiar solo este número cuando Marcos diga cuántas hay ocupadas ===== */
 var PLAZAS_TOTALES = 30;
-var PLAZAS_OCUPADAS = 0;
+var PLAZAS_OCUPADAS = 3;
 /* ================================================================================= */
 (function(){
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -406,6 +497,14 @@ var PLAZAS_OCUPADAS = 0;
   so.observe(hero); so.observe(close);
   addEventListener('scroll', function(){ var h = hero.getBoundingClientRect().bottom > 0, c = close.getBoundingClientRect().top < innerHeight; st.classList.toggle('on', !h && !c); }, {passive:true});
 })();
+
+  document.querySelectorAll('[data-xmas] .bb').forEach(function(b){
+    function hit(){ b.classList.remove('hit'); void b.offsetWidth; b.classList.add('hit'); }
+    b.addEventListener('click',hit); b.addEventListener('mouseenter',hit);
+    b.addEventListener('animationend',function(e){ if(e.animationName==='jingle') b.classList.remove('hit'); });
+  });
+
+  var tp=document.querySelector('.top'); function tsc(){ tp.classList.toggle('sc', scrollY>40); } tsc(); addEventListener('scroll',tsc,{passive:true});
 </script>
 </body>
 </html>
