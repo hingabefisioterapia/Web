@@ -1,20 +1,3 @@
-/* Aviso de cookies: Aceptar / Rechazar / Configurar al mismo nivel. Estadísticas: pon aquí el ID de Google Analytics cuando lo tengas */
-(function(){var GA_ID='G-8MNS6BZWEE';var K='hg-consent';
-function get(){try{return JSON.parse(localStorage.getItem(K)||'null');}catch(e){return null;}}
-function save(c){c.t=new Date().toISOString();try{localStorage.setItem(K,JSON.stringify(c));}catch(e){}apply(c);hide();}
-function apply(c){if(c&&c.stats&&GA_ID&&!window.__hgGA){window.__hgGA=1;var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config',GA_ID,{anonymize_ip:true});}}
-var st=document.createElement('style');st.textContent='.ck{position:fixed;left:12px;right:12px;bottom:12px;z-index:300;max-width:560px;margin:0 auto;background:#EDE8D8;color:#083B3F;border:1px solid rgba(8,59,63,.18);border-radius:16px;box-shadow:0 18px 40px rgba(8,59,63,.25);padding:16px 18px;font:15px/1.5 "DM Sans",Arial,sans-serif}.ck p{margin:0 0 12px}.ck a{color:inherit}.ck-b{display:flex;flex-wrap:wrap;gap:8px}.ck-b button{flex:1 1 30%;min-height:44px;border-radius:999px;border:1.5px solid #083B3F;background:#EDE8D8;color:#083B3F;font:inherit;font-weight:700;cursor:pointer}.ck-cfg label{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;font-size:14px}.ck-cfg input{margin-top:4px;width:18px;height:18px}.ck[hidden]{display:none}@media (max-width:900px){.ck{bottom:84px}}';document.head.appendChild(st);
-var d=document.createElement('div');d.className='ck';d.setAttribute('role','dialog');d.setAttribute('aria-label','Aviso de cookies');d.hidden=true;
-d.innerHTML='<p>Usamos cookies técnicas necesarias y, solo si nos dejas, cookies de estadística para saber cómo se usa la web y las de Google Maps para mostrarte el mapa. <a href="cookies.html">Más información</a></p><div class="ck-cfg" hidden><label><input type="checkbox" disabled checked> <span><b>Técnicas</b> · necesarias para que la web funcione.</span></label><label><input type="checkbox" class="ck-st"> <span><b>Estadística</b> · visitas y uso de la web, sin identificarte.</span></label><label><input type="checkbox" class="ck-mp"> <span><b>Mapas</b> · Google Maps en «Dónde estamos».</span></label></div><div class="ck-b"><button type="button" class="ck-no">Rechazar</button><button type="button" class="ck-set">Configurar</button><button type="button" class="ck-ok">Aceptar</button></div>';
-function hide(){d.hidden=true;}
-function show(){var c=get()||{};d.querySelector('.ck-st').checked=!!c.stats;d.querySelector('.ck-mp').checked=!!c.maps;d.hidden=false;}
-function init(){document.body.appendChild(d);
-d.querySelector('.ck-no').onclick=function(){save({stats:false,maps:false});};
-d.querySelector('.ck-ok').onclick=function(){var cfg=d.querySelector('.ck-cfg');if(!cfg.hidden){save({stats:d.querySelector('.ck-st').checked,maps:d.querySelector('.ck-mp').checked});}else save({stats:true,maps:true});};
-d.querySelector('.ck-set').onclick=function(){var cfg=d.querySelector('.ck-cfg');cfg.hidden=false;this.textContent='Guardar selección';this.onclick=function(){save({stats:d.querySelector('.ck-st').checked,maps:d.querySelector('.ck-mp').checked});};};
-var f=document.querySelector('footer .wrap')||document.querySelector('footer');if(f){var b=document.createElement('button');b.type='button';b.textContent='Configurar cookies';b.style.cssText='background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:5px 0';b.onclick=show;f.appendChild(b);}
-var c=get();if(c)apply(c);else show();}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();})();
 /* Efecto de portada (parallax suave, sin salir de la portada) */
 (function(){try{if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;}catch(e){}
 var hs=[].slice.call(document.querySelectorAll('.hero-full'));if(!hs.length)return;var t=false;
@@ -153,7 +136,7 @@ if(go&&!location.hash){var up=function(){window.scrollTo(0,0);if(document.scroll
     var url = new URL(b.getAttribute('data-url'), location.href).href;
     var title = b.getAttribute('data-title');
     var text = 'Mira esto, creo que te puede interesar: ' + title + ' · Hingabe Fisioterapia (San Agustín del Guadalix)';
-    track('compartir');
+    track('compartir', {method: navigator.share ? 'nativo' : 'enlace', content_type: 'pagina', item_id: url});
     if (navigator.share && matchMedia('(pointer:coarse)').matches) {
       // si el navegador no deja usar el menú de compartir (p. ej. dentro de una vista previa), se muestra el desplegable propio
       try {
@@ -317,7 +300,7 @@ if(go&&!location.hash){var up=function(){window.scrollTo(0,0);if(document.scroll
       list.innerHTML = ''; acts.hidden = true; none.hidden = false;
       document.getElementById('s-q').textContent = q;
       nwa.href = WA + encodeURIComponent('Hola, estaba buscando en la web «' + q + '» y no lo he encontrado. ¿Me podéis ayudar?');
-      track('buscador-sin-resultado');
+      track('buscador-sin-resultado', {search_term: q});
       return;
     }
     none.hidden = true; acts.hidden = false;
@@ -330,7 +313,7 @@ if(go&&!location.hash){var up=function(){window.scrollTo(0,0);if(document.scroll
   }
   list.addEventListener('click', function(e){
     var a = e.target.closest('a'); if (!a) return;
-    track('buscador-resultado');
+    track('buscador-resultado', {search_term: (document.querySelector('#sbox input')||{}).value || ''});
     if (a.getAttribute('data-same') === '1') {
       e.preventDefault(); close();
       var id = a.getAttribute('data-id') || 'inicio';
@@ -338,32 +321,5 @@ if(go&&!location.hash){var up=function(){window.scrollTo(0,0);if(document.scroll
       else location.hash = id;
     }
   });
-  function track(n){ try { if (window.plausible) window.plausible(n); else if (window.umami) window.umami.track(n); } catch(e){} }
-})();
-
-/* Medición de botones en Google Analytics (mismos eventos y parámetros que /apertura: landing y zona).
-   Solo envía si GA está cargado, es decir, si la persona ha aceptado las cookies de estadística. */
-(function(){
-  var P = window.HG_PAGE || 'home';
-  var LAND = P === 'home' ? 'home' : ((location.pathname.split('/').pop() || '').replace(/\.html$/,'') || P);
-  function zone(el){
-    var s = el.closest('section[id],.banner,footer,.abar,.nav,header,.fab,.sbox');
-    if(!s) return 'otro';
-    if(s.id && s.tagName === 'SECTION') return s.id;
-    if(s.classList.contains('banner')) return 'banner-'+(Array.prototype.indexOf.call(document.querySelectorAll('.banner'),s)+1);
-    if(s.classList.contains('abar')) return 'barra-movil';
-    if(s.classList.contains('sbox')) return 'buscador';
-    if(s.tagName === 'FOOTER') return 'pie';
-    if(s.tagName === 'HEADER' || s.classList.contains('nav')) return 'menu';
-    return 'whatsapp-flotante';
-  }
-  document.addEventListener('click', function(e){
-    var a = e.target.closest && e.target.closest('a'); if(!a || !window.gtag) return;
-    var h = a.getAttribute('href') || '', n = null;
-    if(h.indexOf('fisioos') > -1 || a.classList.contains('js-res')) n = 'reserva_online';
-    else if(h.indexOf('wa.me') > -1) n = /regalar/.test(decodeURIComponent(h)) ? 'whatsapp_regalo' : 'whatsapp_cita';
-    else if(h.indexOf('tel:') === 0) n = 'llamada';
-    else if(h.indexOf('google.com/maps') > -1) n = 'como_llegar';
-    if(n) try{ window.gtag('event', n, {landing: LAND, zona: zone(a), transport_type: 'beacon'}); }catch(err){}
-  }, true);
+  function track(n,p){ try { if (window.plausible) window.plausible(n); else if (window.umami) window.umami.track(n); } catch(e){} if (window.hgEvent) window.hgEvent({'compartir':'share','buscador-resultado':'search','buscador-sin-resultado':'search_sin_resultado'}[n] || n.replace(/-/g,'_'), p); }
 })();
