@@ -340,3 +340,30 @@ if(go&&!location.hash){var up=function(){window.scrollTo(0,0);if(document.scroll
   });
   function track(n){ try { if (window.plausible) window.plausible(n); else if (window.umami) window.umami.track(n); } catch(e){} }
 })();
+
+/* Medición de botones en Google Analytics (mismos eventos y parámetros que /apertura: landing y zona).
+   Solo envía si GA está cargado, es decir, si la persona ha aceptado las cookies de estadística. */
+(function(){
+  var P = window.HG_PAGE || 'home';
+  var LAND = P === 'home' ? 'home' : ((location.pathname.split('/').pop() || '').replace(/\.html$/,'') || P);
+  function zone(el){
+    var s = el.closest('section[id],.banner,footer,.abar,.nav,header,.fab,.sbox');
+    if(!s) return 'otro';
+    if(s.id && s.tagName === 'SECTION') return s.id;
+    if(s.classList.contains('banner')) return 'banner-'+(Array.prototype.indexOf.call(document.querySelectorAll('.banner'),s)+1);
+    if(s.classList.contains('abar')) return 'barra-movil';
+    if(s.classList.contains('sbox')) return 'buscador';
+    if(s.tagName === 'FOOTER') return 'pie';
+    if(s.tagName === 'HEADER' || s.classList.contains('nav')) return 'menu';
+    return 'whatsapp-flotante';
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a'); if(!a || !window.gtag) return;
+    var h = a.getAttribute('href') || '', n = null;
+    if(h.indexOf('fisioos') > -1 || a.classList.contains('js-res')) n = 'reserva_online';
+    else if(h.indexOf('wa.me') > -1) n = /regalar/.test(decodeURIComponent(h)) ? 'whatsapp_regalo' : 'whatsapp_cita';
+    else if(h.indexOf('tel:') === 0) n = 'llamada';
+    else if(h.indexOf('google.com/maps') > -1) n = 'como_llegar';
+    if(n) try{ window.gtag('event', n, {landing: LAND, zona: zone(a), transport_type: 'beacon'}); }catch(err){}
+  }, true);
+})();
