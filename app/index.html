@@ -172,6 +172,7 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
 .dlg-oferta>*:not(.confeti):not(.emo-lado):not(.x){position:relative}
 #dlg-oferta .of-antes,#dlg-oferta .of-titulo,#dlg-oferta .of-lema,#dlg-oferta .of-nota{color:var(--tinta)}
 #dlg-oferta .of-pildora{color:var(--crema)}
+#dlg-oferta .of-condiciones{color:var(--tinta);font-size:.9375rem}
 #dlg-oferta .of-det{color:var(--tinta);font-weight:400}
 #dlg-oferta .of-reg{color:var(--tinta);opacity:.8}
 .dlg-oferta .boton{width:100%}
@@ -294,6 +295,7 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
       <p class="of-lema" id="of-lema" hidden></p>
       <p class="of-pildora" id="of-pildora" hidden></p>
       <p class="of-det" id="of-det"></p>
+      <p class="of-condiciones" id="of-condiciones" hidden></p>
       <p class="of-nota" id="of-nota" hidden></p>
       <p class="of-reg">Nº Registro Sanitario CS14561</p>
       <a class="boton cita" href="https://app.fisioos.io/book/hingabe-fisioterapia" target="_blank" rel="noopener">Pedir cita</a>
@@ -432,13 +434,14 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
     titulo: 'Celebramos la apertura de Hingabe Fisioterapia con un 2x1',
     lema: 'Pagas una sesión y te llevas dos',   // opcional
     pildora: 'Solo 30 plazas',                    // opcional
-    nota: 'En la reserva online, elige «2x1&nbsp;Apertura».', // opcional
+    condiciones: 'La 2.ª sesión, en los 30 días siguientes y para la misma persona. En la reserva online, elige «2x1\u00a0Apertura».', // opcional
+    nota: '¿Reservas tú y alguien más? Os lleváis cada uno una sesión de presoterapia de regalo.', // opcional, recuadro
     detalle: 'Solo para los 30 primeros pacientes, hasta el X de X.',
     whatsapp: 'Hola Marcos, quiero información sobre la oferta 2x1.'
   };
   if (OFERTA.activa) {
     $('of-antes').textContent = OFERTA.antes; $('of-sello').textContent = OFERTA.sello; $('of-titulo').textContent = OFERTA.titulo; $('of-det').textContent = OFERTA.detalle;
-    ['lema','pildora','nota'].forEach(function(k){ if (OFERTA[k]) { $('of-'+k).textContent = OFERTA[k]; $('of-'+k).hidden = false; } });
+    ['lema','pildora','condiciones','nota'].forEach(function(k){ if (OFERTA[k]) { $('of-'+k).textContent = OFERTA[k]; $('of-'+k).hidden = false; } });
     $('of-wa').href = 'https://wa.me/34669992941?text=' + encodeURIComponent(OFERTA.whatsapp);
     $('of-tira-t').textContent = OFERTA.tira; $('of-tira-d').textContent = OFERTA.detalle;
     $('oferta-tira').hidden = false;
