@@ -51,4 +51,24 @@
     });
     Array.prototype.forEach.call(greens, function (g) { io2.observe(g); });
   }
+
+  // ---------- Correderos: flechas, barra de avance y contador
+  Array.prototype.forEach.call(d.querySelectorAll('[data-cor]'), function (c) {
+    var tr = c.querySelector('.cor-track'), bar = c.querySelector('.cor-bar'), n = tr.children.length;
+    var fill = bar.querySelector('i'), lab = bar.querySelector('em'), bt = bar.querySelectorAll('button');
+    function step() { return tr.children[1].offsetLeft - tr.children[0].offsetLeft; }
+    function prog() {
+      var max = tr.scrollWidth - tr.clientWidth, r = max > 0 ? Math.min(1, Math.max(0, tr.scrollLeft / max)) : 0;
+      bar.hidden = max < 4;
+      fill.style.width = (100 / n + (100 - 100 / n) * r) + '%';
+      lab.textContent = (Math.round(r * (n - 1)) + 1) + ' / ' + n;
+      bt[0].disabled = r < 0.01; bt[1].disabled = r > 0.99;
+    }
+    Array.prototype.forEach.call(bt, function (b) {
+      b.addEventListener('click', function () { tr.scrollBy({ left: b.getAttribute('data-d') * step(), behavior: reduce ? 'auto' : 'smooth' }); });
+    });
+    tr.addEventListener('scroll', prog, { passive: true });
+    window.addEventListener('resize', prog);
+    prog();
+  });
 })();
