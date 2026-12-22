@@ -60,8 +60,9 @@
     function prog() {
       var max = tr.scrollWidth - tr.clientWidth, r = max > 0 ? Math.min(1, Math.max(0, tr.scrollLeft / max)) : 0;
       bar.hidden = max < 4;
-      fill.style.width = (100 / n + (100 - 100 / n) * r) + '%';
-      lab.textContent = (Math.round(r * (n - 1)) + 1) + ' / ' + n;
+      var last = Math.min(n, Math.max(1, Math.floor((tr.scrollLeft + tr.clientWidth + 40) / step())));  // última tarjeta entera a la vista
+      fill.style.width = (tr.scrollLeft + tr.clientWidth) / tr.scrollWidth * 100 + '%';
+      lab.textContent = last + ' / ' + n;
       bt[0].disabled = r < 0.01; bt[1].disabled = r > 0.99;
     }
     Array.prototype.forEach.call(bt, function (b) {
