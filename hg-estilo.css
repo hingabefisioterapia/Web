@@ -166,3 +166,17 @@ footer>.wrap>div:first-child p{margin-top:16px}
 .dl .dl-s{margin-top:10px;font-size:15px}
 @media (max-width:520px){.dl{grid-template-columns:1fr}}
 .dl-h dd span{white-space:nowrap}
+
+/* Correderos en las landings: título de sección a la izquierda */
+.cor-h h2{margin-top:10px!important;font-size:clamp(28px,3vw,40px);text-wrap:balance}
+.cor-fijo .cor-v>:first-child{margin-top:0!important}
+.wrap>.cor+.cor{margin-top:clamp(44px,5vw,64px)}
+.cor-h .inl{color:inherit}
+@media (min-width:960px){.cor-h{grid-column:1}}
+/* Datos prácticos sobre crema */
+.dl-cl{margin-top:18px!important}
+.dl.dl-cl li{background:#F2EFE4;border-color:rgb(8 59 63/.1);box-shadow:0 12px 30px -14px rgb(8 59 63/.22)}
+.dl.dl-cl li>svg{color:#1C4B4F}
+.post .dl-cl li b{display:block;font-size:18px;color:#083B3F}
+.post .dl-cl p{margin-top:4px;font-size:16px;line-height:1.5;color:#1C4B4F}
+.post ul.dl-cl{padding:0;gap:14px}
