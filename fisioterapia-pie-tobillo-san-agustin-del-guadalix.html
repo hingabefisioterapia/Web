@@ -805,6 +805,18 @@ body{font-family:var(--f-body)}
 @media (min-width:1181px){.nav>.wrap>ul{gap:20px!important}}
 .firma{font-weight:700;font-size:22px;line-height:1.2;margin:18px 0 0;letter-spacing:-.01em}.firma span{color:#C8A77F}footer .firma{color:#EDE8D8}.post .firma{font-size:26px;color:#083B3F;margin:32px 0 0}.post .firma span{color:#1C4B4F}
 /* Pie y tobillo */
+.cor-track .otra-c{padding:0}
+.otra-c>a:not(.btn){display:flex;flex-direction:column;height:100%;padding:24px;color:inherit;text-decoration:none;border-radius:20px}
+.otra-d{margin:10px 0 0;font-size:16px;line-height:1.45;color:#1C4B4F}
+.otra-go{margin-top:auto;padding-top:18px;font-weight:700;color:#083B3F}
+.cor-track .otra-mas{padding:24px;background:transparent!important;border:1.5px dashed rgba(237,232,216,.45)!important}
+#otras .otra-mas .cor-x,#otras .otra-mas .otra-d{color:#EDE8D8}
+.otra-mas .otra-plus{width:34px;height:34px;border-radius:50%;border:1.5px solid #C8A77F;color:#C8A77F;display:grid;place-items:center;font-size:24px;line-height:1;margin-bottom:14px}
+.otra-mas .btn{margin-top:auto;align-self:flex-start}
+#otras .ek{font-size:14px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--turq);display:flex;align-items:center;gap:12px}
+#otras .ek::before{content:"";width:34px;height:2px;background:var(--turq)}
+#otras .cor-h h2{margin-top:10px}
+
 .hero-full.h-pt{background-image:linear-gradient(90deg,rgba(8,59,63,.92) 0%,rgba(8,59,63,.78) 42%,rgba(8,59,63,.2) 75%),url(img/hero-pt-d.webp)}
 @media (max-width:900px){.hero-full.h-pt{background:linear-gradient(180deg,rgba(8,59,63,.25) 0%,rgba(8,59,63,0) 14%,rgba(8,59,63,0) 38%,rgba(8,59,63,.82) 66%,#083B3F 100%) top center/100% 117.8vw no-repeat,url(img/hero-pt-m.webp) top center/100% 117.8vw no-repeat,#083B3F}}
 .sint{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -896,10 +908,14 @@ body{font-family:var(--f-body)}
 
   <section class="dark" id="te-suena">
     <div class="wrap">
-      <p class="eyebrow">¿Te suena?</p>
-      <h2 class="h-display h2" style="margin-top:10px">¿Te reconoces en alguna de estas?</h2>
-      <ul class="sint"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Los primeros pasos de la mañana te duelen en el talón.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>El tobillo se te tuerce cada dos por tres y ya no te fías de él.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Te duele el tendón de Aquiles al empezar a correr o al subir escaleras.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Te molesta la planta o la parte delantera del pie después de estar mucho de pie.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Te operaron del pie o del tobillo y no terminas de pisar como antes.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Has dejado de correr, de jugar o de caminar por el monte por culpa del pie.</span></li></ul>
-      <p class="sint-n">Si te suena más de una, cuéntanos tu caso: cuanto antes lo miremos, más fácil suele ser.</p>
+      <div class="cor cor-antes">
+        <div class="cor-h"><p class="ek">¿Te suena?</p><h2 class="h-display h2">¿Te reconoces en alguna de estas?</h2></div>
+        <div class="cor-v" data-cor>
+          <ul class="cor-track" tabindex="0" aria-label="Situaciones que quizá te suenan"><li class="cor-c"><span class="cor-i" aria-hidden="true">“</span><p class="cor-t">El talón</p><p class="cor-x">Los primeros pasos de la mañana te duelen en el talón.</p></li><li class="cor-c"><span class="cor-i" aria-hidden="true">“</span><p class="cor-t">El tobillo</p><p class="cor-x">Se te tuerce cada dos por tres y ya no te fías de él.</p></li><li class="cor-c"><span class="cor-i" aria-hidden="true">“</span><p class="cor-t">El Aquiles</p><p class="cor-x">Te duele el tendón al empezar a correr o al subir escaleras.</p></li><li class="cor-c"><span class="cor-i" aria-hidden="true">“</span><p class="cor-t">La planta</p><p class="cor-x">Te molesta la planta o la parte delantera del pie después de estar mucho de pie.</p></li><li class="cor-c"><span class="cor-i" aria-hidden="true">“</span><p class="cor-t">La operación</p><p class="cor-x">Te operaron del pie o del tobillo y no terminas de pisar como antes.</p></li><li class="cor-c"><span class="cor-i" aria-hidden="true">“</span><p class="cor-t">El deporte</p><p class="cor-x">Has dejado de correr, de jugar o de caminar por el monte por culpa del pie.</p></li></ul>
+          <div class="cor-bar" hidden><span aria-hidden="true"><i></i></span><em aria-hidden="true">1 / 6</em><button type="button" data-d="-1" aria-label="Anterior">←</button><button type="button" data-d="1" aria-label="Siguiente">→</button></div>
+        </div>
+      </div>
+      <p class="fine">Si te suena más de una, cuéntanos tu caso: cuanto antes lo miremos, más fácil suele ser.</p>
       <div class="btns center-btns">
         <!--res:PGEgY2xhc3M9ImJ0biBidG4tcmVzIGpzLXJlcyIgaHJlZj0iaHR0cHM6Ly9hcHAuZmlzaW9vcy5pby9ib29rL2hpbmdhYmUtZmlzaW90ZXJhcGlhIiB0YXJnZXQ9Il9ibGFuayIgcmVsPSJub29wZW5lciI+UGlkZSB0dSBjaXRhIG9ubGluZTwvYT4=--><!--/res-->
         <a class="btn btn-wa" href="https://wa.me/34669992941?text=Hola%2C%20Marcos.%20Te%20escribo%20desde%20la%20web%3A%20me%20duele%20el%20pie%20o%20el%20tobillo%20y%20quiero%20contarte%20mi%20caso." target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Cuéntanos tu caso</a>
@@ -1052,13 +1068,14 @@ body{font-family:var(--f-body)}
     </div>
   </section>
 
-  <section class="sand" id="otras">
+  <section class="dark" id="otras">
     <div class="wrap">
-      <p class="eyebrow">Otras dolencias</p>
-      <h2 class="h-display h2" style="color:var(--petrol);margin-top:10px">También te podemos ayudar con…</h2>
-      <div class="otras">
-        <a class="otra" href="fisioterapia-dolor-cronico-san-agustin-del-guadalix.html"><img src="img/hero-dc-m.webp" alt="" width="720" height="848" loading="lazy"><span><small>Dolor que no se va</small><b>Dolor crónico</b><em>Ver más →</em></span></a>
-        <a class="otra" href="rehabilitacion-lesiones-operaciones-san-agustin-del-guadalix.html"><img src="img/hero-lp-m.webp" alt="" width="720" height="848" loading="lazy"><span><small>Lesiones y operaciones</small><b>Rehabilitación</b><em>Ver más →</em></span></a>
+      <div class="cor cor-luego">
+        <div class="cor-h"><p class="ek">Otras dolencias</p><h2 class="h-display h2">También te podemos ayudar con…</h2></div>
+        <div class="cor-v" data-cor>
+          <ul class="cor-track" tabindex="0" aria-label="Otras dolencias que tratamos"><li class="cor-c otra-c"><a href="fisioterapia-dolor-cronico-san-agustin-del-guadalix.html"><span class="cor-i" aria-hidden="true"></span><p class="cor-t">Dolor que no se va</p><p class="cor-x">Dolor crónico</p><p class="otra-d">Llevas meses o años con dolor y quieres recuperar tu vida.</p><span class="otra-go">Ver más →</span></a></li><li class="cor-c otra-c"><a href="rehabilitacion-lesiones-operaciones-san-agustin-del-guadalix.html"><span class="cor-i" aria-hidden="true"></span><p class="cor-t">Lesiones y operaciones</p><p class="cor-x">Rehabilitación</p><p class="otra-d">Te has lesionado o te han operado y quieres volver a tu vida de antes.</p><span class="otra-go">Ver más →</span></a></li><li class="cor-c otra-c otra-mas"><span class="otra-plus" aria-hidden="true">+</span><p class="cor-x">¿No encuentras tu dolor?</p><p class="otra-d">Pregúntanos y te decimos con sinceridad si podemos ayudarte.</p><a class="btn btn-wa btn-sm" href="https://wa.me/34669992941?text=Hola%2C%20Marcos.%20Te%20escribo%20desde%20la%20web%3A%20no%20encuentro%20mi%20dolor%20en%20la%20lista%20y%20quiero%20preguntarte%20por%20mi%20caso." target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Pregúntanos</a></li></ul>
+          <div class="cor-bar" hidden><span aria-hidden="true"><i></i></span><em aria-hidden="true">1 / 3</em><button type="button" data-d="-1" aria-label="Anterior">←</button><button type="button" data-d="1" aria-label="Siguiente">→</button></div>
+        </div>
       </div>
     </div>
   </section>
