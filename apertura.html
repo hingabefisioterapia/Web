@@ -394,7 +394,7 @@ footer a{color:rgba(237,232,216,.85)}
       <h2 class="rv d1">Cómo funciona el 2x1</h2>
       <div class="steps">
         <div class="step rv d1"><span class="n">1</span><h3>Pide tu primera cita</h3><p>Online o por WhatsApp. La primera sesión, hasta el día X.</p></div>
-        <div class="step rv d2"><span class="n">2</span><h3>Pagas 55 € y tienes dos sesiones</h3><p>La segunda la usas cuando te venga bien, sin fecha límite.</p></div>
+        <div class="step rv d2"><span class="n">2</span><h3>Pagas 55 € y tienes dos sesiones</h3><p>La segunda, en los 30 días siguientes a la primera.</p></div>
         <div class="step rv d3"><span class="n">3</span><h3>¿Venís dos? Presoterapia de regalo</h3><p>Si reserváis dos personas juntas, cada una se lleva una sesión de presoterapia, para usarla cuando quiera.</p></div>
       </div>
     </div>
@@ -506,7 +506,7 @@ footer a{color:rgba(237,232,216,.85)}
         <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="30" aria-label="Plazas ocupadas"><i></i></div>
         <p class="note">Quedan <b data-left>30</b> plazas.</p>
       </div>
-      <p class="small-print rv">El 2x1 es personal: las dos sesiones son para la misma persona. Si después sigues con un bono de 5 o de 10 sesiones, mantienes la oferta y el bono sí lo puedes compartir.</p>
+      <p class="small-print rv">El 2x1 es personal: las dos sesiones son para la misma persona. Si después sigues con un bono, te descontamos los 55 €: con el de 5 tienes 6 sesiones por 235 €, y con el de 10, 11 sesiones por 450 €. El bono sí lo puedes compartir.</p>
       <p class="addr rv">Urb. Los Pórticos, C. de la Soledad, 7, local 7 · 28750 San Agustín del Guadalix · <a href="https://www.google.com/maps/search/?api=1&amp;query=40.6793036%2C-3.616294" target="_blank" rel="noopener">Cómo llegar</a><br>Teléfono y WhatsApp: <a href="tel:+34669992941">669 99 29 41</a></p>
       <p class="firma rv">Cuídate<span>.</span></p>
     </div>
@@ -526,10 +526,9 @@ footer a{color:rgba(237,232,216,.85)}
   <a class="btn btn-wa" href="https://wa.me/34669992941?text=Hola%2C%20Marcos.%20Vengo%20de%20la%20p%C3%A1gina%20del%202x1%20de%20apertura%20y%20quiero%20pedir%20cita." target="_blank" rel="noopener" aria-label="Pide tu cita por WhatsApp"><svg><use href="#wa"/></svg></a>
 </div>
 
+<script src="/plazas-2x1.js"></script>
 <script>
 /* ===== PLAZAS: cambiar solo este número cuando Marcos diga cuántas hay ocupadas ===== */
-var PLAZAS_TOTALES = 30;
-var PLAZAS_OCUPADAS = 3;
 /* ================================================================================= */
 (function(){
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
