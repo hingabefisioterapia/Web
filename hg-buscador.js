@@ -209,7 +209,11 @@ if(go&&!location.hash){var up=function(){window.scrollTo(0,0);if(document.scroll
       if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
       box = document.createElement('div'); box.className = 'hg-arrows';
       box.innerHTML = '<button type="button" class="hg-a" aria-label="Volver atrás">‹</button><button type="button" class="hg-a" aria-label="Ir adelante">›</button>';
-      host.insertBefore(box, host.firstChild);
+      // Móvil: dentro de la barra inferior (o junto al buscador) para no tapar contenido
+      var abar = document.querySelector('.abar'), sb = host.querySelector('.js-search');
+      if (abar) { abar.insertBefore(box, abar.firstChild); abar.classList.add('has-ar'); }
+      else if (sb && sb.parentNode) { box.classList.add('inl'); sb.parentNode.insertBefore(box, sb); }
+      else host.insertBefore(box, host.firstChild);
       bBack = box.children[0]; bFwd = box.children[1];
       bBack.addEventListener('click', function(){ if (st.i > 0) go(st.i - 1); });
       bFwd.addEventListener('click', function(){ if (st.i < st.s.length - 1) go(st.i + 1); });

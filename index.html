@@ -661,6 +661,7 @@ html.s-lock,html.s-lock body{overflow:hidden}
 .firma{font-weight:700;font-size:22px;line-height:1.2;margin:18px 0 0;letter-spacing:-.01em}.firma span{color:#C8A77F}footer .firma{color:#EDE8D8}.post .firma{font-size:26px;color:#083B3F;margin:32px 0 0}.post .firma span{color:#1C4B4F}.h-sub{font-size:clamp(17px,1.6vw,20px);font-weight:400;color:var(--slate,#1C4B4F);margin:10px 0 0;letter-spacing:.01em}.h-pre{display:block;font-size:clamp(20px,2.2vw,26px);font-weight:500;color:var(--slate,#1C4B4F);margin-bottom:6px;letter-spacing:0}</style>
 
 
+<link rel="stylesheet" href="hg-estilo.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -671,16 +672,14 @@ html.s-lock,html.s-lock body{overflow:hidden}
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#inicio"><img src="img/logo-horizontal-verde.svg" alt="Hingabe Fisioterapia" width="127" height="44" style="height:44px;width:auto"></a>
+    <a class="brand" href="#inicio"><img src="img/logo-horizontal-verde.svg" alt="Hingabe Fisioterapia" class="logo-h" width="178" height="52"></a>
     <ul>
-      <li class="has-sub"><a href="#como">Cómo trabajamos <span class="caret" aria-hidden="true">▾</span></a><ul class="sub"><li><a href="#como">1.ª sesión</a></li><li><a href="#ventajas">Lo que nos diferencia</a></li><li><a href="tecnicas-e-instalaciones.html">Instalaciones y técnicas</a></li></ul></li>
-      <li><a class="two-l" href="fisioterapia-dolor-cronico-san-agustin-del-guadalix.html">Dolor <span>crónico</span></a></li>
-      <li><a class="two-l" href="rehabilitacion-lesiones-operaciones-san-agustin-del-guadalix.html">Lesiones y <span>operaciones</span></a></li>
-      <li><a class="two-l" href="#fisio">Tu <span>fisioterapeuta</span></a></li>
-      <li><a class="two-l" href="#precios">Precios <span>y bonos</span></a></li>
+      <li class="has-sub"><a href="#como">Cómo trabajamos <span class="caret" aria-hidden="true">▾</span></a><ul class="sub"><li><a href="#como">1.ª sesión</a></li><li><a href="#ventajas">Lo que nos diferencia</a></li><li><a href="tecnicas-e-instalaciones.html">Instalaciones y técnicas</a></li><li><a href="#fisio">Tu fisioterapeuta</a></li></ul></li>
+      <li class="has-sub"><a href="#zonas">Qué tratamos <span class="caret" aria-hidden="true">▾</span></a><ul class="sub"><li><a href="fisioterapia-dolor-cronico-san-agustin-del-guadalix.html">Dolor crónico</a></li><li><a href="rehabilitacion-lesiones-operaciones-san-agustin-del-guadalix.html">Lesiones y operaciones</a></li></ul></li>
+      <li><a href="#precios">Precios y bonos</a></li>
       <li><a href="#opiniones">Opiniones</a></li>
-      <li><a class="two-l" href="#donde">Dónde estamos <span>y horario</span></a></li>
-      <li class="has-sub"><a class="two-l" href="#faq">Preguntas <span>frecuentes <i class="caret" aria-hidden="true">▾</i></span></a><ul class="sub sub-r"><li><a href="blog.html">Blog</a></li></ul></li>
+      <li><a href="#donde" title="Dónde estamos y horario">Dónde estamos</a></li>
+      <li class="has-sub"><a href="#faq">Preguntas frecuentes <span class="caret" aria-hidden="true">▾</span></a><ul class="sub sub-r"><li><a href="blog.html">Blog</a></li></ul></li>
     </ul>
     <button class="sbtn js-search" type="button" aria-label="Buscar en la web" title="Buscar en la web"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span class="t">Buscar</span></button>
     <!--res:PGEgY2xhc3M9ImJ0biBidG4tcmVzIGJ0bi1zbSBqcy1yZXMiIGhyZWY9Imh0dHBzOi8vYXBwLmZpc2lvb3MuaW8vYm9vay9oaW5nYWJlLWZpc2lvdGVyYXBpYSIgdGFyZ2V0PSJfYmxhbmsiIHJlbD0ibm9vcGVuZXIiPlBpZGUgdHUgY2l0YTwvYT4=--><a class="btn btn-res btn-sm" href="https://wa.me/34669992941?text=Hola%2C%20Marcos.%20Escribo%20desde%20la%20web%20para%20pedir%20cita." target="_blank" rel="noopener">Pide tu cita</a><!--/res-->
@@ -708,35 +707,33 @@ html.s-lock,html.s-lock body{overflow:hidden}
 
 <main id="inicio">
   <!-- 1. Cabecera -->
-  <!-- ===== PRÓXIMA APERTURA · borrar desde aquí hasta «FIN PRÓXIMA APERTURA» el día de la apertura ===== -->
+  <!-- Estilos de la próxima apertura (borrar junto con su bloque el día de la apertura) -->
 <style id="pa-css">
-.pa{position:relative;z-index:3;background:radial-gradient(ellipse at 50% 0%,rgba(200,167,127,.22),transparent 60%),linear-gradient(180deg,#083B3F 0%,#083B3F 70%,#083B3F 100%);color:#EDE8D8;text-align:center;padding:clamp(44px,7vw,84px) 20px clamp(48px,7vw,80px)}
-.pa::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:90px;background:linear-gradient(180deg,rgba(8,59,63,0),#083B3F);pointer-events:none}
-.pa-in{position:relative;z-index:1;max-width:760px;margin:0 auto}
-.pa-tag{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#083B3F;background:#C8A77F;padding:7px 16px;border-radius:999px}
-.pa-t{font-family:var(--f-body);font-size:clamp(29.92px,5.03vw,59.84px);line-height:1.1;margin:20px 0 16px;color:#EDE8D8;font-weight:700}
+.pa-card{order:-1;display:grid;gap:8px;justify-items:start;max-width:680px;margin-bottom:4px;padding:18px 22px 16px;border-radius:20px;background:rgb(237 232 216/.07);border:1px solid rgb(237 232 216/.15);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#EDE8D8}
+.pa-tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#083B3F;background:#C8A77F;padding:6px 14px;border-radius:999px}
+.pa-t{font-family:var(--f-body);font-size:clamp(20px,1.75vw,24px);line-height:1.15;margin:4px 0 0;color:#EDE8D8;font-weight:700}
 .pa-t span{color:#C8A77F}
-.pa-p{font-size:clamp(17px,1.9vw,20px);line-height:1.55;color:rgba(237,232,216,.88);max-width:600px;margin:0 auto 28px}
-.pa-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 30px;border-radius:999px;background:#25D366;color:#083B3F;font-weight:700;font-size:18px;text-decoration:none;box-shadow:0 12px 30px -12px rgba(37,211,102,.6)}
-.pa-btn svg{width:22px;height:22px}
+.pa-p{font-size:15.5px;line-height:1.5;color:rgba(237,232,216,.88);margin:0;max-width:56ch}
+.pa-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:4px}
+.pa-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;background:transparent;color:#EDE8D8;box-shadow:inset 0 0 0 1.5px #EDE8D8;font-weight:700;font-size:16px;text-decoration:none}
+.pa-btn svg{width:20px;height:20px}
 .pa-btn:focus-visible{outline:3px solid #EDE8D8;outline-offset:3px}
-.pa-s{font-size:14px;color:rgba(237,232,216,.72);margin:14px auto 0;max-width:460px}
+.pa-s{flex:1 1 260px;font-size:13px;line-height:1.45;color:rgba(237,232,216,.72);margin:0;max-width:380px}
 .pa-s a{color:inherit}
-.pa-fade{position:absolute;left:0;right:0;top:100%;height:clamp(150px,24vh,240px);background:linear-gradient(180deg,#083B3F 0%,rgba(8,59,63,.8) 30%,rgba(8,59,63,.35) 65%,rgba(8,59,63,0) 100%);pointer-events:none}
-@media (max-width:600px){.pa-btn{width:100%}.pa-tag{font-size:11px;letter-spacing:.12em;padding:7px 12px}}
-
+@media (max-width:900px){.pa-card{order:5;margin:6px 0 0}}
+@media (max-width:600px){.pa-btn{width:100%}.pa-tag{font-size:11px;letter-spacing:.1em;padding:6px 12px}}
 </style>
-<section class="pa" aria-label="Próxima apertura"><div class="pa-in">
-  <span class="pa-tag">Próxima apertura · San Agustín del Guadalix</span>
-  <p class="pa-t">Tu nueva consulta de fisioterapia <span>abre muy pronto.</span></p>
-  <p class="pa-p">Estamos preparando cada detalle para recibirte. Y quien se apunte ahora será el primero en conocer las ventajas de lanzamiento.</p>
-  <a class="pa-btn" href="https://wa.me/34669992941?text=Hola%2C%20Marcos.%20Quiero%20que%20me%20avis%C3%A9is%20cuando%20abra%20la%20consulta%20de%20San%20Agust%C3%ADn%20y%20de%20las%20ventajas%20de%20lanzamiento." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.8-.1 1.4Z"/></svg>Avísame cuando abráis</a>
-  <p class="pa-s">Solo te escribiremos para avisarte de la apertura y de las ventajas de lanzamiento. Más en la <a href="privacidad.html">política de privacidad</a>.</p>
-</div><div class="pa-fade" aria-hidden="true"></div></section>
-<!-- ===== FIN PRÓXIMA APERTURA ===== -->
   <section class="hero dark hero-full">
     <div class="wrap">
       <div class="hero-text">
+        <!-- ===== PRÓXIMA APERTURA · borrar desde aquí hasta «FIN PRÓXIMA APERTURA» el día de la apertura ===== -->
+        <div class="pa-card" role="region" aria-label="Próxima apertura">
+          <span class="pa-tag">Próxima apertura · San Agustín del Guadalix</span>
+          <p class="pa-t">Tu nueva consulta de fisioterapia <span>abre muy pronto.</span></p>
+          <p class="pa-p">Estamos preparando cada detalle para recibirte. Y quien se apunte ahora será el primero en conocer las ventajas de lanzamiento.</p>
+          <div class="pa-row"><a class="pa-btn" href="https://wa.me/34669992941?text=Hola%2C%20Marcos.%20Quiero%20que%20me%20avis%C3%A9is%20cuando%20abra%20la%20consulta%20de%20San%20Agust%C3%ADn%20y%20de%20las%20ventajas%20de%20lanzamiento." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.8-.1 1.4Z"/></svg>Avísame cuando abráis</a><p class="pa-s">Solo te escribiremos para avisarte de la apertura y de las ventajas de lanzamiento. Más en la <a href="privacidad.html">política de privacidad</a>.</p></div>
+        </div>
+        <!-- ===== FIN PRÓXIMA APERTURA ===== -->
         <h1>Fisioterapia y rehabilitación en San Agustín del Guadalix</h1>
         <p class="title h-display"><span class="l">Vuelve a hacer tu vida</span><span class="l"><mark class="hl">sin pensar en el dolor</mark>,</span><span class="l">con un <mark class="hl">plan claro</mark> desde el primer día.</span></p>
         <p class="lead muted">Desde la primera sesión sabrás qué te pasa, por qué te duele y qué vamos a hacer para tratarlo. Con una valoración a fondo y un plan pensado para ti. Para que vuelvas a hacer tu vida.</p>
@@ -795,15 +792,19 @@ html.s-lock,html.s-lock body{overflow:hidden}
   <!-- 3. Cómo trabajamos -->
   <section class="sand" id="como">
     <div class="wrap">
+      <div class="como-g">
+      <div class="como-l">
       <p class="eyebrow">Cómo trabajamos</p>
       <h2 class="h-display h2" style="color:var(--petrol);margin-top:10px">Sales de la primera sesión sabiendo qué te pasa y qué hacer</h2>
       <p class="h-sub">Sin humo. Así es trabajar con nosotros.</p>
-      <ol class="steps">
-        <li><h3>Te escuchamos y te valoramos</h3><p>Qué te ocurre, desde cuándo, qué has probado ya y a qué punto quieres llegar. Después, una exploración a fondo, apoyada cuando hace falta en tecnología como la ecografía.</p></li>
-        <li><h3>Te explicamos qué te está pasando</h3><p>Sin tecnicismos. Saldrás de la primera sesión sabiendo por qué te duele y qué vamos a hacer para solucionarlo.</p></li>
-        <li><h3>El tratamiento adecuado para tu caso</h3><p>Terapia manual, ejercicio terapéutico, fisioterapia invasiva (punción seca y neuromodulación, guiadas con ecógrafo) y la tecnología del centro: <a class="link" href="tecnicas-e-instalaciones.html">todas esas herramientas a tu alcance</a>, elegidas con el máximo criterio profesional y científico.</p></li>
-        <li><h3>Te llevarás herramientas</h3><p>Ejercicios para casa y un plan para que sepas qué hacer si el dolor vuelve a avisar, sin depender de nosotros para siempre.</p></li>
+      </div>
+      <ol class="steps pasos">
+        <li class="paso" style="--n:1"><h3>Te escuchamos y te valoramos</h3><p>Qué te ocurre, desde cuándo, qué has probado ya y a qué punto quieres llegar. Después, una exploración a fondo, apoyada cuando hace falta en tecnología como la ecografía.</p></li>
+        <li class="paso" style="--n:2"><h3>Te explicamos qué te está pasando</h3><p>Sin tecnicismos. Saldrás de la primera sesión sabiendo por qué te duele y qué vamos a hacer para solucionarlo.</p></li>
+        <li class="paso" style="--n:3"><h3>El tratamiento adecuado para tu caso</h3><p>Terapia manual, ejercicio terapéutico, fisioterapia invasiva (punción seca y neuromodulación, guiadas con ecógrafo) y la tecnología del centro: <a class="link" href="tecnicas-e-instalaciones.html">todas esas herramientas a tu alcance</a>, elegidas con el máximo criterio profesional y científico.</p></li>
+        <li class="paso" style="--n:4"><h3>Te llevarás herramientas</h3><p>Ejercicios para casa y un plan para que sepas qué hacer si el dolor vuelve a avisar, sin depender de nosotros para siempre.</p></li>
       </ol>
+      </div>
       <div class="btns" style="margin-top:34px">
         <!--res:PGEgY2xhc3M9ImJ0biBidG4tcmVzIGpzLXJlcyIgaHJlZj0iaHR0cHM6Ly9hcHAuZmlzaW9vcy5pby9ib29rL2hpbmdhYmUtZmlzaW90ZXJhcGlhIiB0YXJnZXQ9Il9ibGFuayIgcmVsPSJub29wZW5lciI+UGlkZSB0dSBjaXRhPC9hPg==--><!--/res-->
         <a class="btn btn-wa" href="https://wa.me/34669992941?text=Hola%2C%20Marcos.%20Te%20escribo%20desde%20la%20web%20porque%20me%20gustar%C3%ADa%20hacerte%20una%20pregunta." target="_blank" rel="noopener"><svg><use href="#wa"/></svg>¿Dudas? Escríbenos</a>
@@ -1198,7 +1199,7 @@ html.s-lock,html.s-lock body{overflow:hidden}
 try{if('scrollRestoration' in history)history.scrollRestoration='manual';}catch(e){}
 if(!location.hash){window.scrollTo(0,0);window.addEventListener('load',function(){window.scrollTo(0,0);});}
 </script>
-<script>window.HG_PAGE="home";</script><script src="hg-ga.js" defer></script>
+<script>window.HG_PAGE="home";</script><script src="hg-ga.js" defer></script><script src="hg-estilo.js" defer></script>
 <script src="hg-buscador.js" defer></script>
 
 </body>

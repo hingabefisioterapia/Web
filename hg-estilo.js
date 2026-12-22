@@ -1,0 +1,54 @@
+/* Hingabe · movimiento común (pautas aprobadas 22-dic)
+   - Aparición suave al bajar (una vez, 0,08 s entre tarjetas). Sin JS o con
+     «reducir movimiento», todo se ve tal cual.
+   - WhatsApp verde como máximo una vez por pantalla: si hay un botón verde a la
+     vista, el de la barra inferior del móvil pasa a contorno. */
+(function () {
+  var d = document, root = d.documentElement;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasIO = 'IntersectionObserver' in window;
+
+  // ---------- Aparición al bajar
+  if (hasIO && !reduce) {
+    var SEL = [
+      'main section .eyebrow', 'main section h2', 'main section .h-sub', 'main section .h-pre',
+      '.zones .zone-card', '.motivo', '.rev', '.difs li', '#precios .row', '.preso', '.why', '.lcard',
+      '.goodbox', '.bring', '.family', '.endcta', '.plist a', '.guide', '.box', '.cmp-wrap', '.pro-card',
+      '.paso', '.tq', '.lc', '.banner .wrap > *', 'main section .btns'
+    ].join(',');
+    var els = Array.prototype.slice.call(d.querySelectorAll(SEL));
+    var vh = window.innerHeight || 800;
+    els = els.filter(function (el) {
+      if (el.closest('.hero, .hero-full, .pa, header, footer, .spanel')) return false;
+      return el.getBoundingClientRect().top > vh * 0.9;      // lo que ya se ve al entrar no se anima
+    });
+    if (els.length) {
+      root.classList.add('hg-rv');
+      els.forEach(function (el) {
+        el.classList.add('rv');
+        var p = el.parentElement, i = 0;
+        if (p) { var sib = Array.prototype.filter.call(p.children, function (c) { return c.classList.contains('rv'); }); i = sib.indexOf(el); }
+        if (i > 0) el.style.setProperty('--d', Math.min(i, 5) * 0.08 + 's');
+      });
+      var io = new IntersectionObserver(function (en) {
+        en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.01 });
+      els.forEach(function (el) { io.observe(el); });
+      // seguridad: si algo no llega a entrar (impresión, saltos), mostrarlo
+      window.addEventListener('beforeprint', function () { els.forEach(function (el) { el.classList.add('in'); }); });
+    }
+  }
+
+  // ---------- Un solo WhatsApp verde por pantalla (móvil)
+  var bar = d.querySelector('.abar'), fab = d.querySelector('.fab');
+  if ((bar || fab) && hasIO) {
+    var greens = d.querySelectorAll('main .btn-wa');
+    var seen = new Set();
+    var io2 = new IntersectionObserver(function (en) {
+      en.forEach(function (e) { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); });
+      if (bar) bar.classList.toggle('wa-dim', seen.size > 0);
+      if (fab) fab.classList.toggle('wa-dim', seen.size > 0);
+    });
+    Array.prototype.forEach.call(greens, function (g) { io2.observe(g); });
+  }
+})();
