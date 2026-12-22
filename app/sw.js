@@ -1,9 +1,9 @@
 // Hingabe app: solo gestiona peticiones de /app/. Todo lo demás pasa sin tocar.
-const CACHE = 'hingabe-app-v13';
+const CACHE = 'hingabe-app-v14';
 const ARCHIVOS = [
   '/app/',
   '/app/manifest.webmanifest',
-  '/app/logo.svg',
+  '/app/logo-horizontal.svg',
   '/app/qr.svg',
   '/app/icons/icon-192-v3.png',
   '/app/icons/apple-touch-icon-180-v3.png',
