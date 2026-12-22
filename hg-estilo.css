@@ -180,3 +180,10 @@ footer>.wrap>div:first-child p{margin-top:16px}
 .post .dl-cl li b{display:block;font-size:18px;color:#083B3F}
 .post .dl-cl p{margin-top:4px;font-size:16px;line-height:1.5;color:#1C4B4F}
 .post ul.dl-cl{padding:0;gap:14px}
+
+/* Flecha de portada (móvil): sale del final de la frase y acaba en el centro del botón. La dibuja hg-estilo.js midiendo el texto */
+@media (max-width:640px){
+  .cta-group .support{text-wrap:balance}
+  .cta-group .arrow-m{left:0;top:0;right:auto;width:1px;height:1px;overflow:visible;pointer-events:none;visibility:hidden}
+  .cta-group .arrow-m.ok{visibility:visible}
+}

@@ -72,4 +72,32 @@
     window.addEventListener('resize', prog);
     prog();
   });
+
+  // ---------- Flecha de portada (móvil): del final de la frase al centro del botón (o entre los dos, si hay dos)
+  Array.prototype.forEach.call(d.querySelectorAll('.cta-group'), function (g) {
+    var sv = g.querySelector('.arrow-m'), sup = g.querySelector('.support');
+    if (!sv || !sup) return;
+    var p = sv.querySelectorAll('path');
+    function draw() {
+      if (getComputedStyle(sv).display === 'none') return;
+      var o = sv.parentNode.getBoundingClientRect(), G = g.getBoundingClientRect(), rg = d.createRange();
+      rg.selectNodeContents(sup);
+      var ls = rg.getClientRects(), t = ls[ls.length - 1];
+      var bs = Array.prototype.filter.call(g.querySelectorAll('.btns .btn'), function (b) { return b.offsetWidth; });
+      if (!t || !bs.length) return;
+      var b0 = bs[0].getBoundingClientRect(), b1 = bs[bs.length - 1].getBoundingClientRect();
+      var sx = t.right + 10 - o.left, sy = (t.top + t.bottom) / 2 - o.top;             // sale tras la última palabra
+      var ex = Math.max(b0.right, b1.right) + 7 - o.left, ey = (b0.top + b1.bottom) / 2 - o.top;  // llega al centro del botón
+      var X = Math.min(G.right - 6 - o.left, ex + 52), my = (sy + ey) / 2;
+      p[0].setAttribute('d', 'M' + sx + ' ' + sy + 'C' + (sx + (X - sx) * 0.6) + ' ' + (sy - 5) + ' ' + X + ' ' + (sy - 4) + ' ' + X + ' ' + my + 'C' + X + ' ' + (ey - 6) + ' ' + (ex + 32) + ' ' + ey + ' ' + (ex + 1) + ' ' + ey);
+      p[1].setAttribute('d', 'M' + (ex + 13) + ' ' + (ey - 10) + 'L' + ex + ' ' + ey + 'L' + (ex + 13) + ' ' + (ey + 10));
+      sv.classList.add('ok');
+    }
+    sv.removeAttribute('viewBox');
+    draw();
+    window.addEventListener('resize', draw);
+    window.addEventListener('load', draw);
+    if (d.fonts && d.fonts.ready) d.fonts.ready.then(draw);
+    if ('ResizeObserver' in window) new ResizeObserver(draw).observe(g);
+  });
 })();
