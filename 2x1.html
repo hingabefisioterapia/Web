@@ -327,6 +327,7 @@ footer a{color:rgba(237,232,216,.85)}
   .close .btns .btn{width:100%}
 }
 </style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="1a3ce751-ede5-4faa-b7d6-b4509397177c" data-domains="www.hingabefisioterapia.com,hingabefisioterapia.com"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -588,12 +589,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   function zone(el){var s=el.closest('.top,.hero,.xmas,.first,.who,.close,.sticky,.fab,footer');if(!s)return 'otro';
     var m={top:'cabecera',hero:'portada',xmas:'banner-regalo',first:'primera-sesion',who:'marcos',close:'cierre',sticky:'barra-movil',fab:'whatsapp-flotante'};
     for(var k in m){if(s.classList.contains(k))return m[k];}return s.tagName==='FOOTER'?'pie':'otro';}
-  document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a||!window.gtag)return;var h=a.getAttribute('href')||'',n=null;
+  document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'',n=null;
     if(h.indexOf('fisioos')>-1)n='reserva_online';
     else if(h.indexOf('wa.me')>-1)n=/regalar/.test(decodeURIComponent(h))?'whatsapp_regalo':'whatsapp_cita';
     else if(h.indexOf('tel:')===0)n='llamada';
     else if(h.indexOf('google.com/maps')>-1)n='como_llegar';
-    if(n)gtag('event',n,{landing:'buzoneo',zona:zone(a),transport_type:'beacon'});},true);
+    if(n){try{if(window.umami)umami.track(n,{landing:'buzoneo',zona:zone(a)});}catch(_){}if(window.gtag)gtag('event',n,{landing:'buzoneo',zona:zone(a),transport_type:'beacon'});}},true);
 })();
 </script>
 </body>

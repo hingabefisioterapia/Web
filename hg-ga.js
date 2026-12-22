@@ -1,3 +1,5 @@
+/* Umami Cloud (región UE, sin cookies ni datos personales): visitas y clics de todas las personas */
+(function(){if(document.querySelector('script[data-website-id]'))return;var u=document.createElement('script');u.defer=true;u.src='https://cloud.umami.is/script.js';u.setAttribute('data-website-id','1a3ce751-ede5-4faa-b7d6-b4509397177c');u.setAttribute('data-domains','www.hingabefisioterapia.com,hingabefisioterapia.com');document.head.appendChild(u);})();
 /* Aviso de cookies: Aceptar / Rechazar / Configurar al mismo nivel. Estadísticas: pon aquí el ID de Google Analytics cuando lo tengas */
 (function(){var GA_ID='G-8MNS6BZWEE';var K='hg-consent';
 function get(){try{return JSON.parse(localStorage.getItem(K)||'null');}catch(e){return null;}}
@@ -37,9 +39,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     return 'whatsapp-flotante';
   }
   window.hgEvent = function(name, params, el){
-    if(!window.gtag) return;
     var p = {landing: LAND}; if(el) p.zona = zone(el);
     for(var k in (params||{})) p[k] = params[k];
+    // Umami (sin cookies): cuenta a todas las visitas, acepten o no el aviso
+    try{ if(window.umami){ var u = {}; for(var j in p) if(j !== 'transport_type') u[j] = p[j]; window.umami.track(name, u); } }catch(e){}
+    if(!window.gtag) return;
     try{ window.gtag('event', name, p); }catch(e){}
   };
   document.addEventListener('click', function(e){
