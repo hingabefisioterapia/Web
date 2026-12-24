@@ -187,3 +187,13 @@ footer>.wrap>div:first-child p{margin-top:16px}
   .cta-group .arrow-m{left:0;top:0;right:auto;width:1px;height:1px;overflow:visible;pointer-events:none;visibility:hidden}
   .cta-group .arrow-m.ok{visibility:visible}
 }
+
+/* Menú móvil: «Qué tratamos» con todas las landings por zona */
+.mnav .m-sub a{padding-left:22px;font-size:15px;position:relative}
+.mnav .m-sub a::before{content:"↳";position:absolute;left:4px;opacity:.55}
+.mnav .m-sub a[aria-current="page"]{font-weight:700}
+/* «Toca tu zona»: cada tarjeta es un enlace directo a su landing (24-dic) */
+.zones .zone-card.zc>.zsum{flex:1;display:flex!important;flex-direction:column;color:inherit;text-decoration:none;cursor:pointer}
+.zones .zone-card.zc>.zsum:focus-visible{outline:3px solid #C8A77F;outline-offset:-3px;border-radius:inherit}
+.zones .zone-card.zc .zmore i{transform:none!important;font-style:normal;transition:transform .2s}
+.zones .zone-card.zc:hover .zmore i{transform:translateX(3px)!important}
