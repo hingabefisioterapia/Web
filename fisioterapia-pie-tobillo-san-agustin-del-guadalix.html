@@ -804,25 +804,33 @@ body{font-family:var(--f-body)}
 .dark .btn-sec,.hero-full .btn-sec,.banner .btn-sec{border-color:#EDE8D8;color:#EDE8D8}
 @media (min-width:1181px){.nav>.wrap>ul{gap:20px!important}}
 .firma{font-weight:700;font-size:22px;line-height:1.2;margin:18px 0 0;letter-spacing:-.01em}.firma span{color:#C8A77F}footer .firma{color:#EDE8D8}.post .firma{font-size:26px;color:#083B3F;margin:32px 0 0}.post .firma span{color:#1C4B4F}
-/* Pie y tobillo: CTA + opiniones */
-#opiniones.op{padding:0 0 clamp(64px,8vw,104px);background:linear-gradient(180deg,#1C4B4F 0%,#083B3F 100%)}
-#opiniones .op-cta{background:transparent;padding-block:clamp(56px,7vw,88px) clamp(40px,5vw,56px)}
-#opiniones .op-cta>.wrap{border-bottom:1px solid rgb(237 232 216/.15);padding-bottom:clamp(40px,5vw,56px)}
+/* Pie y tobillo: CTA + opiniones (un solo bloque) */
+#opiniones.op{padding-block:clamp(56px,7vw,88px);background:#083B3F}
+#opiniones .op-box{position:relative;overflow:hidden;border-radius:28px;background:linear-gradient(160deg,#1C4B4F 0%,#0D4145 100%);border:1px solid rgb(237 232 216/.12);padding:clamp(28px,4vw,56px)}
+#opiniones .op-box::before{content:"";position:absolute;width:560px;height:560px;right:-200px;top:-220px;border-radius:50%;background:radial-gradient(closest-side,rgba(200,167,127,.16),transparent);pointer-events:none}
+#opiniones .op-box>*{position:relative}
+#opiniones .op-cta{background:transparent;padding:0;overflow:visible}
+#opiniones .op-cta>.wrap{padding:0;max-width:none}
 #opiniones .op-cta p:first-child{font-size:clamp(28px,3.6vw,46px);max-width:20ch}
 #opiniones .op-cta .btn-wa{font-size:18px;padding:18px 30px}
-#opiniones .ek{color:#C8A77F;font-weight:600;font-size:15px;margin:0}
-#opiniones .cor-h h2{color:#EDE8D8}
-.op-score{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:18px 0 0;color:rgb(237 232 216/.82)}
-.op-score b{font-size:40px;line-height:1;color:#EDE8D8}
-.op-score .stars{color:#C8A77F;font-size:18px}
-.op-score small{flex-basis:100%;font-size:14px}
+#opiniones .cor-op{margin-top:clamp(28px,3.5vw,40px);grid-template-columns:minmax(0,1fr)}
+#opiniones .cor-op .cor-v{grid-column:auto;grid-row:auto}
+#opiniones .cor-op .cor-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+#opiniones h2.op-t{margin:0!important;font-size:17px!important;line-height:1.3;font-weight:600;letter-spacing:0;color:rgb(237 232 216/.85)}
+@media (max-width:640px){#opiniones .op-box{padding:28px 20px}}
+.op-score{display:flex;align-items:center;gap:10px;margin:0}
+.op-score b{font-size:30px;line-height:1;color:#EDE8D8}
+.op-score .stars{color:#C8A77F;font-size:18px;letter-spacing:2px}
+#opiniones .cor-op .cor-c{flex-basis:82%}
+@media (min-width:640px){#opiniones .cor-op .cor-c{flex-basis:calc(50% - 8px)}}
+@media (min-width:960px){#opiniones .cor-op .cor-c{flex-basis:calc(33.333% - 11px)}}
 .cor-track .rev-c{background:#F2EFE4;border-color:transparent;gap:14px;justify-content:flex-start}
 .rev-c .stars{color:#C8A77F;font-size:18px;letter-spacing:2px}
 .rev-c blockquote{margin:0;font-size:18px;line-height:1.45;font-weight:500;color:#083B3F;flex:1}
 .rev-c .who{display:flex;align-items:center;gap:12px;margin:0;font-weight:700;color:#1C4B4F;font-size:15px}
 .rev-c .av{width:40px;height:40px;flex:none;border-radius:50%;background:#083B3F;color:#EDE8D8;display:grid;place-items:center}
 .rev-c small{display:block;font-weight:500;color:#5b6b6c;font-size:13px}
-#opiniones .op-g{margin-top:28px;align-items:center}
+#opiniones .op-g{margin-top:20px;align-items:center}
 #opiniones .gsrc{color:rgb(237 232 216/.7)}
 /* Pie y tobillo */
 .cor-track .otra-c{padding:0}
@@ -1025,6 +1033,7 @@ body{font-family:var(--f-body)}
 
   <section class="dark op" id="opiniones">
     <!-- Opiniones: hasta 10, reales de Google. Primero las que hablan de pie o tobillo; después, las de dolor o lesiones (musculoesquelética). -->
+    <div class="wrap"><div class="op-box">
     <div class="banner op-cta">
     <div class="wrap">
       <p>Entiende qué le pasa a tu pie en tu primera sesión.<span class="l2">Está a un clic.</span></p>
@@ -1035,16 +1044,15 @@ body{font-family:var(--f-body)}
       <p class="plan"><span><b>1.</b><!--res:UmVzZXJ2YXMgb25saW5lIG8gcG9yIFdoYXRzQXBw-->Pides cita por WhatsApp o por teléfono<!--/res--></span><span><b>2.</b>Te valoramos y te explicamos qué te ocurre</span><span><b>3.</b>Sales con tu plan</span></p>
     </div>
   </div>
-    <div class="wrap">
       <div class="cor cor-op">
-        <div class="cor-h"><p class="ek">Opiniones en Google</p><h2 class="h-display h2">Lo que cuentan nuestros pacientes</h2><p class="op-score"><b>4,9</b><span class="stars" aria-hidden="true">★★★★★</span><small>Valoración media en Google</small></p></div>
+        <div class="cor-h"><p class="op-score"><b>4,9</b><span class="stars" aria-hidden="true">★★★★★</span></p><h2 class="op-t">Lo que cuentan nuestros pacientes en Google</h2></div>
         <div class="cor-v" data-cor>
           <ul class="cor-track" tabindex="0" aria-label="Opiniones de pacientes en Google"><li class="cor-c rev-c"><span class="stars" role="img" aria-label="5 de 5 estrellas">★★★★★</span><blockquote>«Todo perfecto, enseguida se hizo cargo de que lesión tenía y en dos sesiones me lo ha solucionado, recomendable 100x100.»</blockquote><p class="who"><span class="av" aria-hidden="true">R</span><span>Ricardo FM<small>Reseña de Google</small></span></p></li><li class="cor-c rev-c"><span class="stars" role="img" aria-label="5 de 5 estrellas">★★★★★</span><blockquote>«El mejor fisioterapeuta al que he ido nunca. Gran atención y muy buena mano.»</blockquote><p class="who"><span class="av" aria-hidden="true">D</span><span>Dani<small>Reseña de Google</small></span></p></li><li class="cor-c rev-c"><span class="stars" role="img" aria-label="5 de 5 estrellas">★★★★★</span><blockquote>«Me lo recomendaron varias familias y no me queda más que recomendarlo yo ahora. Gran servicio y un trato muy cercano.»</blockquote><p class="who"><span class="av" aria-hidden="true">I</span><span>Iván F.<small>Reseña de Google</small></span></p></li><li class="cor-c rev-c"><span class="stars" role="img" aria-label="5 de 5 estrellas">★★★★★</span><blockquote>«Muy amable y profesional.»</blockquote><p class="who"><span class="av" aria-hidden="true">M</span><span>Morian C.<small>Reseña de Google</small></span></p></li></ul>
           <div class="cor-bar" hidden><span aria-hidden="true"><i></i></span><em aria-hidden="true">1 / 4</em><button type="button" data-d="-1" aria-label="Anterior">←</button><button type="button" data-d="1" aria-label="Siguiente">→</button></div>
         </div>
       </div>
       <div class="btns op-g"><a class="btn btn-sec" href="https://www.google.com/maps?cid=3033593636546229149" target="_blank" rel="noopener">Ver todas las opiniones en Google</a><span class="gsrc">Opiniones <u>reales</u> publicadas por pacientes <u>reales</u> en Google, sin editar.</span></div>
-    </div>
+        </div></div>
   </section>
 
   <section id="fisio">
