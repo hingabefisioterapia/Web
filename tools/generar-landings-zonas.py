@@ -119,7 +119,10 @@ def build(z, tpl):
     s = sub_once(s, r'<h1>Fisioterapia de pie y tobillo en San Agustín del Guadalix</h1>', f'<h1>{z["h1"]}</h1>')
     s = sub_once(s, r'<p class="title h-display"><span class="l">.*?</p>',
                  f'<p class="title h-display"><span class="l">{z["l1"]}</span><span class="l">{z["l2"]}</span></p>')
-    s = sub_once(s, r'>Fisioterapeutas con formación avanzada en pie y tobillo\.</p>', f'>{z["hsub"]}</p>')
+    if z['hsub']:
+        s = sub_once(s, r'>Fisioterapeutas con formación avanzada en pie y tobillo\.</p>', f'>{z["hsub"]}</p>')
+    else:
+        s = sub_once(s, r'\n\s*<p class="h-sub"[^>]*>Fisioterapeutas con formación avanzada en pie y tobillo\.</p>', '')
     s = re.sub(r'(<p class="lead muted">)Fascitis plantar, esguinces.*?(</p>)', lambda m: m.group(1) + z['lead'] + m.group(2), s, count=1, flags=re.S)
     s = s.replace('<p class="support">Tu pie, con un plan.</p>', f'<p class="support">{z["tu"][0].upper() + z["tu"][1:]}, con un plan.</p>')
     # WhatsApp genéricos de la zona

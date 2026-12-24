@@ -6,7 +6,7 @@ Voz de marca: «nosotros», de tú. Prohibido: curar, experto, especialista, el 
 """
 
 FORMACION = 'Fisioterapeutas con formación avanzada en {}.'
-SIN_FORM = 'Sesiones de 45 minutos, uno a uno, con el mismo fisio de principio a fin.'
+SIN_FORM = ''  # Marcos (24-dic): sin formación avanzada, la portada no lleva subtítulo
 
 Z = []
 
