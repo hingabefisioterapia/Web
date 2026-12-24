@@ -334,3 +334,43 @@ if(go&&!location.hash){var up=function(){window.scrollTo(0,0);if(document.scroll
   });
   function track(n,p){ if (window.hgEvent) window.hgEvent({'compartir':'share','buscador-resultado':'search','buscador-sin-resultado':'search_sin_resultado'}[n] || n.replace(/-/g,'_'), p); }
 })();
+
+/* Menú móvil: los apartados con subapartados salen cerrados.
+   1.er toque abre la lista; 2.º toque en el título lleva a su sección; un subapartado lleva directo a su página. */
+(function(){
+  var mn = document.getElementById('mnav'); if (!mn) return;
+  var st = document.createElement('style');
+  st.textContent = '.mnav li.m-grupo>a{display:flex;align-items:center;justify-content:space-between;gap:10px}' +
+    '.mnav li.m-grupo>a::after{content:"";width:9px;height:9px;flex:none;margin-right:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}' +
+    '.mnav li.m-grupo.abierto>a::after{transform:rotate(-135deg) translate(-2px,-2px)}' +
+    '.mnav li.m-sub.m-oculto{display:none}';
+  document.head.appendChild(st);
+  var grupos = [];
+  Array.prototype.forEach.call(mn.querySelectorAll('li'), function(li){
+    if (li.classList.contains('m-sub')) return;
+    var subs = [], n = li.nextElementSibling;
+    while (n && n.classList.contains('m-sub')) { subs.push(n); n = n.nextElementSibling; }
+    var a = li.querySelector(':scope>a');
+    if (!subs.length || !a) return;
+    var g = {li: li, a: a, subs: subs};
+    grupos.push(g);
+    li.classList.add('m-grupo');
+    a.setAttribute('aria-expanded', 'false');
+    subs.forEach(function(s){ s.classList.add('m-oculto'); });
+  });
+  function poner(g, abrir){
+    g.li.classList.toggle('abierto', abrir);
+    g.a.setAttribute('aria-expanded', String(abrir));
+    g.subs.forEach(function(s){ s.classList.toggle('m-oculto', !abrir); });
+  }
+  mn.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('li.m-grupo>a'); if (!a) return;
+    var g = grupos.filter(function(x){ return x.a === a; })[0];
+    if (!g || g.li.classList.contains('abierto')) return;   /* abierto: navega a su sección */
+    e.preventDefault(); e.stopPropagation();
+    grupos.forEach(function(x){ if (x !== g) poner(x, false); });
+    poner(g, true);
+  }, true);
+  var mb = document.getElementById('menu-btn');
+  if (mb) mb.addEventListener('click', function(){ grupos.forEach(function(x){ poner(x, false); }); });
+})();
