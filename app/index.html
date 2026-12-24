@@ -353,7 +353,7 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
 
 <footer>
   <a class="enlace" href="https://www.instagram.com/hingabefisio/" target="_blank" rel="noopener">Instagram</a>
-  <a class="enlace" href="https://www.hingabefisioterapia.com/" target="_blank" rel="noopener">Web</a>
+  <a class="enlace" href="https://www.hingabefisioterapia.com/?utm_source=app&amp;utm_medium=boton" target="_blank" rel="noopener">Web</a>
   <a class="enlace" href="/aviso-legal.html" target="_blank" rel="noopener">Aviso legal</a>
   <a class="enlace" href="/privacidad.html" target="_blank" rel="noopener">Privacidad</a>
   <p class="registro">Nº Registro Sanitario CS14561</p>
@@ -389,6 +389,17 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
       window.addEventListener('appinstalled', function(){ $('instalar').hidden = true; });
     }
   }
+
+  // Medición: todo WhatsApp a la clínica acaba en «(Vengo de la app)» (ver /medicion-fuentes.md)
+  var ORIGEN = ' (Vengo de la app)';
+  function marcarOrigen(a){
+    var u = new URL(a.href), t = u.searchParams.get('text') || '';
+    if (t.indexOf(ORIGEN.trim()) !== -1) return;
+    // Mensaje abierto (acaba en espacio, para que el paciente siga escribiendo): la etiqueta va delante
+    u.searchParams.set('text', /\s$/.test(t) ? ORIGEN.trim() + ' ' + t : t + ORIGEN);
+    a.href = u.toString();
+  }
+  [].forEach.call(document.querySelectorAll('a[href^="https://wa.me/34669992941"]'), marcarOrigen);
 
   // Contador de sesiones (solo en este móvil)
   var MSG = ['Apunta aquí cada sesión de fisioterapia. A las 10, te regalamos una de presoterapia.',
@@ -443,6 +454,7 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
     $('of-antes').textContent = OFERTA.antes; $('of-sello').textContent = OFERTA.sello; $('of-titulo').textContent = OFERTA.titulo; $('of-det').textContent = OFERTA.detalle;
     ['lema','pildora','condiciones','nota'].forEach(function(k){ if (OFERTA[k]) { $('of-'+k).textContent = OFERTA[k]; $('of-'+k).hidden = false; } });
     $('of-wa').href = 'https://wa.me/34669992941?text=' + encodeURIComponent(OFERTA.whatsapp);
+    marcarOrigen($('of-wa'));
     $('of-tira-t').textContent = OFERTA.tira; $('of-tira-d').textContent = OFERTA.detalle;
     $('oferta-tira').hidden = false;
     var abrirOferta = function(){ var d = $('dlg-oferta'); if (d.showModal) d.showModal(); else d.setAttribute('open',''); };
