@@ -38,8 +38,53 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     if(s.tagName === 'HEADER' || s.classList.contains('nav')) return 'menu';
     return 'whatsapp-flotante';
   }
+  /* FUENTE: de dónde viene la persona (Instagram, Facebook, WhatsApp, ficha de Google, flyer…).
+     Se lee de los UTM del enlace (utm_source / utm_medium / utm_content), del parámetro f
+     (que la propia web pasa de página en página) o, si no hay nada, de la página de procedencia.
+     Sin cookies ni almacenamiento: va en la dirección. Se añade a todos los eventos (parámetro fuente)
+     y al final del mensaje de WhatsApp («Vengo de Instagram · C12») para saberlo también en el chat.
+     Códigos y normas: ver comentario de NOMBRES y la memoria del proyecto (medicion-fuentes). */
+  var NOMBRES = {instagram:'Instagram', facebook:'Facebook', wa:'WhatsApp', whatsapp:'WhatsApp', gbp:'Google Maps', google:'Google', flyer:'el flyer', tarjeta:'una tarjeta', cartel:'un cartel', app:'la app', tiktok:'TikTok', email:'el correo'};
+  var FUENTE = (function(){
+    var q = {}; try{ location.search.slice(1).split('&').forEach(function(kv){ var i = kv.indexOf('='); if(i > 0) q[decodeURIComponent(kv.slice(0,i))] = decodeURIComponent(kv.slice(i+1).replace(/\+/g,' ')); }); }catch(e){}
+    var f = (q.f || '').toLowerCase().replace(/[^a-z0-9.\-]/g,'').slice(0,40);
+    if(!f && q.utm_source){ f = [q.utm_source, q.utm_medium, q.utm_content].filter(Boolean).join('.').toLowerCase().replace(/[^a-z0-9.\-]/g,'').slice(0,40); }
+    if(!f){
+      var r = ''; try{ r = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./,'') : ''; }catch(e){}
+      if(/(^|\.)instagram\.com$/.test(r)) f = 'instagram';
+      else if(/(^|\.)(facebook\.com|fb\.com|fb\.me)$/.test(r)) f = 'facebook';
+      else if(/(^|\.)(whatsapp\.com|wa\.me)$/.test(r)) f = 'wa';
+      else if(/^google\./.test(r) || /\.google\./.test(r)) f = 'google';
+      else if(r && !/hingabefisioterapia\./.test(r)) f = 'otra-web';
+    }
+    return f;
+  })();
+  window.HG_FUENTE = FUENTE;
+  if(FUENTE){
+    var parts = FUENTE.split('.'), nom = NOMBRES[parts[0]];
+    var etiqueta = nom ? 'Vengo de ' + nom + (parts[2] ? ' · ' + parts[2].toUpperCase() : '') : '';
+    // se aplica al pulsar, así también vale para los enlaces que crea el buscador
+    var marcar = function(a){
+      var h = a.getAttribute('href') || '';
+      if(/wa\.me\//.test(h)){
+        if(!etiqueta) return;
+        var m = h.match(/[?&]text=([^&]*)/), t = m ? decodeURIComponent(m[1]) : '';
+        if(t.indexOf(etiqueta) > -1) return;
+        t = (t ? t + '\n\n' : '') + '(' + etiqueta + ')';
+        var base = h.replace(/([?&])text=[^&]*&?/, '$1').replace(/[?&]$/, '');
+        a.setAttribute('href', base + (base.indexOf('?') > -1 ? '&' : '?') + 'text=' + encodeURIComponent(t));
+      } else if(h && !/^(https?:|mailto:|tel:|#|javascript:)/i.test(h) && !/[?&]f=/.test(h) && !/\.(pdf|jpe?g|png|svg)$/i.test(h.split('#')[0])){
+        var hash = '', i = h.indexOf('#'); if(i > -1){ hash = h.slice(i); h = h.slice(0,i); }
+        a.setAttribute('href', h + (h.indexOf('?') > -1 ? '&' : '?') + 'f=' + FUENTE + hash);
+      }
+    };
+    ['click','auxclick','contextmenu'].forEach(function(ev){
+      document.addEventListener(ev, function(e){ var a = e.target.closest && e.target.closest('a[href]'); if(a) marcar(a); }, true);
+    });
+  }
+
   window.hgEvent = function(name, params, el){
-    var p = {landing: LAND}; if(el) p.zona = zone(el);
+    var p = {landing: LAND}; if(el) p.zona = zone(el); if(FUENTE) p.fuente = FUENTE;
     for(var k in (params||{})) p[k] = params[k];
     // Umami (sin cookies): cuenta a todas las visitas, acepten o no el aviso
     try{ if(window.umami){ var u = {}; for(var j in p) if(j !== 'transport_type') u[j] = p[j]; window.umami.track(name, u); } }catch(e){}
