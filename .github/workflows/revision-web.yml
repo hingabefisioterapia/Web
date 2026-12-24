@@ -1,0 +1,35 @@
+# Revisión automática de la web en cada publicación (push a main).
+# 1) Arregla solo lo automático (sitemap y buscador) y lo sube.
+# 2) Revisa obligaciones legales y cosas prácticas (tools/revisar-web.py).
+#    Si hay ERRORES, la ejecución sale en rojo y GitHub avisa por correo.
+name: Revisión web
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: revision-web
+  cancel-in-progress: false
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install beautifulsoup4
+      - name: Arreglos automáticos (sitemap y buscador)
+        run: python tools/arreglar-web.py
+      - name: Subir arreglos si los hay
+        run: |
+          if ! git diff --quiet; then
+            git config user.name "Hingabe Fisioterapia (revisión automática)"
+            git config user.email "hingabefisio@gmail.com"
+            git commit -am "Revisión automática: sitemap y buscador al día"
+            git pull --rebase origin main && git push origin HEAD:main
+          fi
+      - name: Revisión legal y práctica
+        run: python tools/revisar-web.py
