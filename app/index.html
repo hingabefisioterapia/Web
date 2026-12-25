@@ -185,6 +185,14 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
 .avisos .ok{color:var(--crema);font-weight:600}
 #avisos .av-legal{font-size:.8125rem;color:var(--texto-suave);margin-top:8px}
 #avisos .av-legal a{color:var(--crema)}
+#dlg-3meses{background:var(--crema);color:var(--tinta);border:0;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+#dlg-3meses::backdrop{background:rgba(8,59,63,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#dlg-3meses .nota{position:relative;padding-top:44px}
+#dlg-3meses h2,#dlg-3meses p,#dlg-3meses .cerrar{color:var(--tinta)}
+#dlg-3meses .x{position:absolute;top:4px;right:4px;width:48px;height:48px;border:0;background:none;color:var(--tinta);font-size:1.75rem;line-height:1;cursor:pointer;border-radius:50%}
+#dlg-3meses .x:focus-visible{outline:3px solid var(--tinta)}
+#dlg-3meses .boton{background:transparent;border-color:var(--tinta);color:var(--tinta)}
+#dlg-3meses .boton.primero{background:var(--tinta);border-color:var(--tinta);color:var(--crema)}
 #dlg-bienvenida .dlg{gap:14px}
 #dlg-bienvenida img{width:min(100%,240px);height:auto;margin:4px auto 2px}
 #dlg-bienvenida ul{list-style:none;display:flex;flex-direction:column;gap:8px}
@@ -317,8 +325,9 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
   </dialog>
 
   <dialog id="dlg-3meses" aria-labelledby="t-3meses">
-    <form method="dialog" class="dlg" novalidate>
-      <h2 id="t-3meses">¡Hola! Hace 3 meses que no te vemos</h2>
+    <form method="dialog" class="dlg nota" novalidate>
+      <button type="submit" class="x" value="cerrar" aria-label="Cerrar" formnovalidate>×</button>
+      <h2 id="t-3meses" tabindex="-1" autofocus>¡Hola! Hace 3 meses que no te vemos</h2>
       <p>Esperamos que sea porque estás genial y no nos necesitas. Si es así, nos alegramos un montón. Y si algo ha vuelto a dar guerra, ya sabes dónde estamos. Cuídate.</p>
       <div class="dlg-botones">
         <a class="boton primero" href="https://app.fisioos.io/book/hingabe-fisioterapia" target="_blank" rel="noopener">Pedir cita online</a>
