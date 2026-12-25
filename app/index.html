@@ -185,7 +185,16 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
 .avisos .ok{color:var(--crema);font-weight:600}
 #avisos .av-legal{font-size:.8125rem;color:var(--texto-suave);margin-top:8px}
 #avisos .av-legal a{color:var(--crema)}
-#dlg-3meses{background:var(--crema);color:var(--tinta);border:0;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+#dlg-3meses,#dlg-resena{background:var(--crema);color:var(--tinta);border:0;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+#dlg-resena::backdrop{background:rgba(8,59,63,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#dlg-resena .nota{position:relative;padding-top:44px}
+#dlg-resena h2,#dlg-resena p,#dlg-resena .cerrar{color:var(--tinta)}
+#dlg-resena h2{font-size:1.5rem}
+#dlg-resena .sub{font-weight:600;margin-top:-6px}
+#dlg-resena h2:focus{outline:none}
+#dlg-resena .x{position:absolute;top:4px;right:4px;width:48px;height:48px;border:0;background:none;color:var(--tinta);font-size:1.75rem;line-height:1;cursor:pointer;border-radius:50%}
+#dlg-resena .boton.primero{background:var(--tinta);border-color:var(--tinta);color:var(--crema)}
+#dlg-resena .grande{min-height:60px;font-size:1.0625rem}
 #dlg-3meses::backdrop{background:rgba(8,59,63,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 #dlg-3meses .nota{position:relative;padding-top:44px}
 #dlg-3meses h2,#dlg-3meses p,#dlg-3meses .cerrar{color:var(--tinta)}
@@ -339,6 +348,19 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
     </form>
   </dialog>
 
+  <dialog id="dlg-resena" aria-labelledby="t-resena">
+    <form method="dialog" class="dlg nota" novalidate>
+      <button type="submit" class="x" value="cerrar" aria-label="Cerrar" formnovalidate>×</button>
+      <h2 id="t-resena" tabindex="-1" autofocus>¡Quinta sesión!</h2>
+      <p class="sub">Gracias por confiar en nosotros.</p>
+      <p>Ya llevamos 5 sesiones trabajando juntos, de la mano. Hoy te queremos pedir un favor: ¿nos dejas una reseña en Google? Nos ayuda muchísimo, y a otras personas les sirve para decidirse a dar el paso.</p>
+      <div class="dlg-botones">
+        <a class="boton primero grande" id="rs-google" href="https://g.page/r/CZ0zOftWfRkqEBM/review" target="_blank" rel="noopener">Dejar mi reseña en Google</a>
+      </div>
+      <button type="submit" class="cerrar" id="rs-no" value="no" formnovalidate>Ahora no</button>
+    </form>
+  </dialog>
+
   <dialog id="dlg-anteriores" aria-labelledby="t-ant">
     <form method="dialog" class="dlg" novalidate>
       <h2 id="t-ant">Apuntar sesiones anteriores</h2>
@@ -470,6 +492,12 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
   // Fecha de la última sesión apuntada (AAAA-MM-DD). Si hay avisos, se guarda en OneSignal para el aviso de los 3 meses.
   var ACT = 'hingabe-ultima-sesion';
   function isoHoy(){ var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0,10); }
+  // Reseña en Google: una sola vez, al llegar a la 5.ª sesión
+  function pedirResena(antes, ahora){
+    if (antes >= 5 || ahora < 5) return;
+    try { if (localStorage.getItem('hingabe-resena-pedida')) return; localStorage.setItem('hingabe-resena-pedida', isoHoy()); } catch(e){ return; }
+    var d = $('dlg-resena'); setTimeout(function(){ if (d.showModal) d.showModal(); else d.setAttribute('open',''); }, 700);
+  }
   function marcarActividad(){ try { localStorage.setItem(ACT, isoHoy()); } catch(e){} enviarActividad(); }
   function enviarActividad(){
     var f = null; try { f = localStorage.getItem(ACT); } catch(e){}
@@ -493,7 +521,7 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
     var hecha = s.ultimo === hoyStr();
     $('c-sumar').hidden = hecha; $('c-hoy').hidden = !hecha;
   }
-  $('c-sumar').addEventListener('click', function(){ var s = leer(); if (s.ultimo === hoyStr() || s.n >= 10) return; guardar({ n: s.n + 1, ultimo: hoyStr() }); pintar(); marcarActividad(); });
+  $('c-sumar').addEventListener('click', function(){ var s = leer(); if (s.ultimo === hoyStr() || s.n >= 10) return; guardar({ n: s.n + 1, ultimo: hoyStr() }); pintar(); marcarActividad(); pedirResena(s.n, s.n + 1); });
   $('c-deshacer').addEventListener('click', function(){ var s = leer(); if (s.ultimo !== hoyStr()) return; guardar({ n: Math.max(0, s.n - 1), ultimo: '' }); pintar(); });
   $('c-canjear').addEventListener('click', function(){ if (confirm('¿Seguro que ya la has canjeado? El contador volverá a 0.')) { guardar({ n: 0, ultimo: hoyStr() }); pintar(); } });
   function opciones(){
@@ -503,7 +531,7 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
   document.querySelector('[data-abrir="dlg-anteriores"]').addEventListener('click', opciones);
   $('a-ok').addEventListener('click', function(){
     var s = leer(), k = parseInt($('a-num').value, 10) || 0;
-    guardar({ n: Math.min(10, s.n + k), ultimo: s.ultimo }); pintar(); $('dlg-anteriores').close(); if (k) marcarActividad();
+    guardar({ n: Math.min(10, s.n + k), ultimo: s.ultimo }); pintar(); $('dlg-anteriores').close(); if (k) { marcarActividad(); pedirResena(s.n, s.n + k); }
   });
   pintar();
 
@@ -623,6 +651,8 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
     else if (h.indexOf('tel:') === 0) medir('llamada', z);
     else if (h.indexOf('google.com/maps/dir') !== -1) medir('como_llegar', z);
     else if (a.id === 'c-sumar') medir('sesion_apuntada', 'contador');
+    else if (a.id === 'rs-google') medir('resena_google', 'resena');
+    else if (a.id === 'rs-no') medir('resena_ahora_no', 'resena');
     else if (a.id === 'm3-genial') medir('me_encuentro_genial', 'aviso3meses');
     else if (a.id === 'btn-compartir') medir('recomendar', 'comparte');
     else if (a.id === 'av-activar' || a.id === 'bv-aceptar') medir('avisos_pedidos', z);
