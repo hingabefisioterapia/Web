@@ -350,7 +350,7 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
         <li>Apuntas tus sesiones para tu presoterapia de regalo.</li>
         <li>Te avisamos de tus citas y de las ofertas, si lo aceptas.</li>
       </ul>
-      <p class="legal">Tus sesiones se guardan solo en tu móvil. Los avisos son voluntarios y puedes quitarlos cuando quieras desde los ajustes del móvil. Si aceptas, también contamos de forma anónima cómo se usa la app (Google Analytics), para mejorarla. Más información en la <a href="/privacidad.html#avisos-app" target="_blank" rel="noopener">política de privacidad</a>.</p>
+      <p class="legal">Tus sesiones se guardan solo en tu móvil. Los avisos son voluntarios y puedes quitarlos cuando quieras desde los ajustes del móvil. Si aceptas, también contamos de forma anónima cómo se usa la app (Google Analytics), para mejorarla. Más información en la <a href="/privacidad.html?utm_source=app&amp;utm_medium=boton#avisos-app" target="_blank" rel="noopener">política de privacidad</a>.</p>
       <div class="dlg-botones"><button type="button" class="boton primero" id="bv-aceptar" autofocus>Aceptar y entrar</button><button type="button" class="boton" id="bv-minimo">Entrar solo con lo necesario</button></div>
     </form>
   </dialog>
@@ -388,8 +388,8 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
 <footer>
   <a class="enlace" href="https://www.instagram.com/hingabefisio/" target="_blank" rel="noopener">Instagram</a>
   <a class="enlace" href="https://www.hingabefisioterapia.com/?utm_source=app&amp;utm_medium=boton" target="_blank" rel="noopener">Web</a>
-  <a class="enlace" href="/aviso-legal.html" target="_blank" rel="noopener">Aviso legal</a>
-  <a class="enlace" href="/privacidad.html" target="_blank" rel="noopener">Privacidad</a>
+  <a class="enlace" href="/aviso-legal.html?utm_source=app&amp;utm_medium=boton" target="_blank" rel="noopener">Aviso legal</a>
+  <a class="enlace" href="/privacidad.html?utm_source=app&amp;utm_medium=boton" target="_blank" rel="noopener">Privacidad</a>
   <p class="registro">Nº Registro Sanitario CS14561</p>
 </footer>
 
@@ -588,7 +588,7 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
   }, true);
 
   // Avisos (notificaciones con OneSignal). Para desactivarlos, deja ONESIGNAL_APP_ID vacío.
-  var ONESIGNAL_APP_ID = '';
+  var ONESIGNAL_APP_ID = '017aba8a-01d3-4d12-8c52-78f33e2e1392';
   var pushPosible = ('Notification' in window) && ('serviceWorker' in navigator) && ('PushManager' in window);
   var OS = null;
   function pintarAvisos(){
@@ -613,7 +613,12 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
     var sdk = document.createElement('script'); sdk.src = 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js'; sdk.defer = true; document.head.appendChild(sdk);
     window.OneSignalDeferred = window.OneSignalDeferred || [];
     window.OneSignalDeferred.push(function(OneSignal){
-      return OneSignal.init({ appId: ONESIGNAL_APP_ID, serviceWorkerPath: 'app/sw.js', serviceWorkerParam: { scope: '/app/' } })
+      return OneSignal.init({
+        appId: ONESIGNAL_APP_ID,
+        safari_web_id: 'web.onesignal.auto.1ad4c923-47e5-493e-8349-b8f3b81ccfd9',
+        serviceWorkerPath: 'app/sw.js', serviceWorkerParam: { scope: '/app/' },
+        welcomeNotification: { title: 'Hingabe Fisioterapia', message: 'Avisos activados. Te escribiremos solo cuando merezca la pena. Cuídate.', url: 'https://www.hingabefisioterapia.com/app/?utm_source=app&utm_medium=aviso&utm_content=bienvenida' }
+      })
         .then(function(){ OS = OneSignal; OS.Notifications.addEventListener('permissionChange', pintarAvisos); pintarAvisos(); });
     });
   } else if ('serviceWorker' in navigator) {
