@@ -180,6 +180,16 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
 .dlg-oferta .cita{min-height:60px;background:var(--tinta);border-color:var(--tinta);color:var(--crema)}
 .dlg-oferta #of-wa{background:transparent;border-color:var(--tinta);color:var(--tinta)}
 .dlg-oferta #of-wa svg *{stroke:var(--tinta)}
+.avisos{display:flex;flex-direction:column;gap:10px;padding:16px 18px;background:rgba(237,232,216,.07);border:1px solid rgba(237,232,216,.15);border-radius:20px}
+.avisos p{color:var(--texto-suave)}
+.avisos .ok{color:var(--crema);font-weight:600}
+#dlg-bienvenida .dlg{gap:14px}
+#dlg-bienvenida img{width:min(100%,240px);height:auto;margin:4px auto 2px}
+#dlg-bienvenida ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+#dlg-bienvenida li{display:grid;grid-template-columns:22px 1fr;gap:10px;color:var(--texto-suave)}
+#dlg-bienvenida li::before{content:"✓";color:var(--arena);font-weight:700}
+#dlg-bienvenida .legal{font-size:.875rem;color:var(--texto-suave)}
+#dlg-bienvenida .legal a{color:var(--crema)}
 @media (prefers-reduced-motion:reduce){.boton:active{transform:none}.puntos i.on,.contador.premio .regalo,#dlg-oferta[open]{animation:none}.confeti{display:none}}
 </style>
 </head>
@@ -322,6 +332,29 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
     </form>
   </dialog>
 
+  <section class="grupo" id="avisos" hidden aria-labelledby="t-avisos">
+    <h2 id="t-avisos">Avisos de la clínica</h2>
+    <div class="avisos">
+      <p id="av-texto">Te avisamos de tus citas, de huecos libres y de las ofertas. Pocos avisos, solo cuando merezca la pena.</p>
+      <button type="button" class="boton" id="av-activar" hidden>Activar avisos</button>
+    </div>
+  </section>
+
+  <dialog id="dlg-bienvenida" aria-labelledby="t-bienv">
+    <form method="dialog" class="dlg" novalidate>
+      <img src="/app/logo-horizontal.svg" alt="Hingabe Fisioterapia" width="240" height="70">
+      <h2 id="t-bienv">Te damos la bienvenida</h2>
+      <p>Esta es la app de Hingabe Fisioterapia. Desde aquí:</p>
+      <ul>
+        <li>Pides cita y nos escribes por WhatsApp en un toque.</li>
+        <li>Apuntas tus sesiones para tu presoterapia de regalo.</li>
+        <li>Te avisamos de tus citas y de las ofertas, si lo aceptas.</li>
+      </ul>
+      <p class="legal">Tus sesiones se guardan solo en tu móvil. Los avisos son voluntarios y puedes quitarlos cuando quieras desde los ajustes del móvil. Si aceptas, también contamos de forma anónima cómo se usa la app (Google Analytics), para mejorarla. Más información en la <a href="/privacidad.html#avisos-app" target="_blank" rel="noopener">política de privacidad</a>.</p>
+      <div class="dlg-botones"><button type="button" class="boton primero" id="bv-aceptar" autofocus>Aceptar y entrar</button><button type="button" class="boton" id="bv-minimo">Entrar solo con lo necesario</button></div>
+    </form>
+  </dialog>
+
   <section class="instalar" id="instalar" hidden aria-labelledby="t-instalar">
     <h2 id="t-instalar">Ten Hingabe Fisioterapia en tu móvil</h2>
 
@@ -437,6 +470,8 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
   });
   pintar();
 
+  var ofertaPendiente = false, abrirOferta = function(){};
+  function abrirOfertaPendiente(){ if (ofertaPendiente) { ofertaPendiente = false; abrirOferta(); } }
   // Aviso de portada (oferta o novedad). Mismo formato para cualquier aviso: cambia los textos. Para quitarlo, pon activa: false
   var OFERTA = {
     activa: true,
@@ -458,10 +493,11 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
     marcarOrigen($('of-wa'));
     $('of-tira-t').textContent = OFERTA.tira; $('of-tira-d').textContent = OFERTA.detalle;
     $('oferta-tira').hidden = false;
-    var abrirOferta = function(){ var d = $('dlg-oferta'); if (d.showModal) d.showModal(); else d.setAttribute('open',''); };
+    abrirOferta = function(){ var d = $('dlg-oferta'); if (d.showModal) d.showModal(); else d.setAttribute('open',''); };
     $('oferta-tira').addEventListener('click', abrirOferta);
     var visto = false; try { visto = sessionStorage.getItem('hingabe-oferta') === OFERTA.titulo; } catch(e){}
-    if (!visto) { abrirOferta(); try { sessionStorage.setItem('hingabe-oferta', OFERTA.titulo); } catch(e){} }
+    var bienvPend = false; try { bienvPend = localStorage.getItem('hingabe-bienvenida-v1') !== '1'; } catch(e){}
+    if (!visto) { if (bienvPend) { ofertaPendiente = true; } else { abrirOferta(); } try { sessionStorage.setItem('hingabe-oferta', OFERTA.titulo); } catch(e){} }
   }
 
   // Diálogos
@@ -522,9 +558,90 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
     document.body.appendChild(a); a.click(); a.remove();
   });
 
-  // Service worker: solo controla /app/
-  if ('serviceWorker' in navigator) {
+  // Medición (mismo estándar que la web: hg-ga.js). Umami cuenta a todos sin cookies; GA solo con permiso.
+  var GA_ID = 'G-8MNS6BZWEE';
+  var FUENTE = (function(){ var q = new URLSearchParams(location.search); return [q.get('utm_source'), q.get('utm_medium'), q.get('utm_content')].filter(Boolean).join('.').toLowerCase().replace(/[^a-z0-9.\-]/g,'').slice(0,40) || (standalone ? 'app.icono' : 'directo'); })();
+  function cargarGA(){
+    var c = null; try { c = JSON.parse(localStorage.getItem('hg-consent') || 'null'); } catch(e){}
+    if (!c || !c.stats || window.__hgGA) return;
+    window.__hgGA = 1;
+    var g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID; document.head.appendChild(g);
+    window.dataLayer = window.dataLayer || []; window.gtag = function(){ dataLayer.push(arguments); };
+    gtag('js', new Date()); gtag('config', GA_ID, { anonymize_ip: true, fuente: FUENTE });
+  }
+  cargarGA();
+  function medir(evento, zona){
+    var d = { landing: 'app', zona: zona || 'otro', fuente: FUENTE };
+    try { if (window.umami) umami.track(evento, d); } catch(e){}
+    if (window.gtag) gtag('event', evento, Object.assign({ transport_type: 'beacon' }, d));
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('a,button'); if (!a) return;
+    var h = a.getAttribute('href') || '', z = a.closest('section[id],dialog[id],header,footer'); z = z ? (z.id || z.tagName.toLowerCase()) : 'portada';
+    if (h.indexOf('fisioos') !== -1) medir('reserva_online', z);
+    else if (h.indexOf('wa.me/34669992941') !== -1) medir(a.closest('#c-premio') ? 'whatsapp_regalo' : 'whatsapp_cita', z);
+    else if (h.indexOf('tel:') === 0) medir('llamada', z);
+    else if (h.indexOf('google.com/maps/dir') !== -1) medir('como_llegar', z);
+    else if (a.id === 'c-sumar') medir('sesion_apuntada', 'contador');
+    else if (a.id === 'btn-compartir') medir('recomendar', 'comparte');
+    else if (a.id === 'av-activar' || a.id === 'bv-aceptar') medir('avisos_pedidos', z);
+  }, true);
+
+  // Avisos (notificaciones con OneSignal). Para desactivarlos, deja ONESIGNAL_APP_ID vacío.
+  var ONESIGNAL_APP_ID = '';
+  var pushPosible = ('Notification' in window) && ('serviceWorker' in navigator) && ('PushManager' in window);
+  var OS = null;
+  function pintarAvisos(){
+    if (!ONESIGNAL_APP_ID) return;
+    $('avisos').hidden = false;
+    var btn = $('av-activar'), txt = $('av-texto');
+    if (ios && !standalone) { btn.hidden = true; txt.textContent = 'Para recibir avisos en iPhone, primero añade la app a tu pantalla de inicio (te lo explicamos abajo) y ábrela desde el icono.'; return; }
+    if (!pushPosible) { btn.hidden = true; txt.textContent = 'Tu navegador no permite avisos. Prueba a abrir la app en Chrome o desde el icono de tu pantalla de inicio.'; return; }
+    var p = Notification.permission;
+    if (p === 'granted') { btn.hidden = true; txt.className = 'ok'; txt.textContent = 'Avisos activados. Te escribiremos solo cuando merezca la pena.'; }
+    else if (p === 'denied') { btn.hidden = true; txt.textContent = 'Los avisos están bloqueados. Puedes activarlos en los ajustes del móvil, en Notificaciones.'; }
+    else { btn.hidden = false; }
+  }
+  function pedirAvisos(){
+    if (!OS || !pushPosible || (ios && !standalone)) return Promise.resolve();
+    try { localStorage.setItem('hingabe-avisos-preguntado', '1'); } catch(e){}
+    return OS.Notifications.requestPermission().catch(function(){}).then(function(){ if (Notification.permission === 'granted') medir('avisos_activados', 'avisos'); pintarAvisos(); });
+  }
+  $('av-activar').addEventListener('click', pedirAvisos);
+
+  if (ONESIGNAL_APP_ID) {
+    var sdk = document.createElement('script'); sdk.src = 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js'; sdk.defer = true; document.head.appendChild(sdk);
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    window.OneSignalDeferred.push(function(OneSignal){
+      return OneSignal.init({ appId: ONESIGNAL_APP_ID, serviceWorkerPath: 'app/sw.js', serviceWorkerParam: { scope: '/app/' } })
+        .then(function(){ OS = OneSignal; OS.Notifications.addEventListener('permissionChange', pintarAvisos); pintarAvisos(); });
+    });
+  } else if ('serviceWorker' in navigator) {
+    // Service worker: solo controla /app/
     navigator.serviceWorker.register('/app/sw.js', { scope: '/app/' }).catch(function(){});
+  }
+  pintarAvisos();
+
+  // Bienvenida: solo la primera vez. Al aceptar, si se puede, pide el permiso de avisos.
+  var BIENV = 'hingabe-bienvenida-v1', yaAcepto = false;
+  try { yaAcepto = localStorage.getItem(BIENV) === '1'; } catch(e){}
+  if (!yaAcepto) {
+    var dB = $('dlg-bienvenida');
+    if (dB.showModal) dB.showModal(); else dB.setAttribute('open','');
+    dB.addEventListener('cancel', function(e){ e.preventDefault(); });
+  }
+  function entrar(stats){
+    try { localStorage.setItem(BIENV, '1'); localStorage.setItem('hg-consent', JSON.stringify({ stats: stats, maps: false, t: new Date().toISOString() })); } catch(e){}
+    cargarGA();
+    $('dlg-bienvenida').close();
+    pedirAvisos().then(abrirOfertaPendiente);
+  }
+  $('bv-aceptar').addEventListener('click', function(){ entrar(true); });
+  $('bv-minimo').addEventListener('click', function(){ entrar(false); });
+  // iPhone abierto desde el icono por primera vez: ofrecer los avisos una vez
+  if (yaAcepto && ios && standalone) {
+    var preguntado = false; try { preguntado = localStorage.getItem('hingabe-avisos-preguntado') === '1'; } catch(e){}
+    if (!preguntado) { $('avisos').scrollIntoView && setTimeout(function(){ $('avisos').scrollIntoView({ block: 'center' }); }, 600); }
   }
 })();
 </script>
