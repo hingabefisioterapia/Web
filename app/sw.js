@@ -1,5 +1,6 @@
+importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js"); // Avisos (OneSignal). Va primero.
 // Hingabe app: solo gestiona peticiones de /app/. Todo lo demás pasa sin tocar.
-const CACHE = 'hingabe-app-v14';
+const CACHE = 'hingabe-app-v15';
 const ARCHIVOS = [
   '/app/',
   '/app/manifest.webmanifest',
