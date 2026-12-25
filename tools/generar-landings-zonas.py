@@ -49,7 +49,7 @@ JUMP = {'rotula':'Delante de la rodilla','tendon-rotuliano':'Tendón rotuliano',
  'manguito':'Manguito rotador','congelado':'Hombro congelado','luxacion':'Luxación','operacion-hombro':'Operaciones','deporte-hombro':'Deporte',
  'epicondilitis':'Codo de tenista','epitrocleitis':'Codo de golfista','cubital':'Hormigueo en los dedos','fractura-codo':'Fracturas y operaciones',
  'tunel-carpiano':'Túnel carpiano','de-quervain':'De Quervain','rizartrosis':'Rizartrosis','dedo-resorte':'Dedo en resorte','esguince-muneca':'Esguince','fractura-muneca':'Fracturas y operaciones',
- 'piernas-cansadas':'Piernas cansadas','retencion':'Tobillos hinchados','linfedema':'Linfedema','recuperacion-deportiva':'Recuperación deportiva','hinchazon-lesion-operacion':'Tras lesión u operación'}
+ 'piernas-cansadas':'Piernas cansadas','retencion':'Tobillos hinchados','linfedema':'Linfedema','lipedema':'Lipedema','recuperacion-deportiva':'Recuperación deportiva','hinchazon-lesion-operacion':'Tras lesión u operación'}
 
 
 def card(z, c):
