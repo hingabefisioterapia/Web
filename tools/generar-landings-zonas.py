@@ -48,7 +48,8 @@ JUMP = {'rotula':'Delante de la rodilla','tendon-rotuliano':'Tendón rotuliano',
  'cervicalgia':'Cuello cargado','rigidez':'Cuello rígido','brazo':'Dolor que baja al brazo','cabeza':'Dolor de cabeza','latigazo':'Latigazo',
  'manguito':'Manguito rotador','congelado':'Hombro congelado','luxacion':'Luxación','operacion-hombro':'Operaciones','deporte-hombro':'Deporte',
  'epicondilitis':'Codo de tenista','epitrocleitis':'Codo de golfista','cubital':'Hormigueo en los dedos','fractura-codo':'Fracturas y operaciones',
- 'tunel-carpiano':'Túnel carpiano','de-quervain':'De Quervain','rizartrosis':'Rizartrosis','dedo-resorte':'Dedo en resorte','esguince-muneca':'Esguince','fractura-muneca':'Fracturas y operaciones'}
+ 'tunel-carpiano':'Túnel carpiano','de-quervain':'De Quervain','rizartrosis':'Rizartrosis','dedo-resorte':'Dedo en resorte','esguince-muneca':'Esguince','fractura-muneca':'Fracturas y operaciones',
+ 'piernas-cansadas':'Piernas cansadas','retencion':'Tobillos hinchados','linfedema':'Linfedema','recuperacion-deportiva':'Recuperación deportiva','hinchazon-lesion-operacion':'Tras lesión u operación'}
 
 
 def card(z, c):
@@ -71,7 +72,7 @@ def otras_items(code):
     for o in allz:
         if o['code'] == code:
             continue
-        items.append((o['slug'], 'Por zona', o['otra'][0], o['otra'][1]))
+        items.append((o['slug'], o.get('otra_tag', 'Por zona'), o['otra'][0], o['otra'][1]))
     items.append((DC[0], 'Dolor que no se va', 'Dolor crónico', 'Llevas meses o años con dolor y quieres recuperar tu vida.'))
     items.append((LP[0], 'Lesiones y operaciones', 'Rehabilitación', 'Te has lesionado o te han operado y quieres volver a tu vida de antes.'))
     lis = ''.join(f'<li class="cor-c otra-c"><a href="{u}"><span class="cor-i" aria-hidden="true"></span><p class="cor-t">{t}</p><p class="cor-x">{x}</p><p class="otra-d">{d}</p><span class="otra-go">Ver más →</span></a></li>' for u, t, x, d in items)
@@ -95,6 +96,45 @@ def set_menu_and_otras(s, code):
     s = re.sub(r'(<ul class="cor-track" tabindex="0" aria-label="Otras dolencias que tratamos">).*?(</ul>\s*<div class="cor-bar" hidden><span aria-hidden="true"><i></i></span><em aria-hidden="true">)1 / \d+(</em>)',
                lambda m: m.group(1) + lis + m.group(2) + f'1 / {n}' + m.group(3), s, count=1, flags=re.S)
     return s
+
+
+MNAV_LES = r'(<li class="m-sub"><a href="/rehabilitacion-lesiones-operaciones-san-agustin-del-guadalix\.html"[^>]*>Lesiones y operaciones</a></li>)'
+
+
+def set_mnav(t, current=None):
+    """Menú móvil (li.m-zonas / li.m-sub, del chat Página web): añade las landings que falten tras «Lesiones y operaciones»."""
+    if 'class="m-zonas"' not in t:
+        return t
+    for o in [PIE] + Z:
+        if f'href="/{o["slug"]}"' not in t.split('class="m-zonas"', 1)[1][:6000]:
+            t = re.sub(MNAV_LES, lambda m: m.group(1) + f'<li class="m-sub"><a href="/{o["slug"]}">{o["nav"]}</a></li>', t, count=1)
+    if current:
+        head, tail = t.split('class="m-zonas"', 1)
+        blk, rest = tail[:6000], tail[6000:]
+        blk = re.sub(r'(<li class="m-sub"><a href="[^"]*") aria-current="page"', r'\1', blk)
+        blk = blk.replace(f'<li class="m-sub"><a href="/{current}">', f'<li class="m-sub"><a href="/{current}" aria-current="page">', 1)
+        t = head + 'class="m-zonas"' + blk + rest
+    return t
+
+
+def preso_primero(s):
+    """Presoterapia: sus precios van primero dentro de #precios."""
+    a = s.index('<h3 class="sub-h" id="precios-presoterapia">')
+    c = s.index('<div class="preso-call">', a)
+    depth, i = 0, c
+    for m in re.finditer(r'<div\b|</div>', s[c:]):
+        depth += 1 if m.group(0) != '</div>' else -1
+        if depth == 0:
+            i = c + m.end()
+            break
+    blk = s[a:i]
+    s = s[:a] + s[i:]
+    sec = s.index('id="precios"')
+    k = s.index('<div class="menu">', sec)
+    blk = blk.replace('<h3 class="sub-h" id="precios-presoterapia">', '<h3 class="sub-h" id="precios-presoterapia" style="margin-top:8px">', 1)
+    s = s.replace('Desde <b>45 €/sesión</b>', 'Presoterapia desde <b>15 €/sesión</b> y fisioterapia desde <b>45 €/sesión</b>', 1)
+    k = s.index('<div class="menu">', sec)
+    return s[:k] + blk + '\n      <h3 class="sub-h" style="margin-top:56px">Fisioterapia</h3>\n      ' + s[k:]
 
 
 def build(z, tpl):
@@ -132,7 +172,7 @@ def build(z, tpl):
     s = re.sub(r'(<ul class="cor-track" tabindex="0" aria-label="Situaciones que quizá te suenan">).*?(</ul>\s*<div class="cor-bar" hidden><span aria-hidden="true"><i></i></span><em aria-hidden="true">)1 / \d+(</em>)',
                lambda m: m.group(1) + lis + m.group(2) + f'1 / {len(z["suena"])}' + m.group(3), s, count=1, flags=re.S)
     # ---- Qué tratamos
-    s = s.replace('Lo que más tratamos en pie y tobillo', f'Lo que más tratamos en {z["nav"].lower() if z["code"] != "cv" else "el cuello"}')
+    s = s.replace('Lo que más tratamos en pie y tobillo', z.get('qt_h2') or f'Lo que más tratamos en {z["nav"].lower() if z["code"] != "cv" else "el cuello"}')
     jump = ''.join(f'<a href="#{c["id"]}">{JUMP[c["id"]]}</a>' for c in z['cards'])
     s = sub_once(s, r'<nav class="jump" aria-label="Ir a una tarjeta">.*?</nav>', f'<nav class="jump" aria-label="Ir a una tarjeta">{jump}</nav>')
     cards = ''.join(card(z, c) for c in z['cards'])
@@ -140,42 +180,65 @@ def build(z, tpl):
     assert f'id="{z["cards"][0]["id"]}"' in s
     # ---- Cómo lo tratamos
     ph = ''.join(f'<li><h3>{h}</h3><p>{p}</p></li>' for h, p in [('Te escuchamos y medimos', z['paso1']), ('Calmamos el dolor', z['paso2']), ('Fuerza y movimiento' if code in ('lb', 'cv') else 'Fuerza y control' if code in ('hb', 'co', 'mm') else 'Fuerza y equilibrio', z['paso3']), ('Vuelves a tu actividad', z['paso4'])])
+    if z.get('fases'):
+        f = z['fases']
+        ph = ''.join(f'<li><h3>{h}</h3><p>{p}</p></li>' for h, p in zip(f[1:], [z['paso1'], z['paso2'], z['paso3'], z['paso4']]))
+        s = s.replace('<p class="eyebrow">Cómo lo tratamos</p>', f'<p class="eyebrow">{f[0]}</p>', 1)
+        s = s.replace('>Del primer paso a volver a tu actividad, con el mismo fisio</h2>', '>Antes, durante y después de cada sesión</h2>', 1)
+        s = s.replace('La fisioterapia no sustituye a tu médico o traumatólogo', 'La presoterapia no sustituye a tu médico', 1)
     s = sub_once(s, r'<ol class="phases">.*?</ol>', f'<ol class="phases">{ph}</ol>')
     # ---- CTA
-    s = s.replace('Entiende qué le pasa a tu pie en tu primera sesión.', f'Entiende qué le pasa a {z["tu"]} en tu primera sesión.')
+    s = s.replace('Entiende qué le pasa a tu pie en tu primera sesión.', z.get('cta') or f'Entiende qué le pasa a {z["tu"]} en tu primera sesión.')
     # ---- FAQ
-    s = s.replace('Preguntas frecuentes sobre fisioterapia de pie y tobillo', 'Preguntas frecuentes sobre ' + z['title'][0].lower() + z['title'][1:].replace(' en San Agustín del Guadalix', ''))
+    s = s.replace('Preguntas frecuentes sobre fisioterapia de pie y tobillo', z.get('faq_h2') or ('Preguntas frecuentes sobre ' + z['title'][0].lower() + z['title'][1:].replace(' en San Agustín del Guadalix', '')))
     det = ''.join(f'<details id="{slugify(q)}"{" open" if i == 0 else ""}><summary>{q}</summary><div class="ans"><p>{a}</p></div></details>' for i, (q, a) in enumerate(z['faq']))
     s = re.sub(r'(<div class="faq">\s*).*?(\s*</div>\s*<div class="btns" style="margin-top:30px">)', lambda m: m.group(1) + det + m.group(2), s, count=1, flags=re.S)
     # ---- Cierre
     s = sub_once(s, r'<h2 class="h-display">Tu pie te lleva a todas partes\. <mark class="hl">Que no te frene\.</mark></h2>',
-                 f'<h2 class="h-display">{z["cierre"]} <mark class="hl">{"Que no te frenen." if code == "mm" else "Que no te frene."}</mark></h2>')
+                 f'<h2 class="h-display">{z["cierre"]} <mark class="hl">{"Que no te frenen." if code == "mm" or z.get("plural") else "Que no te frene."}</mark></h2>')
     # ---- página
     s = sub_once(s, r'window\.HG_PAGE="pt";', f'window.HG_PAGE="{code}";')
     s = set_menu_and_otras(s, code)
+    s = set_mnav(s, slug)
+    if code == 'pr':
+        s = preso_primero(s)
+    s = s.replace('img/og-pt.jpg', f'img/og-{code}.jpg')
     left = [w for w in ('pie y tobillo', 'tu pie', 'Pie y tobillo') if w in re.sub(r'<ul class="sub">.*?</ul>|<ul class="cor-track" tabindex="0" aria-label="Otras dolencias que tratamos">.*?</ul>|<div class="pro-card">.*?</section>', '', s, flags=re.S)]
     if left:
         print(f'  aviso {code}: queda texto de pie →', left)
     return s
 
 
-def main():
+def main(only=None):
     tpl = TPL.read_text(encoding='utf-8')
     for z in Z:
+        if only and z['code'] not in only:
+            continue
         out = build(z, tpl)
         (ROOT / z['slug']).write_text(out, encoding='utf-8')
         print('ok', z['slug'])
+    # zonas no regeneradas: solo menú, otras dolencias y menú móvil
+    for z in Z:
+        if only and z['code'] not in only:
+            f = ROOT / z['slug']
+            t = f.read_text(encoding='utf-8')
+            t2 = set_mnav(set_menu_and_otras(t, z['code']), z['slug'])
+            if t2 != t:
+                f.write_text(t2, encoding='utf-8')
+                print('menú', f.name)
     # pie y tobillo: menú y otras dolencias
-    p = set_menu_and_otras(tpl, 'pt')
+    p = set_mnav(set_menu_and_otras(tpl, 'pt'), PIE['slug'])
     TPL.write_text(p, encoding='utf-8')
     # resto de páginas con el submenú «Qué tratamos»
     for f in ROOT.glob('*.html'):
         if f.name in [z['slug'] for z in Z] + [PIE['slug']]:
             continue
         t = f.read_text(encoding='utf-8')
-        if re.search(SUB_RE, t, flags=re.S):
-            t2 = re.sub(SUB_RE, lambda m: m.group(1) + submenu(), t, count=1, flags=re.S)
-            if t2 != t:
+        t2 = set_mnav(t)
+        if re.search(SUB_RE, t2, flags=re.S):
+            t2 = re.sub(SUB_RE, lambda m: m.group(1) + submenu(), t2, count=1, flags=re.S)
+        if t2 != t:
+            if True:
                 f.write_text(t2, encoding='utf-8')
                 print('menú', f.name)
 
@@ -190,4 +253,5 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    import sys
+    main(set(sys.argv[1:]) or None)

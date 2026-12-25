@@ -1,4 +1,4 @@
-// Genera las imágenes para compartir (1200x630) de cada landing: node tools/og-imagenes.js con la web servida en localhost:8765 (python3 -m http.server 8765). Añade una fila a L para cada landing nueva y enlázala en su og:image. Borra _og.html al terminar.
+// Genera las imágenes para compartir (1200x630) de cada landing: node tools/og-imagenes.js con la web servida en localhost:8765 (python3 -m http.server 8765). Añade una fila a L para cada landing nueva y enlázala en su og:image. Para generar solo algunas: node tools/og-imagenes.js pr cv. Borra _og.html al terminar.
 const {chromium}=require('playwright');
 const ROOT='http://localhost:8765/';
 const L=[
@@ -12,10 +12,12 @@ const L=[
 ['mm','fisioterapia-muneca-mano-san-agustin-del-guadalix.html','hero-mm-d.webp','Muñeca y mano','Túnel carpiano, De Quervain y rizartrosis'],
 ['dc','fisioterapia-dolor-cronico-san-agustin-del-guadalix.html','hero-dc-d.webp','Dolor crónico','Cuando el dolor dura meses, hay un plan'],
 ['lp','rehabilitacion-lesiones-operaciones-san-agustin-del-guadalix.html','hero-lp-d.webp','Lesiones y operaciones','Tu plan para volver a tu día a día'],
+['pr','presoterapia-san-agustin-del-guadalix.html','hero-pr-d.webp','Presoterapia','Piernas cansadas, hinchazón y recuperación'],
 ['home','index.html','hero-portada-d.webp','Fisioterapia 1 a 1','Con el mismo fisio de principio a fin'],
 ];
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1200,height:630}});
-for(const [k,f,img,t,sub] of L){
+const ONLY=process.argv.slice(2);
+for(const [k,f,img,t,sub] of L){if(ONLY.length&&!ONLY.includes(k))continue;
 const html=`<!doctype html><html><head><meta charset="utf-8"><base href="${ROOT}"><style>
 @font-face{font-family:D;font-weight:500;src:url(fonts/dm-sans-latin-500-normal.woff2)}@font-face{font-family:D;font-weight:700;src:url(fonts/dm-sans-latin-700-normal.woff2)}
 *{margin:0;box-sizing:border-box}body{width:1200px;height:630px;font-family:D;background:#083B3F;position:relative;overflow:hidden}
