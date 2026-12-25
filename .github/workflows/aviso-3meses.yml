@@ -1,0 +1,18 @@
+# Mini app: aviso «Hace 3 meses que no te vemos» (cada día a las 10:00 de Madrid en invierno, 11:00 en verano).
+# Lo manda tools/aviso-3meses.py con OneSignal. Necesita el secreto ONESIGNAL_API_KEY.
+name: Aviso 3 meses (mini app)
+on:
+  schedule:
+    - cron: '0 9 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enviar aviso a quien cumple 3, 6, 9… meses sin apuntar sesión
+        env:
+          ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
+        run: python3 tools/aviso-3meses.py

@@ -183,6 +183,8 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
 .avisos{display:flex;flex-direction:column;gap:10px;padding:16px 18px;background:rgba(237,232,216,.07);border:1px solid rgba(237,232,216,.15);border-radius:20px}
 .avisos p{color:var(--texto-suave)}
 .avisos .ok{color:var(--crema);font-weight:600}
+#avisos .av-legal{font-size:.8125rem;color:var(--texto-suave);margin-top:8px}
+#avisos .av-legal a{color:var(--crema)}
 #dlg-bienvenida .dlg{gap:14px}
 #dlg-bienvenida img{width:min(100%,240px);height:auto;margin:4px auto 2px}
 #dlg-bienvenida ul{list-style:none;display:flex;flex-direction:column;gap:8px}
@@ -314,6 +316,18 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
     </form>
   </dialog>
 
+  <dialog id="dlg-3meses" aria-labelledby="t-3meses">
+    <form method="dialog" class="dlg" novalidate>
+      <h2 id="t-3meses">¡Hola! Hace 3 meses que no te vemos</h2>
+      <p>Esperamos que sea porque estás genial y no nos necesitas. Si es así, nos alegramos un montón. Y si algo ha vuelto a dar guerra, ya sabes dónde estamos. Cuídate.</p>
+      <div class="dlg-botones">
+        <a class="boton primero" href="https://app.fisioos.io/book/hingabe-fisioterapia" target="_blank" rel="noopener">Pedir cita online</a>
+        <a class="boton" href="https://wa.me/34669992941?text=Hola%20Marcos%2C%20hace%20tiempo%20que%20no%20voy%20y%20quer%C3%ADa%20" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      </div>
+      <button type="submit" class="cerrar" id="m3-genial" value="genial" formnovalidate>Me encuentro genial 😎</button>
+    </form>
+  </dialog>
+
   <dialog id="dlg-anteriores" aria-labelledby="t-ant">
     <form method="dialog" class="dlg" novalidate>
       <h2 id="t-ant">Apuntar sesiones anteriores</h2>
@@ -337,6 +351,7 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
     <div class="avisos">
       <p id="av-texto">Te avisamos de tus citas, de huecos libres y de las ofertas. Pocos avisos, solo cuando merezca la pena.</p>
       <button type="button" class="boton" id="av-activar" hidden>Activar avisos</button>
+      <p class="av-legal">Incluye un recordatorio si llevas meses sin venir. <a href="/privacidad.html?utm_source=app&amp;utm_medium=boton#avisos-app" target="_blank" rel="noopener">Privacidad</a></p>
     </div>
   </section>
 
@@ -350,7 +365,7 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
         <li>Apuntas tus sesiones para tu presoterapia de regalo.</li>
         <li>Te avisamos de tus citas y de las ofertas, si lo aceptas.</li>
       </ul>
-      <p class="legal">Tus sesiones se guardan solo en tu móvil. Los avisos son voluntarios y puedes quitarlos cuando quieras desde los ajustes del móvil. Si aceptas, también contamos de forma anónima cómo se usa la app (Google Analytics), para mejorarla. Más información en la <a href="/privacidad.html?utm_source=app&amp;utm_medium=boton#avisos-app" target="_blank" rel="noopener">política de privacidad</a>.</p>
+      <p class="legal">Tus sesiones se guardan en tu móvil. Los avisos son voluntarios y puedes quitarlos cuando quieras desde los ajustes del móvil. Si aceptas, también contamos de forma anónima cómo se usa la app (Google Analytics), para mejorarla. Más información en la <a href="/privacidad.html?utm_source=app&amp;utm_medium=boton#avisos-app" target="_blank" rel="noopener">política de privacidad</a>.</p>
       <div class="dlg-botones"><button type="button" class="boton primero" id="bv-aceptar" autofocus>Aceptar y entrar</button><button type="button" class="boton" id="bv-minimo">Entrar solo con lo necesario</button></div>
     </form>
   </dialog>
@@ -441,6 +456,17 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
     'Mitad del camino.','Seis. La constancia es lo que más cuenta.','Siete. Ya quedan solo 3.','Ocho. Lo tienes casi.',
     'Nueve. La próxima es la buena.'];
   var KEY = 'hingabe-sesiones';
+  // Fecha de la última sesión apuntada (AAAA-MM-DD). Si hay avisos, se guarda en OneSignal para el aviso de los 3 meses.
+  var ACT = 'hingabe-ultima-sesion';
+  function isoHoy(){ var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0,10); }
+  function marcarActividad(){ try { localStorage.setItem(ACT, isoHoy()); } catch(e){} enviarActividad(); }
+  function enviarActividad(){
+    var f = null; try { f = localStorage.getItem(ACT); } catch(e){}
+    if (!f || !window.__hgOS) return;
+    try { window.__hgOS.User.addTag('ultima_sesion', f); } catch(e){}
+  }
+  // Quien ya apuntó sesiones antes de esta versión: se toma la última fecha guardada
+  try { if (!localStorage.getItem(ACT)) { var u0 = (leer().ultimo || '').split('-'); if (u0.length === 3) localStorage.setItem(ACT, u0[0] + '-' + ('0'+u0[1]).slice(-2) + '-' + ('0'+u0[2]).slice(-2)); } } catch(e){}
   function hoyStr(){ var d = new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
   function leer(){ try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s.n === 'number') return s; } catch(e){} return { n: 0, ultimo: '' }; }
   function guardar(s){ try { localStorage.setItem(KEY, JSON.stringify(s)); } catch(e){} }
@@ -456,7 +482,7 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
     var hecha = s.ultimo === hoyStr();
     $('c-sumar').hidden = hecha; $('c-hoy').hidden = !hecha;
   }
-  $('c-sumar').addEventListener('click', function(){ var s = leer(); if (s.ultimo === hoyStr() || s.n >= 10) return; guardar({ n: s.n + 1, ultimo: hoyStr() }); pintar(); });
+  $('c-sumar').addEventListener('click', function(){ var s = leer(); if (s.ultimo === hoyStr() || s.n >= 10) return; guardar({ n: s.n + 1, ultimo: hoyStr() }); pintar(); marcarActividad(); });
   $('c-deshacer').addEventListener('click', function(){ var s = leer(); if (s.ultimo !== hoyStr()) return; guardar({ n: Math.max(0, s.n - 1), ultimo: '' }); pintar(); });
   $('c-canjear').addEventListener('click', function(){ if (confirm('¿Seguro que ya la has canjeado? El contador volverá a 0.')) { guardar({ n: 0, ultimo: hoyStr() }); pintar(); } });
   function opciones(){
@@ -466,11 +492,14 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
   document.querySelector('[data-abrir="dlg-anteriores"]').addEventListener('click', opciones);
   $('a-ok').addEventListener('click', function(){
     var s = leer(), k = parseInt($('a-num').value, 10) || 0;
-    guardar({ n: Math.min(10, s.n + k), ultimo: s.ultimo }); pintar(); $('dlg-anteriores').close();
+    guardar({ n: Math.min(10, s.n + k), ultimo: s.ultimo }); pintar(); $('dlg-anteriores').close(); if (k) marcarActividad();
   });
   pintar();
 
   var ofertaPendiente = false, abrirOferta = function(){};
+  // Llegada desde el aviso de los 3 meses: se abre su mensaje y no la oferta
+  var aviso3m = new URLSearchParams(location.search).get('aviso') === '3meses';
+  if (aviso3m) { var d3 = $('dlg-3meses'); if (d3.showModal) d3.showModal(); else d3.setAttribute('open',''); }
   function abrirOfertaPendiente(){ if (ofertaPendiente) { ofertaPendiente = false; abrirOferta(); } }
   // Aviso de portada (oferta o novedad). Mismo formato para cualquier aviso: cambia los textos. Para quitarlo, pon activa: false
   var OFERTA = {
@@ -497,7 +526,7 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
     $('oferta-tira').addEventListener('click', abrirOferta);
     var visto = false; try { visto = sessionStorage.getItem('hingabe-oferta') === OFERTA.titulo; } catch(e){}
     var bienvPend = false; try { bienvPend = localStorage.getItem('hingabe-bienvenida-v1') !== '1'; } catch(e){}
-    if (!visto) { if (bienvPend) { ofertaPendiente = true; } else { abrirOferta(); } try { sessionStorage.setItem('hingabe-oferta', OFERTA.titulo); } catch(e){} }
+    if (!visto && !aviso3m) { if (bienvPend) { ofertaPendiente = true; } else { abrirOferta(); } try { sessionStorage.setItem('hingabe-oferta', OFERTA.titulo); } catch(e){} }
   }
 
   // Diálogos
@@ -583,6 +612,7 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
     else if (h.indexOf('tel:') === 0) medir('llamada', z);
     else if (h.indexOf('google.com/maps/dir') !== -1) medir('como_llegar', z);
     else if (a.id === 'c-sumar') medir('sesion_apuntada', 'contador');
+    else if (a.id === 'm3-genial') medir('me_encuentro_genial', 'aviso3meses');
     else if (a.id === 'btn-compartir') medir('recomendar', 'comparte');
     else if (a.id === 'av-activar' || a.id === 'bv-aceptar') medir('avisos_pedidos', z);
   }, true);
@@ -619,7 +649,7 @@ footer{width:100%;max-width:440px;margin-top:22px;padding-top:14px;border-top:1p
         serviceWorkerPath: 'app/sw.js', serviceWorkerParam: { scope: '/app/' },
         welcomeNotification: { title: 'Hingabe Fisioterapia', message: 'Avisos activados. Te escribiremos solo cuando merezca la pena. Cuídate.', url: 'https://www.hingabefisioterapia.com/app/?utm_source=app&utm_medium=aviso&utm_content=bienvenida' }
       })
-        .then(function(){ OS = OneSignal; OS.Notifications.addEventListener('permissionChange', pintarAvisos); pintarAvisos(); });
+        .then(function(){ OS = OneSignal; window.__hgOS = OneSignal; OS.Notifications.addEventListener('permissionChange', function(){ pintarAvisos(); enviarActividad(); }); pintarAvisos(); enviarActividad(); });
     });
   } else if ('serviceWorker' in navigator) {
     // Service worker: solo controla /app/
